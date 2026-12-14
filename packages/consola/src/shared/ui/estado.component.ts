@@ -12,7 +12,7 @@ export const SEVERIDAD: Record<string, Severidad> = {
   OPERATIVA: 'normal', EN_MANIOBRA: 'advertencia', FUERA_SERVICIO: 'serio',
   OK: 'normal', DEGRADADO: 'advertencia', FALLA: 'critico', MANTENIMIENTO: 'serio',
   EMITIDA: 'serio', CONFIRMADA: 'ok', CERRADA: 'normal',
-  ACTIVO: 'normal', BLOQUEADO: 'serio', SUSPENDIDO: 'critico',
+  ACTIVO: 'normal', REVOCADO: 'serio', BLOQUEADO: 'serio', SUSPENDIDO: 'critico',
   DENEGADO: 'serio', ERROR: 'critico', VALIDA: 'normal', SOSPECHOSA: 'advertencia', DESCARTADA: 'serio',
   ALTO: 'critico', MEDIO: 'serio', BAJO: 'normal',
 };

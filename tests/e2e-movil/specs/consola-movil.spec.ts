@@ -11,6 +11,7 @@ const VISTAS_INGENIERO = [
   { menu: 'Tablero', titulo: 'Tablero de operación', req: 'RF-12' },
   { menu: 'Mapa de sitios', titulo: 'Mapa de sitios', req: 'RF-11' },
   { menu: 'Embalses y sensores', titulo: 'Embalses y sensores', req: 'RF-11' },
+  { menu: 'Dispositivos de campo', titulo: 'Dispositivos de campo', req: 'RF-15' },
   { menu: 'Compuertas', titulo: 'Compuertas', req: 'RF-06' },
   { menu: 'Maniobras', titulo: 'Maniobras', req: 'RF-11' },
   { menu: 'Simulación de caudales', titulo: 'Simulación de caudales', req: 'RF-04' },

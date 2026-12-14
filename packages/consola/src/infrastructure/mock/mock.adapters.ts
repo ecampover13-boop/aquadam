@@ -12,6 +12,8 @@ import type {
   CompuertaDto,
   ConfirmarManualInput,
   CrearUsuarioInput,
+  DispositivoConClaveDto,
+  DispositivoDto,
   EmitirAlertaInput,
   EstadoEmbalseDto,
   EstadoManiobra,
@@ -20,6 +22,7 @@ import type {
   IndicadoresDto,
   ManiobraDto,
   Pagina,
+  RegistrarDispositivoInput,
   RolCodigo,
   SemaforoPublicoDto,
   SensorDto,
@@ -41,12 +44,14 @@ import type { AlertaEvacuacion } from '@dominio/risk-alerting/domain/alerta-evac
 import { mensajePublico } from '@dominio/hydrology/domain/hidrologia';
 import type { EstadoEmbalse } from '@dominio/hydrology/application/ports/in';
 import { verificarCadena } from '@dominio/audit/domain/cadena-auditoria';
+import { exigirActivo, siguienteVersion, validarCanalesUnicos } from '@dominio/device-registry/domain/dispositivo';
 import { sha256 } from './sha256';
 import {
   AlertasPort,
   AuditoriaPort,
   AuthPort,
   CompuertasPort,
+  DispositivosPort,
   HidrologiaPort,
   IndicadoresPort,
   ManiobrasPort,
@@ -296,6 +301,91 @@ export class MockUsuariosAdapter extends ConActor implements UsuariosPort {
   }
   actualizar(id: string, i: ActualizarUsuarioInput) {
     return llamar(async () => usuarioDto(await this.mundo.gestionUsuarios.actualizar(id, i, this.actor())));
+  }
+}
+
+/**
+ * Dispositivos en el modo demo: estado en memoria (se reinicia al recargar) y las MISMAS reglas puras del dominio
+ * (revocado definitivo, canales únicos, rotar sube la versión). No ejecuta el servicio real porque este firma con
+ * node:crypto, que no existe en el navegador; la clave es un valor aleatorio de ejemplo (no sirve contra un servidor).
+ */
+@Injectable()
+export class MockDispositivosAdapter extends ConActor implements DispositivosPort {
+  private static filas: DispositivoDto[] | null = null;
+
+  private async todas(): Promise<DispositivoDto[]> {
+    if (MockDispositivosAdapter.filas) return MockDispositivosAdapter.filas;
+    const sensores = await this.mundo.hidrologia.sensores();
+    const embalses = await this.mundo.hidrologia.estadoEmbalses();
+    MockDispositivosAdapter.filas = embalses.map<DispositivoDto>((e) => ({
+      id: `dem-${e.embalse.id}`, codigo: `SIM-${e.embalse.codigo}`, nombre: `Simulador de campo ${e.embalse.nombre}`, tipo: 'GENERICO', estado: 'ACTIVO',
+      embalseId: e.embalse.id, embalseNombre: e.embalse.nombre, claveVersion: 1, ultimaSenal: new Date().toISOString(), registradoPor: 'Demo', creadoEn: new Date().toISOString(), revocadoEn: null,
+      canales: sensores.filter((s) => s.embalseId === e.embalse.id).map((s) => ({ sensorId: s.id, codigo: s.codigo, tipo: s.tipo, unidad: s.unidad, estado: s.estado, ultimoValor: s.ultimoValor })),
+    }));
+    return MockDispositivosAdapter.filas;
+  }
+
+  private clave(): string {
+    const b = new Uint8Array(32);
+    crypto.getRandomValues(b);
+    return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+  }
+
+  private gestionar() {
+    if (!this.actor().permisos.has('DISPOSITIVOS_GESTIONAR')) throw new DomainError('PERMISO_DENEGADO', '');
+  }
+
+  private async cargar(id: string): Promise<DispositivoDto> {
+    const d = (await this.todas()).find((x) => x.id === id);
+    if (!d) throw new DomainError('DISPOSITIVO_NO_ENCONTRADO', id);
+    return d;
+  }
+
+  listar() {
+    return llamar(async () => {
+      const a = this.actor();
+      if (!a.permisos.has('DISPOSITIVOS_GESTIONAR') && !a.permisos.has('LECTURAS_VER')) throw new DomainError('PERMISO_DENEGADO', '');
+      return structuredClone(await this.todas());
+    });
+  }
+
+  registrar(i: RegistrarDispositivoInput) {
+    return llamar<DispositivoConClaveDto>(async () => {
+      this.gestionar();
+      const filas = await this.todas();
+      validarCanalesUnicos(i.canales.map((c) => c.codigo));
+      const usados = new Set(filas.flatMap((d) => [d.codigo.toLowerCase(), ...d.canales.map((c) => c.codigo.toLowerCase())]));
+      if (usados.has(i.codigo.toLowerCase()) || i.canales.some((c) => usados.has(c.codigo.toLowerCase()))) throw new DomainError('DISPOSITIVO_DUPLICADO', i.codigo);
+      const embalse = (await this.mundo.hidrologia.estadoEmbalses()).find((e) => e.embalse.id === i.embalseId);
+      if (!embalse) throw new DomainError('NO_ENCONTRADO', i.embalseId);
+      const dispositivo: DispositivoDto = {
+        id: crypto.randomUUID(), codigo: i.codigo, nombre: i.nombre, tipo: i.tipo, estado: 'ACTIVO', embalseId: i.embalseId, embalseNombre: embalse.embalse.nombre,
+        claveVersion: 1, ultimaSenal: null, registradoPor: this.actor().nombre, creadoEn: new Date().toISOString(), revocadoEn: null,
+        canales: i.canales.map((c) => ({ sensorId: crypto.randomUUID(), codigo: c.codigo, tipo: c.tipo, unidad: c.unidad, estado: 'OK' as const, ultimoValor: null })),
+      };
+      filas.push(dispositivo);
+      return { dispositivo: structuredClone(dispositivo), clave: this.clave() };
+    });
+  }
+
+  rotarClave(id: string) {
+    return llamar<DispositivoConClaveDto>(async () => {
+      this.gestionar();
+      const d = await this.cargar(id);
+      d.claveVersion = siguienteVersion(d);
+      return { dispositivo: structuredClone(d), clave: this.clave() };
+    });
+  }
+
+  revocar(id: string) {
+    return llamar(async () => {
+      this.gestionar();
+      const d = await this.cargar(id);
+      exigirActivo(d);
+      d.estado = 'REVOCADO';
+      d.revocadoEn = new Date().toISOString();
+      return structuredClone(d);
+    });
   }
 }
 
