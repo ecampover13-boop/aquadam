@@ -161,7 +161,7 @@ Qué hace, en orden: compila la web → levanta con Docker Compose (`infra/compo
 
 ## 2.5 Registrar un dispositivo (ESP32) y verlo en vivo
 
-Guía completa: [dispositivos.md](dispositivos.md). Resumen: entre como ingeniero o administrador → **Dispositivos de campo → Registrar dispositivo** → copie la clave (se muestra una sola vez) → cárguela en el equipo o pruebe sin hardware con `node scripts/dispositivo-prueba.mjs`. Si su base ya existía, ejecute antes `apps/api/database/03_dispositivos.sql`.
+Guía completa: [dispositivos.md](dispositivos.md). Resumen: entre como ingeniero o administrador → **Dispositivos de campo → + Conectar un equipo** y siga el asistente (elige el equipo, descarga el programa del ESP32 ya configurado y espera la primera conexión en vivo). Si su base ya existía, ejecute antes `apps/api/database/03_dispositivos.sql`.
 
 ## 3. Modo completo: base de datos + API + simulador + web
 
