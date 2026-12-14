@@ -15,8 +15,8 @@ INSERT INTO roles (codigo, nombre, descripcion, permisos) VALUES
   ('VISITANTE', 'Visitante', 'Consulta pública del semáforo y zonas de evacuación', '["SEMAFORO_VER"]'),
   ('CIUDADANO', 'Ciudadano', 'Suscripción a alertas por ubicación y reportes con foto (app móvil)', '["SEMAFORO_VER","ALERTA_VER","SUSCRIPCION_GESTIONAR","REPORTE_CIUDADANO_CREAR"]'),
   ('OPERADOR', 'Operador de campo', 'Inspecciones y apertura manual de respaldo (app móvil)', '["SEMAFORO_VER","LECTURAS_VER","ALERTA_VER","INSPECCION_EJECUTAR","MANIOBRA_CONFIRMAR_MANUAL","SENSORES_GESTIONAR"]'),
-  ('INGENIERO', 'Ingeniero hidrólogo', 'Operación de compuertas, simulación y gestión de emergencias', '["SEMAFORO_VER","TABLERO_VER","LECTURAS_VER","MANIOBRA_SOLICITAR","MANIOBRA_SIMULAR","MANIOBRA_AUTORIZAR","MANIOBRA_EJECUTAR","MANIOBRA_CANCELAR","ALERTA_EMITIR","ALERTA_CONFIRMAR","ALERTA_VER","REPORTE_CIUDADANO_VALIDAR","INSPECCION_PROGRAMAR","PLAN_CONTINGENCIA_ACTIVAR","INDICADORES_VER"]'),
-  ('ADMIN', 'Administrador', 'Usuarios, umbrales, sensores y auditoría. No opera compuertas', '["SEMAFORO_VER","TABLERO_VER","LECTURAS_VER","UMBRALES_GESTIONAR","SENSORES_GESTIONAR","USUARIOS_GESTIONAR","AUDITORIA_VER","INDICADORES_VER","ALERTA_VER"]')
+  ('INGENIERO', 'Ingeniero hidrólogo', 'Operación de compuertas, simulación y gestión de emergencias', '["SEMAFORO_VER","TABLERO_VER","LECTURAS_VER","MANIOBRA_SOLICITAR","MANIOBRA_SIMULAR","MANIOBRA_AUTORIZAR","MANIOBRA_EJECUTAR","MANIOBRA_CANCELAR","ALERTA_EMITIR","ALERTA_CONFIRMAR","ALERTA_VER","REPORTE_CIUDADANO_VALIDAR","INSPECCION_PROGRAMAR","PLAN_CONTINGENCIA_ACTIVAR","INDICADORES_VER","DISPOSITIVOS_GESTIONAR"]'),
+  ('ADMIN', 'Administrador', 'Usuarios, umbrales, sensores y auditoría. No opera compuertas', '["SEMAFORO_VER","TABLERO_VER","LECTURAS_VER","UMBRALES_GESTIONAR","SENSORES_GESTIONAR","USUARIOS_GESTIONAR","AUDITORIA_VER","INDICADORES_VER","ALERTA_VER","DISPOSITIVOS_GESTIONAR"]')
 ON CONFLICT (codigo) DO UPDATE SET nombre = EXCLUDED.nombre, descripcion = EXCLUDED.descripcion, permisos = EXCLUDED.permisos;
 
 -- ── Embalses ─────────────────────────────────────────────────────────────────

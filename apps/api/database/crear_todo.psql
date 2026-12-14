@@ -11,3 +11,5 @@
 \i 01_estructura.sql
 \echo '== 3/3 datos de referencia =='
 \i 02_datos_referencia.sql
+\echo '== 4/4 dispositivos de campo =='
+\i 03_dispositivos.sql

@@ -158,6 +158,8 @@ model Usuario {
   planesActivados       PlanContingencia[]
 
   @@index([rolId])
+  dispositivosRegistrados Dispositivo[]
+
   @@map("usuarios")
 }
 
@@ -182,6 +184,8 @@ model Embalse {
   umbrales    UmbralAlerta[]
   zonas       ZonaRiesgo[]
   planes      PlanContingencia[]
+
+  dispositivos Dispositivo[]
 
   @@map("embalses")
 }
@@ -228,6 +232,7 @@ model SensorNivel {
 
   lecturas     LecturaHidrologica[]
   inspecciones InspeccionCampo[]
+  canalDe      DispositivoSensor?
 
   @@index([embalseId, tipo])
   @@map("sensores_nivel")
@@ -429,4 +434,36 @@ model AuditLog {
   @@index([actorId, ts])
   @@index([accion, ts])
   @@map("audit_logs")
+}
+
+// 16 ─ dispositivos de campo (RF-14). La clave no se guarda: se deriva (ver device-registry).
+model Dispositivo {
+  id            String    @id @default(uuid()) @db.Uuid
+  codigo        String    @unique @db.VarChar(40)
+  nombre        String    @db.VarChar(120)
+  tipo          String    @db.VarChar(12)
+  estado        String    @default("ACTIVO") @db.VarChar(10)
+  embalseId     String    @map("embalse_id") @db.Uuid
+  embalse       Embalse   @relation(fields: [embalseId], references: [id])
+  claveVersion  Int       @default(1) @map("clave_version")
+  ultimaSenal   DateTime? @map("ultima_senal")
+  registradoPor String    @map("registrado_por") @db.Uuid
+  registrador   Usuario   @relation(fields: [registradoPor], references: [id])
+  creadoEn      DateTime  @default(now()) @map("creado_en")
+  revocadoEn    DateTime? @map("revocado_en")
+
+  canales DispositivoSensor[]
+
+  @@index([embalseId])
+  @@map("dispositivos")
+}
+
+model DispositivoSensor {
+  dispositivoId String      @map("dispositivo_id") @db.Uuid
+  dispositivo   Dispositivo @relation(fields: [dispositivoId], references: [id], onDelete: Cascade)
+  sensorId      String      @unique @map("sensor_id") @db.Uuid
+  sensor        SensorNivel @relation(fields: [sensorId], references: [id])
+
+  @@id([dispositivoId, sensorId])
+  @@map("dispositivo_sensores")
 }
