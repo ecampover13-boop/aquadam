@@ -12,6 +12,7 @@ import type {
   ConfirmarManualInput,
   CrearUsuarioInput,
   ActualizarUsuarioInput,
+  ConfigDispositivoInput,
   DispositivoConClaveDto,
   DispositivoDto,
   RegistrarDispositivoInput,
@@ -201,6 +202,9 @@ export class HttpDispositivosAdapter extends DispositivosPort {
   }
   revocar(id: string) {
     return p(this.http.post<DispositivoDto>(`${this.API}/gestion-dispositivos/${id}/revocar`, {}));
+  }
+  configurar(id: string, c: ConfigDispositivoInput) {
+    return p(this.http.put<DispositivoDto>(`${this.API}/gestion-dispositivos/${id}/configuracion`, c));
   }
 }
 

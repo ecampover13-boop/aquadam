@@ -19,6 +19,7 @@ import type {
   ConfirmarManualInput,
   CrearUsuarioInput,
   ActualizarUsuarioInput,
+  ConfigDispositivoInput,
   DispositivoConClaveDto,
   DispositivoDto,
   RegistrarDispositivoInput,
@@ -108,6 +109,7 @@ export abstract class DispositivosPort {
   abstract registrar(i: RegistrarDispositivoInput): Promise<DispositivoConClaveDto>;
   abstract rotarClave(id: string): Promise<DispositivoConClaveDto>;
   abstract revocar(id: string): Promise<DispositivoDto>;
+  abstract configurar(id: string, c: ConfigDispositivoInput): Promise<DispositivoDto>;
 }
 
 export abstract class AuditoriaPort {
