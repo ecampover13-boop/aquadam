@@ -9,7 +9,7 @@ Sitio (embalse)
 ```
 
 - Los dispositivos pertenecen al **sitio**, no a un usuario: si alguien se va, el equipo sigue en campo.
-- **ADMIN e INGENIERO** registran, rotan la clave y revocan (permiso `DISPOSITIVOS_GESTIONAR`). El resto de roles con `LECTURAS_VER` solo ve el estado.
+- **ADMIN e INGENIERO** conectan equipos, generan clave nueva y revocan (`DISPOSITIVOS_GESTIONAR`). **OPERADOR, INGENIERO y ADMIN** ajustan a distancia (`DISPOSITIVOS_CONFIGURAR`). El resto de roles con `LECTURAS_VER` solo ve el estado.
 - Quien registra queda en `registrado_por` y en la auditoría (`DISPOSITIVO_REGISTRAR`, `DISPOSITIVO_ROTAR_CLAVE`, `DISPOSITIVO_REVOCAR`).
 - Se pueden registrar equipos de cualquier tipo (`SENSOR`, `ESTACION`, `ACTUADOR`, `GENERICO`) con hasta 12 canales; el canal reutiliza los tipos de sensor existentes, así que un equipo nuevo no exige cambiar código.
 
@@ -37,15 +37,28 @@ Sitio (embalse)
 
 El código `simulador-campo` y similares siguen con el secreto compartido heredado mientras `INGEST_SECRETO_COMPARTIDO=true` (por defecto). Para producción ponga `false`: solo valdrán dispositivos registrados. Un código registrado nunca puede usar el secreto compartido.
 
-## Poner en marcha un ESP32
+## Poner en marcha un ESP32 (con el asistente)
 
-1. En la consola: **Dispositivos de campo → Registrar dispositivo**, plantilla «Sensor de nivel», elija el sitio y copie la clave.
-2. Cree `firmware/esp32/aquadam_nivel/config.local.h` copiando `config.h` y complete WiFi, servidor, código, clave y canal.
-3. Arduino IDE → placa «ESP32 Dev Module» → subir `aquadam_nivel.ino`. Cableado: HC-SR04 TRIG→GPIO5, ECHO→GPIO18 (ECHO a 3,3 V con divisor de tensión; el HC-SR04 saca 5 V), VCC 5 V, GND.
-4. Monitor serie a 115200: debe verse `HTTP 202`. El canal aparece con valor y «hace unos segundos» en la consola.
+1. Consola → **Dispositivos de campo → + Conectar un equipo**.
+2. **Equipo**: elija nivel, lluvia, caudal o estación completa. **Datos**: sitio y nombre (el código y los canales ya vienen sugeridos).
+3. **Conectar**: copie la clave, escriba su WiFi (2,4 GHz) y descargue `<codigo>.ino`: ya incluye servidor, código, clave y canales. Siga la guía de cableado que muestra la pantalla.
+4. En Arduino IDE (placa «ESP32 Dev Module», instale «esp32 by Espressif Systems») abra el archivo y pulse Subir. Monitor Serie a 115200.
+5. **Comprobar**: la pantalla se actualiza sola y muestra «¡Equipo conectado!» cuando el ESP32 habla por primera vez.
 
-Sin hardware: `node scripts/dispositivo-prueba.mjs --servidor http://localhost:8080 --codigo ESP32-RC-01 --clave <clave> --canal NV-RC-02 --valor 3.2 --n 3 --cada 2`.
+El ESP32 usa pines: HC-SR04 TRIG→GPIO5 y ECHO→GPIO18 (con divisor de tensión), pluviómetro→GPIO27, YF-S201→GPIO26.
+
+## Ajustes remotos (sin tocar la placa)
+
+En la tarjeta del equipo → **Ajustes del equipo**: intervalo de envío (5 s a 1 h), pausa, cota del sensor de nivel, calibración y número de mediciones.
+El ESP32 los descarga en cada ciclo con `GET /api/v1/dispositivos/configuracion` (firmado igual que un envío, con el cuerpo vacío) y responde
+`{version, intervaloS, enPausa, alturaSensorM, ajusteM, muestras, horaServidorMs}`. Esa consulta también lo marca «En línea» antes de enviar datos.
+Quien tiene `DISPOSITIVOS_CONFIGURAR` (OPERADOR, INGENIERO, ADMIN) ajusta; solo `DISPOSITIVOS_GESTIONAR` (INGENIERO, ADMIN) conecta, genera clave nueva y revoca.
+Cada cambio queda en la auditoría (`DISPOSITIVO_CONFIGURAR`) con el valor anterior y el nuevo.
+
+**Estados:** En línea (habló hace menos de 3 ciclos, mínimo 1 min) · En pausa · Sin señal · Esperando primera conexión · Revocado.
+
+Sin hardware: `node scripts/dispositivo-prueba.mjs --servidor http://localhost:8080 --codigo ESP32-RC-01 --clave <clave> --canal NV-RC-02 --valor 3.2 --n 3 --cada 2 --ajustes`.
 
 ## Base de datos existente
 
-La BD no usa `prisma migrate`. En una BD ya creada ejecute una vez `apps/api/database/03_dispositivos.sql` (es idempotente). `pnpm servidor --limpiar` recrea todo con las tablas nuevas.
+La BD no usa `prisma migrate`. En una BD ya creada ejecute una vez (también agrega las columnas de ajustes remotos) `apps/api/database/03_dispositivos.sql` (es idempotente). `pnpm servidor --limpiar` recrea todo con las tablas nuevas.

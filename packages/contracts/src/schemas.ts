@@ -155,3 +155,17 @@ export const RegistrarDispositivoSchema = z.object({
   canales: z.array(CanalDispositivoSchema).max(12),
 });
 export type RegistrarDispositivoInput = z.infer<typeof RegistrarDispositivoSchema>;
+
+/** Ajustes que la consola cambia y el equipo descarga solo (firmados) cada vez que consulta. */
+export const ConfigDispositivoSchema = z.object({
+  intervaloS: z.number().int().min(5, 'Mínimo 5 segundos').max(3600, 'Máximo 3600 segundos (1 hora)'),
+  enPausa: z.boolean(),
+  /** Cota a la que está instalado el sensor de nivel (m): nivel = cota − distancia medida + ajuste. */
+  alturaSensorM: z.number().finite().min(0).max(1000),
+  /** Calibración: se suma a la lectura de nivel (m). */
+  ajusteM: z.number().finite().min(-50).max(50),
+  /** Mediciones por envío; se toma la mediana (filtra ecos falsos). */
+  muestras: z.number().int().min(1).max(15),
+});
+export type ConfigDispositivoInput = z.infer<typeof ConfigDispositivoSchema>;
+export const CONFIG_DISPOSITIVO_DEFECTO: ConfigDispositivoInput = { intervaloS: 30, enPausa: false, alturaSensorM: 5, ajusteM: 0, muestras: 5 };

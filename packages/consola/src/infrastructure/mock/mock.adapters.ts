@@ -11,6 +11,7 @@ import type {
   CodigoError,
   CompuertaDto,
   ConfirmarManualInput,
+  ConfigDispositivoInput,
   CrearUsuarioInput,
   DispositivoConClaveDto,
   DispositivoDto,
@@ -34,7 +35,7 @@ import type {
   VerificacionCadenaDto,
   ZonaRiesgoDto,
 } from '@aquadam/contracts';
-import { ESTADOS_MANIOBRA, MENSAJES_ERROR } from '@aquadam/contracts';
+import { CONFIG_DISPOSITIVO_DEFECTO, ESTADOS_MANIOBRA, MENSAJES_ERROR } from '@aquadam/contracts';
 import { DomainError } from '@kernel/domain/domain-error';
 import { actorSistema, type Actor } from '@kernel/domain/actor';
 import { Maniobra } from '@dominio/gate-control/domain/model/maniobra';
@@ -319,7 +320,7 @@ export class MockDispositivosAdapter extends ConActor implements DispositivosPor
     const embalses = await this.mundo.hidrologia.estadoEmbalses();
     MockDispositivosAdapter.filas = embalses.map<DispositivoDto>((e) => ({
       id: `dem-${e.embalse.id}`, codigo: `SIM-${e.embalse.codigo}`, nombre: `Simulador de campo ${e.embalse.nombre}`, tipo: 'GENERICO', estado: 'ACTIVO',
-      embalseId: e.embalse.id, embalseNombre: e.embalse.nombre, claveVersion: 1, ultimaSenal: new Date().toISOString(), registradoPor: 'Demo', creadoEn: new Date().toISOString(), revocadoEn: null,
+      embalseId: e.embalse.id, embalseNombre: e.embalse.nombre, claveVersion: 1, configuracion: { ...CONFIG_DISPOSITIVO_DEFECTO }, configVersion: 1, ultimaSenal: new Date().toISOString(), registradoPor: 'Demo', creadoEn: new Date().toISOString(), revocadoEn: null,
       canales: sensores.filter((s) => s.embalseId === e.embalse.id).map((s) => ({ sensorId: s.id, codigo: s.codigo, tipo: s.tipo, unidad: s.unidad, estado: s.estado, ultimoValor: s.ultimoValor })),
     }));
     return MockDispositivosAdapter.filas;
@@ -360,10 +361,12 @@ export class MockDispositivosAdapter extends ConActor implements DispositivosPor
       if (!embalse) throw new DomainError('NO_ENCONTRADO', i.embalseId);
       const dispositivo: DispositivoDto = {
         id: crypto.randomUUID(), codigo: i.codigo, nombre: i.nombre, tipo: i.tipo, estado: 'ACTIVO', embalseId: i.embalseId, embalseNombre: embalse.embalse.nombre,
-        claveVersion: 1, ultimaSenal: null, registradoPor: this.actor().nombre, creadoEn: new Date().toISOString(), revocadoEn: null,
+        claveVersion: 1, configuracion: { ...CONFIG_DISPOSITIVO_DEFECTO }, configVersion: 1, ultimaSenal: null, registradoPor: this.actor().nombre, creadoEn: new Date().toISOString(), revocadoEn: null,
         canales: i.canales.map((c) => ({ sensorId: crypto.randomUUID(), codigo: c.codigo, tipo: c.tipo, unidad: c.unidad, estado: 'OK' as const, ultimoValor: null })),
       };
       filas.push(dispositivo);
+      // Demo: el "equipo" se conecta solo a los 6 s, para que el asistente muestre el final del recorrido.
+      setTimeout(() => { dispositivo.ultimaSenal = new Date().toISOString(); dispositivo.canales.forEach((c, k) => (c.ultimoValor = 3 + k)); }, 6000);
       return { dispositivo: structuredClone(dispositivo), clave: this.clave() };
     });
   }
@@ -374,6 +377,18 @@ export class MockDispositivosAdapter extends ConActor implements DispositivosPor
       const d = await this.cargar(id);
       d.claveVersion = siguienteVersion(d);
       return { dispositivo: structuredClone(d), clave: this.clave() };
+    });
+  }
+
+  configurar(id: string, c: ConfigDispositivoInput) {
+    return llamar(async () => {
+      const a = this.actor();
+      if (!a.permisos.has('DISPOSITIVOS_GESTIONAR') && !a.permisos.has('DISPOSITIVOS_CONFIGURAR')) throw new DomainError('PERMISO_DENEGADO', '');
+      const d = await this.cargar(id);
+      exigirActivo(d);
+      d.configuracion = { ...c };
+      d.configVersion += 1;
+      return structuredClone(d);
     });
   }
 

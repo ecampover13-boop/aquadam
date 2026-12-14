@@ -1,5 +1,5 @@
 import type { Actor } from '../../../../shared-kernel/domain/actor';
-import type { RegistrarDispositivoInput } from '@aquadam/contracts';
+import type { ConfigDispositivoInput, RegistrarDispositivoInput } from '@aquadam/contracts';
 import type { DispositivoVista } from './out';
 
 export interface GestionDispositivos {
@@ -7,6 +7,18 @@ export interface GestionDispositivos {
   registrar(i: RegistrarDispositivoInput, actor: Actor): Promise<{ dispositivo: DispositivoVista; clave: string }>;
   rotarClave(id: string, actor: Actor): Promise<{ dispositivo: DispositivoVista; clave: string }>;
   revocar(id: string, actor: Actor): Promise<DispositivoVista>;
+  /** Cambia los ajustes remotos del equipo (intervalo, pausa, calibración). El equipo los aplica al consultar. */
+  configurar(id: string, config: ConfigDispositivoInput, actor: Actor): Promise<DispositivoVista>;
+}
+
+/** Lo que el equipo descarga (ya autenticado por firma). */
+export interface ConfigRemota extends ConfigDispositivoInput {
+  version: number;
+  /** Hora del servidor (ms Unix): permite al equipo detectar si su reloj está desfasado. */
+  horaServidorMs: number;
+}
+export interface ConfiguracionRemota {
+  paraDispositivo(codigo: string): Promise<ConfigRemota>;
 }
 
 export interface PeticionFirmada {
@@ -23,4 +35,5 @@ export interface AutenticacionDispositivos {
 }
 
 export const GESTION_DISPOSITIVOS = Symbol('GestionDispositivos');
+export const CONFIGURACION_REMOTA = Symbol('ConfiguracionRemota');
 export const AUTENTICACION_DISPOSITIVOS = Symbol('AutenticacionDispositivos');

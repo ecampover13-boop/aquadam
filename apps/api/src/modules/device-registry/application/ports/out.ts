@@ -1,4 +1,4 @@
-import type { EstadoSensor, TipoSensor } from '@aquadam/contracts';
+import type { ConfigDispositivoInput, EstadoSensor, TipoSensor } from '@aquadam/contracts';
 import type { EstadoDispositivo } from '../../domain/dispositivo';
 
 export interface CanalVista {
@@ -24,6 +24,8 @@ export interface DispositivoVista {
   creadoEn: Date;
   revocadoEn: Date | null;
   canales: CanalVista[];
+  configuracion: ConfigDispositivoInput;
+  configVersion: number;
 }
 
 export interface CanalNuevo {
@@ -55,6 +57,7 @@ export interface DispositivoRepository {
   subirVersion(id: string, version: number): Promise<void>;
   revocar(id: string, cuando: Date): Promise<void>;
   tocarSenal(id: string, cuando: Date): Promise<void>;
+  guardarConfig(id: string, config: ConfigDispositivoInput, version: number): Promise<void>;
 }
 
 /** Deriva la clave de un dispositivo; no se almacena (RNF-02). */

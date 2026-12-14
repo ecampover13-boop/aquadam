@@ -1,57 +1,68 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import {
-  RegistrarDispositivoSchema,
-  TIPOS_DISPOSITIVO,
-  TIPOS_SENSOR,
-  type CanalDispositivoInput,
-  type DispositivoDto,
-  type TipoDispositivo,
-  type TipoSensor,
-} from '@aquadam/contracts';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ConfigDispositivoSchema, type ConfigDispositivoInput, type DispositivoConClaveDto, type DispositivoDto } from '@aquadam/contracts';
 import { DispositivosPort } from '../../core/ports';
 import { SesionStore } from '../../core/sesion.store';
 import { AvisosService } from '../../core/avisos.service';
 import { ReqDirective } from '../../core/traza';
-import { ConsolaStore } from '../../application/consola.store';
 import { DialogoComponent } from '../../shared/ui/dialogo.component';
-import { EstadoComponent } from '../../shared/ui/estado.component';
 import { EtiquetaPipe, HaceCuantoPipe, NumPipe } from '../../shared/formato';
+import { AsistenteEsp32Component } from './asistente-esp32.component';
 
-interface CanalEdit { codigo: string; tipo: TipoSensor; unidad: string; rangoMin: string; rangoMax: string; saltoMaximo: string }
+type Conexion = 'EN_LINEA' | 'EN_PAUSA' | 'SIN_SENAL' | 'NUNCA' | 'REVOCADO';
 
-const PLANTILLAS: { clave: string; texto: string; tipo: TipoDispositivo; canales: CanalEdit[] }[] = [
-  { clave: 'nivel', texto: 'Sensor de nivel (p. ej. ESP32 + HC-SR04)', tipo: 'SENSOR', canales: [{ codigo: '', tipo: 'NIVEL', unidad: 'm', rangoMin: '0', rangoMax: '20', saltoMaximo: '2' }] },
-  { clave: 'lluvia', texto: 'Pluviómetro', tipo: 'SENSOR', canales: [{ codigo: '', tipo: 'PRECIPITACION', unidad: 'mm', rangoMin: '0', rangoMax: '300', saltoMaximo: '50' }] },
-  { clave: 'estacion', texto: 'Estación (nivel + lluvia)', tipo: 'ESTACION', canales: [
-    { codigo: '', tipo: 'NIVEL', unidad: 'm', rangoMin: '0', rangoMax: '20', saltoMaximo: '2' },
-    { codigo: '', tipo: 'PRECIPITACION', unidad: 'mm', rangoMin: '0', rangoMax: '300', saltoMaximo: '50' },
-  ] },
-  { clave: 'otro', texto: 'Otro (definir canales a mano)', tipo: 'GENERICO', canales: [] },
-];
+/** Un equipo está «en línea» si habló hace menos de 3 ciclos de envío (mínimo 1 minuto). */
+export function conexionDe(d: Pick<DispositivoDto, 'estado' | 'ultimaSenal' | 'configuracion'>, ahora = Date.now()): Conexion {
+  if (d.estado === 'REVOCADO') return 'REVOCADO';
+  if (!d.ultimaSenal) return 'NUNCA';
+  const limite = Math.max(60_000, d.configuracion.intervaloS * 3000);
+  if (ahora - new Date(d.ultimaSenal).getTime() > limite) return 'SIN_SENAL';
+  return d.configuracion.enPausa ? 'EN_PAUSA' : 'EN_LINEA';
+}
+
+const ETIQUETA_CONEXION: Record<Conexion, string> = {
+  EN_LINEA: 'En línea', EN_PAUSA: 'En pausa', SIN_SENAL: 'Sin señal', NUNCA: 'Esperando primera conexión', REVOCADO: 'Revocado',
+};
+
+export const INTERVALOS_RAPIDOS = [10, 30, 60, 300, 900, 3600];
 
 /**
  * Dispositivos de campo (RF-15). Jerarquía de gestión: Sitio → Dispositivo → Canal.
- * ADMIN e INGENIERO registran, rotan la clave y revocan; los demás roles con acceso a lecturas solo ven el estado.
+ *  - ADMIN/INGENIERO (DISPOSITIVOS_GESTIONAR): conectan equipos, generan clave nueva y revocan.
+ *  - OPERADOR/INGENIERO/ADMIN (DISPOSITIVOS_CONFIGURAR): ajustan intervalo, pausa y calibración a distancia.
+ *  - El resto de roles con lecturas: solo ven el estado.
  */
 @Component({
   selector: 'aq-dispositivos',
   standalone: true,
-  imports: [ReqDirective, DialogoComponent, EstadoComponent, EtiquetaPipe, HaceCuantoPipe, NumPipe],
+  imports: [ReqDirective, DialogoComponent, EtiquetaPipe, HaceCuantoPipe, NumPipe, AsistenteEsp32Component],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="titulo">
       <div>
         <h1>Dispositivos de campo</h1>
-        <p class="ayuda">Sitio → Dispositivo (equipo con clave propia) → Canal (sensor que le pertenece). Un equipo solo puede enviar datos de sus canales.</p>
+        <p class="ayuda">Cada equipo (p. ej. un ESP32) pertenece a un sitio y mide uno o más canales. Desde aquí lo conecta, lo ajusta a distancia y vigila si está en línea.</p>
       </div>
       @if (puedeGestionar()) {
-        <button class="btn btn-primario" type="button" (click)="abrirRegistro()" data-testid="registrar-dispositivo">Registrar dispositivo</button>
+        <button class="btn btn-primario" type="button" (click)="abrirAsistente(null)" data-testid="registrar-dispositivo">+ Conectar un equipo</button>
       }
     </div>
 
+    @if (lista().length) {
+      <p class="resumen" role="status">
+        <span class="chip ok">{{ cuenta().EN_LINEA }} en línea</span>
+        @if (cuenta().EN_PAUSA) { <span class="chip">{{ cuenta().EN_PAUSA }} en pausa</span> }
+        @if (cuenta().SIN_SENAL) { <span class="chip mal">{{ cuenta().SIN_SENAL }} sin señal</span> }
+        @if (cuenta().NUNCA) { <span class="chip">{{ cuenta().NUNCA }} sin conectar aún</span> }
+      </p>
+    }
+
     @if (cargando()) { <p class="ayuda" role="status">Cargando dispositivos…</p> }
     @else if (grupos().length === 0) {
-      <p class="vacio" role="status" data-testid="sin-dispositivos">Todavía no hay dispositivos registrados.{{ puedeGestionar() ? ' Use «Registrar dispositivo» para dar de alta el primero.' : ' Quien administra el sistema puede registrarlos.' }}</p>
+      <div class="vacio" role="status" data-testid="sin-dispositivos">
+        <b>Todavía no hay equipos conectados.</b>
+        @if (puedeGestionar()) { <p>Pulse «Conectar un equipo»: el asistente lo guía paso a paso y le entrega el programa del ESP32 ya listo.</p> }
+        @else { <p>Quien administra el sistema puede conectarlos.</p> }
+      </div>
     }
 
     @for (g of grupos(); track g.embalseId) {
@@ -61,12 +72,12 @@ const PLANTILLAS: { clave: string; texto: string; tipo: TipoDispositivo; canales
           <article class="disp" [attr.data-dispositivo]="d.codigo" [class.revocado]="d.estado === 'REVOCADO'">
             <header>
               <div class="id"><b>{{ d.nombre }}</b><code>{{ d.codigo }}</code></div>
-              <aq-estado [valor]="d.estado" />
+              <span class="estado" [attr.data-conexion]="conexion(d)">{{ etiquetaConexion(d) }}</span>
             </header>
             <dl>
               <div><dt>Tipo</dt><dd>{{ d.tipo | etiqueta }}</dd></div>
               <div><dt>Última señal</dt><dd>{{ d.ultimaSenal | haceCuanto }}</dd></div>
-              <div><dt>Versión de clave</dt><dd>{{ d.claveVersion }}</dd></div>
+              <div><dt>Envía cada</dt><dd>{{ duracion(d.configuracion.intervaloS) }}</dd></div>
               <div><dt>Registrado por</dt><dd>{{ d.registradoPor }}</dd></div>
             </dl>
             <ul class="canales" aria-label="Canales de {{ d.nombre }}">
@@ -74,10 +85,13 @@ const PLANTILLAS: { clave: string; texto: string; tipo: TipoDispositivo; canales
                 <li><b>{{ c.codigo }}</b> · {{ c.tipo | etiqueta }} · {{ c.ultimoValor === null ? 'sin lecturas' : (c.ultimoValor | num: 2) + ' ' + c.unidad }}</li>
               } @empty { <li class="ayuda">Sin canales.</li> }
             </ul>
-            @if (puedeGestionar() && d.estado === 'ACTIVO') {
+            @if (d.estado === 'ACTIVO') {
               <div class="acciones">
-                <button class="btn" type="button" (click)="confirmar.set({ tipo: 'rotar', d })">Rotar clave</button>
-                <button class="btn" type="button" (click)="confirmar.set({ tipo: 'revocar', d })">Revocar</button>
+                @if (puedeConfigurar()) { <button class="btn" type="button" (click)="abrirAjustes(d)" data-testid="ajustes">Ajustes del equipo</button> }
+                @if (puedeGestionar()) {
+                  <button class="btn" type="button" (click)="confirmar.set({ tipo: 'rotar', d })">Nueva clave y programa</button>
+                  <button class="btn" type="button" (click)="confirmar.set({ tipo: 'revocar', d })">Revocar</button>
+                }
               </div>
             }
           </article>
@@ -85,126 +99,103 @@ const PLANTILLAS: { clave: string; texto: string; tipo: TipoDispositivo; canales
       </section>
     }
 
-    <aq-dialogo titulo="Registrar dispositivo" [abierto]="registrando()" (cerrado)="registrando.set(false)">
-      <div class="campo"><label for="d-plantilla">¿Qué equipo es?</label>
-        <select id="d-plantilla" (change)="aplicarPlantilla($any($event.target).value)">
-          @for (p of plantillas; track p.clave) { <option [value]="p.clave">{{ p.texto }}</option> }
-        </select></div>
-      <div class="campo"><label for="d-sitio">Sitio (embalse)</label>
-        <select id="d-sitio" [value]="embalseId()" (change)="embalseId.set($any($event.target).value)">
-          @for (e of consola.embalses(); track e.embalse.id) { <option [value]="e.embalse.id">{{ e.embalse.nombre }}</option> }
-        </select></div>
-      <div class="campo"><label for="d-codigo">Código del dispositivo</label>
-        <input id="d-codigo" autocomplete="off" placeholder="ESP32-RC-01" [value]="codigo()" (input)="codigo.set($any($event.target).value)" />
-        <span class="ayuda">Es el identificador que el equipo envía (X-Device-Id). Letras, números, punto y guiones.</span></div>
-      <div class="campo"><label for="d-nombre">Nombre</label>
-        <input id="d-nombre" autocomplete="off" placeholder="Nivel aguas arriba" [value]="nombre()" (input)="nombre.set($any($event.target).value)" /></div>
-      <div class="campo"><label for="d-tipo">Tipo</label>
-        <select id="d-tipo" [value]="tipo()" (change)="tipo.set($any($event.target).value)">
-          @for (t of tipos; track t) { <option [value]="t">{{ t | etiqueta }}</option> }
-        </select></div>
+    <aq-asistente-esp32 [abierto]="asistente()" [inicio]="inicioAsistente()" (cerradoAsistente)="asistente.set(false)" (cambio)="recargar()" />
 
-      <fieldset class="canales-edit">
-        <legend>Canales (sensores del equipo)</legend>
-        @for (c of canales(); track $index) {
-          <div class="canal">
-            <input aria-label="Código del canal" placeholder="NV-RC-02" [value]="c.codigo" (input)="cambiarCanal($index, 'codigo', $any($event.target).value)" />
-            <select aria-label="Tipo de canal" [value]="c.tipo" (change)="cambiarCanal($index, 'tipo', $any($event.target).value)">
-              @for (t of tiposSensor; track t) { <option [value]="t">{{ t | etiqueta }}</option> }
-            </select>
-            <input aria-label="Unidad" placeholder="m" [value]="c.unidad" (input)="cambiarCanal($index, 'unidad', $any($event.target).value)" />
-            <input aria-label="Mínimo" inputmode="decimal" placeholder="mín" [value]="c.rangoMin" (input)="cambiarCanal($index, 'rangoMin', $any($event.target).value)" />
-            <input aria-label="Máximo" inputmode="decimal" placeholder="máx" [value]="c.rangoMax" (input)="cambiarCanal($index, 'rangoMax', $any($event.target).value)" />
-            <input aria-label="Salto máximo entre lecturas" inputmode="decimal" placeholder="salto" [value]="c.saltoMaximo" (input)="cambiarCanal($index, 'saltoMaximo', $any($event.target).value)" />
-            <button class="btn btn-texto" type="button" (click)="quitarCanal($index)" aria-label="Quitar canal">✕</button>
+    <aq-dialogo [titulo]="'Ajustes de ' + (editando()?.codigo ?? '')" [abierto]="!!editando()" (cerrado)="editando.set(null)">
+      @if (editando(); as d) {
+        <p class="ayuda">Los cambios viajan al ESP32 solos: los toma en su próxima consulta (hasta {{ duracion(d.configuracion.intervaloS) }}). No hay que tocar la placa.</p>
+        <fieldset class="campo">
+          <legend>¿Cada cuánto envía datos?</legend>
+          <div class="chips">
+            @for (s of intervalos; track s) {
+              <button type="button" class="chip-btn" [class.sel]="cfg().intervaloS === s" (click)="poner('intervaloS', s)">{{ duracion(s) }}</button>
+            }
           </div>
+          <label for="c-int">Otro valor (segundos, de 5 a 3600)</label>
+          <input id="c-int" inputmode="numeric" [value]="cfg().intervaloS" (input)="poner('intervaloS', num($any($event.target).value))" />
+        </fieldset>
+        <label class="check"><input type="checkbox" [checked]="cfg().enPausa" (change)="poner('enPausa', $any($event.target).checked)" /> Pausar el envío de datos (el equipo sigue encendido y consultando)</label>
+        @if (tieneNivel(d)) {
+          <div class="campo"><label for="c-alt">Cota del sensor de nivel (m)</label>
+            <input id="c-alt" inputmode="decimal" [value]="cfg().alturaSensorM" (input)="poner('alturaSensorM', num($any($event.target).value))" />
+            <span class="ayuda">Altura a la que está instalado el sensor. Nivel = cota − distancia medida + calibración.</span></div>
+          <div class="campo"><label for="c-adj">Calibración (m)</label>
+            <input id="c-adj" inputmode="decimal" [value]="cfg().ajusteM" (input)="poner('ajusteM', num($any($event.target).value))" />
+            <span class="ayuda">Si el equipo marca 0,10 m de más, escriba −0,10.</span></div>
         }
-        <button class="btn btn-texto" type="button" (click)="agregarCanal()">+ Agregar canal</button>
-        <span class="ayuda">Mínimo y máximo definen el rango válido; «salto» es el cambio máximo aceptado entre dos lecturas seguidas (RN-09).</span>
-      </fieldset>
-      @if (errorForm()) { <p class="error" role="alert">{{ errorForm() }}</p> }
-      <ng-container ngProjectAs="[pie]">
-        <button class="btn" type="button" (click)="registrando.set(false)">Volver</button>
-        <button class="btn btn-primario" type="button" [disabled]="guardando()" (click)="registrar()" data-testid="confirmar-registro">Registrar</button>
-      </ng-container>
-    </aq-dialogo>
-
-    <aq-dialogo [titulo]="'Clave de ' + (entrega()?.dispositivo?.codigo ?? '')" [abierto]="!!entrega()" (cerrado)="entrega.set(null)">
-      @if (entrega(); as e) {
-        <p><b>Cópiela ahora.</b> Por seguridad no se guarda ni se puede volver a ver; si la pierde, rote la clave.</p>
-        <code class="clave" data-testid="clave-dispositivo">{{ e.clave }}</code>
-        <p class="ayuda">En el equipo configure: servidor <code>{{ origen }}</code>, código <code>{{ e.dispositivo.codigo }}</code> y esta clave. Las lecturas se firman con HMAC-SHA256 (ver docs/dispositivos).</p>
+        <div class="campo"><label for="c-mue">Mediciones por envío (1 a 15)</label>
+          <input id="c-mue" inputmode="numeric" [value]="cfg().muestras" (input)="poner('muestras', num($any($event.target).value))" />
+          <span class="ayuda">Más mediciones = lectura más estable, pero el ciclo dura un poco más.</span></div>
+        @if (errorCfg()) { <p class="error" role="alert">{{ errorCfg() }}</p> }
       }
       <ng-container ngProjectAs="[pie]">
-        <button class="btn" type="button" (click)="copiar()">Copiar clave</button>
-        <button class="btn btn-primario" type="button" (click)="entrega.set(null)">Ya la guardé</button>
+        <button class="btn" type="button" (click)="editando.set(null)">Cancelar</button>
+        <button class="btn btn-primario" type="button" [disabled]="guardando()" (click)="guardarAjustes()" data-testid="guardar-ajustes">Guardar ajustes</button>
       </ng-container>
     </aq-dialogo>
 
-    <aq-dialogo [titulo]="confirmar()?.tipo === 'rotar' ? 'Rotar clave' : 'Revocar dispositivo'" [abierto]="!!confirmar()" (cerrado)="confirmar.set(null)">
+    <aq-dialogo [titulo]="confirmar()?.tipo === 'rotar' ? 'Nueva clave y programa' : 'Revocar dispositivo'" [abierto]="!!confirmar()" (cerrado)="confirmar.set(null)">
       @if (confirmar(); as c) {
         @if (c.tipo === 'rotar') {
-          <p>Se generará una clave nueva para <b>{{ c.d.codigo }}</b> y la actual dejará de valer de inmediato. Tendrá que cargar la nueva en el equipo.</p>
+          <p>Se generará una clave nueva para <b>{{ c.d.codigo }}</b> y la actual <b>dejará de valer de inmediato</b>. Luego descargará el programa actualizado y deberá volver a cargarlo en el ESP32.</p>
         } @else {
-          <p>El dispositivo <b>{{ c.d.codigo }}</b> dejará de poder enviar datos y <b>no se puede deshacer</b>. Para volver a usar el equipo hay que registrar uno nuevo. Sus lecturas anteriores se conservan.</p>
+          <p>El dispositivo <b>{{ c.d.codigo }}</b> dejará de poder enviar datos y <b>no se puede deshacer</b>. Para volver a usar el equipo hay que conectarlo como uno nuevo. Sus lecturas anteriores se conservan.</p>
         }
       }
       <ng-container ngProjectAs="[pie]">
         <button class="btn" type="button" (click)="confirmar.set(null)">Volver</button>
-        <button class="btn btn-primario" type="button" [disabled]="guardando()" (click)="ejecutar()" data-testid="confirmar-accion">{{ confirmar()?.tipo === 'rotar' ? 'Rotar clave' : 'Revocar' }}</button>
+        <button class="btn btn-primario" type="button" [disabled]="guardando()" (click)="ejecutar()" data-testid="confirmar-accion">{{ confirmar()?.tipo === 'rotar' ? 'Generar clave nueva' : 'Revocar' }}</button>
       </ng-container>
     </aq-dialogo>
   `,
   styles: `
     .titulo { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
     .ayuda { color:var(--tinta-3); font-size:var(--t-sm); margin:4px 0 0; }
-    .vacio { padding:12px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel); }
-    .sitio { margin-bottom:18px; }
-    .sitio h2 { font-size:var(--t-lg, 1.1rem); margin:0 0 8px; }
+    .error { color:var(--critico); }
+    .resumen { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+    .chip { padding:2px 10px; border:1px solid var(--linea); border-radius:999px; font-size:var(--t-sm); }
+    .chip.ok { border-color:var(--ok, #2e7d32); } .chip.mal { border-color:var(--critico); color:var(--critico); }
+    .vacio { padding:14px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel); }
+    .sitio { margin-bottom:18px; } .sitio h2 { font-size:var(--t-lg, 1.1rem); margin:0 0 8px; }
     .disp { border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel); padding:12px; margin-bottom:8px; }
     .disp.revocado { opacity:.7; }
     .disp header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .id { display:flex; flex-direction:column; } .id code { color:var(--tinta-3); }
+    .estado { padding:2px 10px; border-radius:999px; border:1px solid var(--linea); font-size:var(--t-sm); }
+    .estado[data-conexion='EN_LINEA'] { border-color:var(--ok, #2e7d32); color:var(--ok, #2e7d32); }
+    .estado[data-conexion='SIN_SENAL'] { border-color:var(--critico); color:var(--critico); }
     dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px 12px; margin:10px 0; }
     dt { color:var(--tinta-3); font-size:var(--t-xs); } dd { margin:0; }
     .canales { list-style:none; margin:0 0 8px; padding:0; font-size:var(--t-sm); display:flex; flex-direction:column; gap:2px; }
     .acciones { display:flex; gap:8px; flex-wrap:wrap; }
-    .campo { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
-    .campo input, .campo select, .canal input, .canal select { font:inherit; padding:6px 8px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel-alto); color:var(--tinta); min-width:0; }
-    .canales-edit { border:1px solid var(--linea-suave); border-radius:var(--radio); padding:8px; }
-    .canal { display:grid; grid-template-columns: 1.4fr 1.2fr .7fr .7fr .7fr .7fr auto; gap:4px; margin-bottom:6px; }
-    .clave { display:block; padding:10px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel-alto); overflow-wrap:anywhere; user-select:all; margin:8px 0; }
-    .error { color:var(--critico); }
-    /* Teléfono (ADR-09 paso 5): los canales pasan a dos filas */
-    @media (max-width: 600px) { .canal { grid-template-columns: 1fr 1fr 1fr; } .canal input:first-child { grid-column: 1 / -1; } }
+    .campo { display:flex; flex-direction:column; gap:4px; margin-bottom:10px; border:0; padding:0; }
+    .campo input, .check input[type='text'] { font:inherit; padding:6px 8px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel-alto); color:var(--tinta); }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+    .chip-btn { font:inherit; padding:4px 12px; border:1px solid var(--linea); border-radius:999px; background:var(--panel-alto); color:var(--tinta); cursor:pointer; }
+    .chip-btn.sel { background:var(--acento, #1a6f8a); color:#fff; border-color:transparent; }
+    .check { display:flex; gap:8px; align-items:flex-start; margin:10px 0; }
   `,
 })
 export class DispositivosPage {
-  protected readonly consola = inject(ConsolaStore);
   private readonly puerto = inject(DispositivosPort);
   private readonly sesion = inject(SesionStore);
   private readonly avisos = inject(AvisosService);
 
-  protected readonly plantillas = PLANTILLAS;
-  protected readonly tipos = TIPOS_DISPOSITIVO;
-  protected readonly tiposSensor = TIPOS_SENSOR;
-  protected readonly origen = location.origin;
-
+  protected readonly intervalos = INTERVALOS_RAPIDOS;
   protected readonly lista = signal<DispositivoDto[]>([]);
   protected readonly cargando = signal(true);
   protected readonly guardando = signal(false);
   protected readonly puedeGestionar = computed(() => this.sesion.tiene('DISPOSITIVOS_GESTIONAR'));
+  protected readonly puedeConfigurar = computed(() => this.sesion.tiene('DISPOSITIVOS_GESTIONAR') || this.sesion.tiene('DISPOSITIVOS_CONFIGURAR'));
+  /** Reloj para recalcular «en línea» sin recargar. */
+  private readonly ahora = signal(Date.now());
 
-  protected readonly registrando = signal(false);
-  protected readonly entrega = signal<{ dispositivo: DispositivoDto; clave: string } | null>(null);
+  protected readonly asistente = signal(false);
+  protected readonly inicioAsistente = signal<DispositivoConClaveDto | null>(null);
   protected readonly confirmar = signal<{ tipo: 'rotar' | 'revocar'; d: DispositivoDto } | null>(null);
-  protected readonly errorForm = signal('');
-
-  protected readonly embalseId = signal('');
-  protected readonly codigo = signal('');
-  protected readonly nombre = signal('');
-  protected readonly tipo = signal<TipoDispositivo>('SENSOR');
-  protected readonly canales = signal<CanalEdit[]>([]);
+  protected readonly editando = signal<DispositivoDto | null>(null);
+  protected readonly cfg = signal<ConfigDispositivoInput>({ intervaloS: 30, enPausa: false, alturaSensorM: 5, ajusteM: 0, muestras: 5 });
+  protected readonly errorCfg = signal('');
 
   protected readonly grupos = computed(() => {
     const m = new Map<string, { embalseId: string; nombre: string; dispositivos: DispositivoDto[] }>();
@@ -216,63 +207,68 @@ export class DispositivosPage {
     return [...m.values()];
   });
 
+  protected readonly cuenta = computed(() => {
+    const c: Record<Conexion, number> = { EN_LINEA: 0, EN_PAUSA: 0, SIN_SENAL: 0, NUNCA: 0, REVOCADO: 0 };
+    for (const d of this.lista()) c[conexionDe(d, this.ahora())]++;
+    return c;
+  });
+
   constructor() {
     void this.recargar();
+    // Estado en vivo: vuelve a consultar cada 10 s mientras la pantalla está abierta.
+    const id = setInterval(() => { this.ahora.set(Date.now()); void this.recargar(); }, 10_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(id));
   }
 
-  private async recargar() {
+  protected conexion(d: DispositivoDto) { return conexionDe(d, this.ahora()); }
+  protected etiquetaConexion(d: DispositivoDto) { return ETIQUETA_CONEXION[this.conexion(d)]; }
+  protected tieneNivel(d: DispositivoDto) { return d.canales.some((c) => c.tipo === 'NIVEL'); }
+  protected num(v: string) { return v.trim() === '' ? NaN : Number(v.replace(',', '.')); }
+
+  protected duracion(s: number): string {
+    if (s < 60) return `${s} s`;
+    if (s < 3600) return `${Math.round(s / 60)} min`;
+    return `${Math.round(s / 3600)} h`;
+  }
+
+  protected async recargar() {
     try {
       this.lista.set(await this.puerto.listar());
     } catch (e) {
-      this.avisos.error(e);
+      if (this.cargando()) this.avisos.error(e);
     } finally {
       this.cargando.set(false);
     }
   }
 
-  protected abrirRegistro() {
-    this.errorForm.set('');
-    this.embalseId.set(this.consola.embalses().at(0)?.embalse.id ?? '');
-    this.codigo.set('');
-    this.nombre.set('');
-    this.aplicarPlantilla(PLANTILLAS[0].clave);
-    this.registrando.set(true);
+  protected abrirAsistente(inicio: DispositivoConClaveDto | null) {
+    this.inicioAsistente.set(inicio);
+    this.asistente.set(true);
   }
 
-  protected aplicarPlantilla(clave: string) {
-    const p = PLANTILLAS.find((x) => x.clave === clave) ?? PLANTILLAS[0];
-    this.tipo.set(p.tipo);
-    this.canales.set(p.canales.map((c) => ({ ...c })));
+  protected abrirAjustes(d: DispositivoDto) {
+    this.cfg.set({ ...d.configuracion });
+    this.errorCfg.set('');
+    this.editando.set(d);
   }
 
-  protected cambiarCanal(i: number, campo: keyof CanalEdit, valor: string) {
-    this.canales.update((l) => l.map((c, k) => (k === i ? { ...c, [campo]: valor } : c)));
-  }
-  protected agregarCanal() {
-    this.canales.update((l) => [...l, { codigo: '', tipo: 'NIVEL', unidad: 'm', rangoMin: '0', rangoMax: '20', saltoMaximo: '2' }]);
-  }
-  protected quitarCanal(i: number) {
-    this.canales.update((l) => l.filter((_, k) => k !== i));
+  protected poner<K extends keyof ConfigDispositivoInput>(k: K, v: ConfigDispositivoInput[K]) {
+    this.cfg.update((c) => ({ ...c, [k]: v }));
   }
 
-  protected async registrar() {
-    const num = (v: string) => (v.trim() === '' ? NaN : Number(v.replace(',', '.')));
-    const canales = this.canales().map<CanalDispositivoInput>((c) => ({
-      codigo: c.codigo, tipo: c.tipo, unidad: c.unidad, rangoMin: num(c.rangoMin), rangoMax: num(c.rangoMax), saltoMaximo: num(c.saltoMaximo),
-    }));
-    const r = RegistrarDispositivoSchema.safeParse({ codigo: this.codigo(), nombre: this.nombre(), tipo: this.tipo(), embalseId: this.embalseId(), canales });
+  protected async guardarAjustes() {
+    const d = this.editando();
+    if (!d) return;
+    const r = ConfigDispositivoSchema.safeParse(this.cfg());
     if (!r.success) {
-      const i = r.error.issues[0];
-      const donde = i.path[0] === 'canales' ? `Canal ${Number(i.path[1]) + 1}` : String(i.path[0] ?? '');
-      this.errorForm.set(`Revise ${donde}: ${i.message}. Corrija el dato y vuelva a intentarlo.`);
+      this.errorCfg.set(`${r.error.issues[0].message}. Corrija el valor y vuelva a guardar.`);
       return;
     }
-    this.errorForm.set('');
     this.guardando.set(true);
     try {
-      const res = await this.puerto.registrar(r.data);
-      this.registrando.set(false);
-      this.entrega.set(res);
+      await this.puerto.configurar(d.id, r.data);
+      this.avisos.exito(`Ajustes de ${d.codigo} guardados. El equipo los aplicará en su próxima consulta.`);
+      this.editando.set(null);
       await this.recargar();
     } catch (e) {
       this.avisos.error(e);
@@ -287,29 +283,19 @@ export class DispositivosPage {
     this.guardando.set(true);
     try {
       if (c.tipo === 'rotar') {
-        this.entrega.set(await this.puerto.rotarClave(c.d.id));
-        this.avisos.exito(`Clave de ${c.d.codigo} rotada. La anterior ya no vale.`);
+        const nuevo = await this.puerto.rotarClave(c.d.id);
+        this.confirmar.set(null);
+        this.abrirAsistente(nuevo);
       } else {
         await this.puerto.revocar(c.d.id);
         this.avisos.exito(`Dispositivo ${c.d.codigo} revocado.`);
+        this.confirmar.set(null);
       }
-      this.confirmar.set(null);
       await this.recargar();
     } catch (e) {
       this.avisos.error(e);
     } finally {
       this.guardando.set(false);
-    }
-  }
-
-  protected async copiar() {
-    const e = this.entrega();
-    if (!e) return;
-    try {
-      await navigator.clipboard.writeText(e.clave);
-      this.avisos.exito('Clave copiada.');
-    } catch {
-      this.avisos.info('No se pudo copiar automáticamente. Seleccione la clave y cópiela a mano.');
     }
   }
 }

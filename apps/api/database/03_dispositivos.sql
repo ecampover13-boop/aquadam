@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS dispositivos (
   revocado_en    timestamp(3),
   CONSTRAINT chk_dispositivo_revocado CHECK ((estado = 'REVOCADO') = (revocado_en IS NOT NULL))
 );
+-- Ajustes remotos (paso 5 de la guía): el equipo los descarga firmados; config_version sube con cada cambio.
+ALTER TABLE dispositivos ADD COLUMN IF NOT EXISTS configuracion jsonb NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE dispositivos ADD COLUMN IF NOT EXISTS config_version integer NOT NULL DEFAULT 1;
 CREATE INDEX IF NOT EXISTS dispositivos_embalse_id_idx ON dispositivos (embalse_id);
 
 -- Un sensor pertenece a un solo dispositivo (así un equipo no puede enviar lecturas de un canal ajeno).
@@ -34,3 +37,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON dispositivos, dispositivo_sensores TO aq
 -- Permiso nuevo para ADMIN e INGENIERO (no se duplica si ya está).
 UPDATE roles SET permisos = permisos || '["DISPOSITIVOS_GESTIONAR"]'::jsonb
  WHERE codigo IN ('ADMIN', 'INGENIERO') AND NOT permisos @> '["DISPOSITIVOS_GESTIONAR"]'::jsonb;
+
+-- Permiso para ajustar equipos sin poder registrarlos ni revocarlos.
+UPDATE roles SET permisos = permisos || '["DISPOSITIVOS_CONFIGURAR"]'::jsonb
+ WHERE codigo IN ('ADMIN', 'INGENIERO', 'OPERADOR') AND NOT permisos @> '["DISPOSITIVOS_CONFIGURAR"]'::jsonb;
