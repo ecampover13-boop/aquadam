@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
+import { CONFIG_DISPOSITIVO_DEFECTO, ConfigDispositivoSchema, type ConfigDispositivoInput } from '@aquadam/contracts';
 import { DispositivosService } from '../../application/use-cases/dispositivos.service';
 import { ClaveDerivadaHmac } from '../../infrastructure/out/clave-derivada.adapter';
 import type { DispositivoNuevo, DispositivoRepository, DispositivoVista } from '../../application/ports/out';
@@ -10,6 +11,7 @@ import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 const actor = (rol: string, permisos: string[]): Actor => ({ id: '11111111-1111-4111-8111-111111111111', nombre: rol, rol, permisos: new Set(permisos) });
 const ING = actor('INGENIERO', ['DISPOSITIVOS_GESTIONAR', 'LECTURAS_VER']);
 const OPE = actor('OPERADOR', ['LECTURAS_VER']);
+const OPE_CFG = actor('OPERADOR', ['LECTURAS_VER', 'DISPOSITIVOS_CONFIGURAR']);
 const CIU = actor('CIUDADANO', ['SEMAFORO_VER']);
 
 class RepoMemoria implements DispositivoRepository {
@@ -18,7 +20,7 @@ class RepoMemoria implements DispositivoRepository {
   async crear(d: DispositivoNuevo) {
     if ([...this.filas.values()].some((x) => x.codigo === d.codigo)) throw new DomainError('DISPOSITIVO_DUPLICADO', 'dup');
     const v: DispositivoVista = {
-      id: d.id, codigo: d.codigo, nombre: d.nombre, tipo: d.tipo, estado: 'ACTIVO', embalseId: d.embalseId, embalseNombre: 'Embalse', claveVersion: 1,
+      id: d.id, codigo: d.codigo, nombre: d.nombre, tipo: d.tipo, estado: 'ACTIVO', embalseId: d.embalseId, embalseNombre: 'Embalse', claveVersion: 1, configuracion: { ...CONFIG_DISPOSITIVO_DEFECTO }, configVersion: 1,
       ultimaSenal: null, registradoPor: 'Ing', creadoEn: new Date(), revocadoEn: null,
       canales: d.canales.map((c) => ({ sensorId: `s-${c.codigo}`, codigo: c.codigo, tipo: c.tipo, unidad: c.unidad, estado: 'OK' as const, ultimoValor: null })),
     };
@@ -30,6 +32,7 @@ class RepoMemoria implements DispositivoRepository {
   async listar() { return [...this.filas.values()]; }
   async subirVersion(id: string, v: number) { this.filas.set(id, { ...this.filas.get(id)!, claveVersion: v }); }
   async revocar(id: string, c: Date) { this.filas.set(id, { ...this.filas.get(id)!, estado: 'REVOCADO', revocadoEn: c }); }
+  async guardarConfig(id: string, c: ConfigDispositivoInput, v: number) { this.filas.set(id, { ...this.filas.get(id)!, configuracion: c, configVersion: v }); }
   async tocarSenal(id: string, c: Date) { this.filas.set(id, { ...this.filas.get(id)!, ultimaSenal: c }); }
 }
 
@@ -129,4 +132,42 @@ test('[TC-1020][RNF-02][RF-15] la clave derivada es estable por versión, distin
   assert.notEqual(c.derivar('d1', 1), c.derivar('d1', 2));
   assert.notEqual(c.derivar('d1', 1), c.derivar('d2', 1));
   assert.notEqual(c.derivar('d1', 1), new ClaveDerivadaHmac('otro').derivar('d1', 1));
+});
+
+test('[TC-1023][RF-15][RF-02] el operador con permiso de configurar ajusta el equipo pero no lo registra ni lo revoca; sin el permiso no puede ajustar', async () => {
+  const { svc, auditoria } = crear();
+  const { dispositivo } = await svc.registrar(REGISTRO, ING);
+  const nueva = { ...CONFIG_DISPOSITIVO_DEFECTO, intervaloS: 60, ajusteM: -0.15 };
+  const r = await svc.configurar(dispositivo.id, nueva, OPE_CFG);
+  assert.equal(r.configVersion, 2);
+  assert.equal(r.configuracion.intervaloS, 60);
+  await assert.rejects(svc.configurar(dispositivo.id, nueva, OPE), { codigo: 'PERMISO_DENEGADO' });
+  await assert.rejects(svc.revocar(dispositivo.id, OPE_CFG), { codigo: 'PERMISO_DENEGADO' });
+  await assert.rejects(svc.registrar({ ...REGISTRO, codigo: 'X-0001' }, OPE_CFG), { codigo: 'PERMISO_DENEGADO' });
+  assert.ok(auditoria.includes('DISPOSITIVO_CONFIGURAR:OK'));
+});
+
+test('[TC-1024][RF-15][RN-D1] el equipo descarga su configuración vigente con la versión; un revocado ya no puede configurarse ni descargarla', async () => {
+  const { svc } = crear();
+  const { dispositivo } = await svc.registrar(REGISTRO, ING);
+  await svc.configurar(dispositivo.id, { ...CONFIG_DISPOSITIVO_DEFECTO, enPausa: true }, ING);
+  const c = await svc.paraDispositivo('ESP32-RC-01');
+  assert.equal(c.enPausa, true);
+  assert.equal(c.version, 2);
+  assert.equal(c.horaServidorMs, AHORA.getTime());
+  await svc.revocar(dispositivo.id, ING);
+  await assert.rejects(svc.paraDispositivo('ESP32-RC-01'), { codigo: 'DISPOSITIVO_REVOCADO' });
+  await assert.rejects(svc.configurar(dispositivo.id, CONFIG_DISPOSITIVO_DEFECTO, ING), { codigo: 'DISPOSITIVO_REVOCADO' });
+});
+
+test('[TC-1025][RF-15] los ajustes se validan: intervalo entre 5 y 3600 s, muestras 1..15 y calibración acotada', () => {
+  const ok = (c: Partial<ConfigDispositivoInput>) => ConfigDispositivoSchema.safeParse({ ...CONFIG_DISPOSITIVO_DEFECTO, ...c }).success;
+  assert.equal(ok({}), true);
+  assert.equal(ok({ intervaloS: 4 }), false);
+  assert.equal(ok({ intervaloS: 3601 }), false);
+  assert.equal(ok({ intervaloS: 10.5 }), false);
+  assert.equal(ok({ muestras: 0 }), false);
+  assert.equal(ok({ muestras: 16 }), false);
+  assert.equal(ok({ ajusteM: 51 }), false);
+  assert.equal(ok({ alturaSensorM: -1 }), false);
 });

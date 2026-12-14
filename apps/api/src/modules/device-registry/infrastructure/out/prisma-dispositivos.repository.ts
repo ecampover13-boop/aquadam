@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import type { TipoSensor, EstadoSensor } from '@aquadam/contracts';
+import { CONFIG_DISPOSITIVO_DEFECTO, type TipoSensor, type EstadoSensor, type ConfigDispositivoInput } from '@aquadam/contracts';
 import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 import type { PrismaService } from '../../../../platform/persistence/prisma.service';
 import type { DispositivoNuevo, DispositivoRepository, DispositivoVista } from '../../application/ports/out';
@@ -25,6 +25,8 @@ const aVista = (f: Fila): DispositivoVista => ({
   registradoPor: f.registrador.nombre,
   creadoEn: f.creadoEn,
   revocadoEn: f.revocadoEn,
+  configuracion: { ...CONFIG_DISPOSITIVO_DEFECTO, ...(f.configuracion as Partial<ConfigDispositivoInput>) },
+  configVersion: f.configVersion,
   canales: f.canales
     .map((c) => ({
       sensorId: c.sensor.id,
@@ -93,6 +95,10 @@ export class PrismaDispositivoRepository implements DispositivoRepository {
 
   async revocar(id: string, cuando: Date) {
     await this.prisma.db().dispositivo.update({ where: { id }, data: { estado: 'REVOCADO', revocadoEn: cuando } });
+  }
+
+  async guardarConfig(id: string, config: ConfigDispositivoInput, version: number) {
+    await this.prisma.db().dispositivo.update({ where: { id }, data: { configuracion: config, configVersion: version } });
   }
 
   async tocarSenal(id: string, cuando: Date) {

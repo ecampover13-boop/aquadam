@@ -1,12 +1,12 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { RegistrarDispositivoInput } from '@aquadam/contracts';
+import type { ConfigDispositivoInput, RegistrarDispositivoInput } from '@aquadam/contracts';
 import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 import { actorSistema, type Actor } from '../../../../shared-kernel/domain/actor';
 import { exigirPermiso } from '../../../../shared-kernel/application/autorizacion';
 import { ejecutarAuditado } from '../../../../shared-kernel/application/ejecutar-auditado';
 import type { AuditTrailPort, ClockPort, IdGeneratorPort, UnitOfWorkPort } from '../../../../shared-kernel/application/ports';
 import { RegistroNonces, canalesAjenos, exigirActivo, siguienteVersion, validarCanalesUnicos } from '../../domain/dispositivo';
-import type { AutenticacionDispositivos, GestionDispositivos, PeticionFirmada } from '../ports/in';
+import type { AutenticacionDispositivos, ConfigRemota, ConfiguracionRemota, GestionDispositivos, PeticionFirmada } from '../ports/in';
 import type { DispositivoRepository, DispositivoVista, GeneradorClave } from '../ports/out';
 
 /** Ventana en la que una firma es válida (y por tanto cuánto se recuerdan los nonces). */
@@ -25,7 +25,7 @@ interface Deps {
  * Gestión de dispositivos (RF-15). Solo ADMIN e INGENIERO (DISPOSITIVOS_GESTIONAR); el resto de roles con
  * LECTURAS_VER puede ver el estado de los equipos, pero no su gestión.
  */
-export class DispositivosService implements GestionDispositivos, AutenticacionDispositivos {
+export class DispositivosService implements GestionDispositivos, AutenticacionDispositivos, ConfiguracionRemota {
   private readonly nonces = new RegistroNonces(VENTANA_FIRMA_MS * 2);
 
   constructor(private readonly d: Deps) {}
@@ -76,6 +76,32 @@ export class DispositivosService implements GestionDispositivos, AutenticacionDi
       await this.d.audit.registrar({ ...ctx, resultado: 'OK', detalle: { codigo: antes.codigo } });
       return { ...antes, estado: 'REVOCADO' as const, revocadoEn: cuando };
     });
+  }
+
+  /**
+   * Ajustes remotos. Los puede cambiar quien tiene DISPOSITIVOS_CONFIGURAR (también el operador de campo) o
+   * DISPOSITIVOS_GESTIONAR; registrar, rotar y revocar siguen siendo solo de GESTIONAR.
+   * @req RF-15
+   */
+  async configurar(id: string, config: ConfigDispositivoInput, actor: Actor) {
+    if (!actor.permisos.has('DISPOSITIVOS_GESTIONAR')) exigirPermiso(actor, 'DISPOSITIVOS_CONFIGURAR');
+    const ctx = { actor, accion: 'DISPOSITIVO_CONFIGURAR', entidad: 'Dispositivo', entidadId: id };
+    return ejecutarAuditado(this.d, ctx, async () => {
+      const antes = await this.cargar(id);
+      exigirActivo(antes);
+      const version = antes.configVersion + 1;
+      await this.d.repo.guardarConfig(id, config, version);
+      await this.d.audit.registrar({ ...ctx, resultado: 'OK', detalle: { codigo: antes.codigo, version, antes: antes.configuracion, despues: config } });
+      return { ...antes, configuracion: config, configVersion: version };
+    });
+  }
+
+  /** El guard ya verificó la firma; aquí solo se entrega la configuración vigente del equipo. */
+  async paraDispositivo(codigo: string): Promise<ConfigRemota> {
+    const d = await this.d.repo.porCodigo(codigo);
+    if (!d) throw new DomainError('DISPOSITIVO_NO_ENCONTRADO', `Dispositivo ${codigo}`);
+    exigirActivo(d);
+    return { ...d.configuracion, version: d.configVersion, horaServidorMs: this.d.clock.now().getTime() };
   }
 
   /**

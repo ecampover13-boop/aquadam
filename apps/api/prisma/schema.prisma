@@ -451,6 +451,8 @@ model Dispositivo {
   registrador   Usuario   @relation(fields: [registradoPor], references: [id])
   creadoEn      DateTime  @default(now()) @map("creado_en")
   revocadoEn    DateTime? @map("revocado_en")
+  configuracion Json      @default("{}")
+  configVersion Int       @default(1) @map("config_version")
 
   canales DispositivoSensor[]
 

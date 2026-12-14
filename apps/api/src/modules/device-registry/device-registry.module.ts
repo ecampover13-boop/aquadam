@@ -2,18 +2,18 @@ import { Global, Module } from '@nestjs/common';
 import { AUDIT_TRAIL, CLOCK, ID_GENERATOR, UNIT_OF_WORK } from '../../shared-kernel/application/ports';
 import { PrismaService } from '../../platform/persistence/prisma.service';
 import { env } from '../../platform/config/env';
-import { AUTENTICACION_DISPOSITIVOS, GESTION_DISPOSITIVOS } from './application/ports/in';
+import { AUTENTICACION_DISPOSITIVOS, CONFIGURACION_REMOTA, GESTION_DISPOSITIVOS } from './application/ports/in';
 import { DispositivosService } from './application/use-cases/dispositivos.service';
 import { PrismaDispositivoRepository } from './infrastructure/out/prisma-dispositivos.repository';
 import { ClaveDerivadaHmac } from './infrastructure/out/clave-derivada.adapter';
-import { DispositivosController } from './infrastructure/in/dispositivos.controller';
+import { ConfiguracionDispositivoController, DispositivosController } from './infrastructure/in/dispositivos.controller';
 
 const SERVICIO = Symbol('DispositivosService');
 
 /** @Global: el guard de firma (platform) pide AUTENTICACION_DISPOSITIVOS sin importar este módulo. */
 @Global()
 @Module({
-  controllers: [DispositivosController],
+  controllers: [DispositivosController, ConfiguracionDispositivoController],
   providers: [
     {
       provide: SERVICIO,
@@ -23,6 +23,7 @@ const SERVICIO = Symbol('DispositivosService');
     },
     { provide: GESTION_DISPOSITIVOS, useExisting: SERVICIO },
     { provide: AUTENTICACION_DISPOSITIVOS, useExisting: SERVICIO },
+    { provide: CONFIGURACION_REMOTA, useExisting: SERVICIO },
   ],
   exports: [AUTENTICACION_DISPOSITIVOS],
 })
