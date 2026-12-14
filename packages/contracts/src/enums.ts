@@ -63,3 +63,11 @@ export type EstadoReporte = (typeof ESTADOS_REPORTE)[number];
 
 export const ESTADOS_PLAN = ['BORRADOR', 'VIGENTE', 'ACTIVADO', 'CERRADO'] as const;
 export type EstadoPlan = (typeof ESTADOS_PLAN)[number];
+
+/** Tipo de equipo de campo (RF-15). El tipo no restringe qué sensores lleva: solo orienta al asistente de registro. */
+export const TIPOS_DISPOSITIVO = ['SENSOR', 'ESTACION', 'ACTUADOR', 'GENERICO'] as const;
+export type TipoDispositivo = (typeof TIPOS_DISPOSITIVO)[number];
+
+/** ACTIVO envía datos; REVOCADO ya no puede (definitivo: para volver a usar el equipo se registra uno nuevo). */
+export const ESTADOS_DISPOSITIVO = ['ACTIVO', 'REVOCADO'] as const;
+export type EstadoDispositivo = (typeof ESTADOS_DISPOSITIVO)[number];

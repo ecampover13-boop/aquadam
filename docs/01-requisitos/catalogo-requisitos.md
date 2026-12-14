@@ -24,6 +24,7 @@ matriz de trazabilidad a partir de esas marcas.
 | RF-12 | Reportes | Panel de indicadores: maniobras, disponibilidad de sensores, latencia de alertas; exportación CSV | reports (web) | Media |
 | RF-13 | Notificaciones | Push geolocalizado a ciudadanos; aviso al operador cuando se requiere apertura manual | risk-alerting | Alta |
 | RF-14 | Integración | Pronóstico de precipitación (Open-Meteo) con timeout, circuit breaker y caché; push (Expo/FCM) | hydrology, risk-alerting | Media |
+| RF-15 | Dispositivos de campo | Registro Sitio → Dispositivo → Canal; clave HMAC propia por equipo, rotación y revocación; el equipo solo envía datos de sus canales; ESP32 de referencia | device-registry | Alta |
 
 ## 2. Requisitos no funcionales
 

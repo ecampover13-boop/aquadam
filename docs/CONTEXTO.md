@@ -24,6 +24,9 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-13 (`feature/
 | Android / APK 0.2.0 | Compila; **no probado en teléfono/emulador** (el emulador no arrancó) | `docs/evidencias/apk/v0.2.0/` (SHA-256) |
 | Mapa de sitios (RF-11/RF-12): presas con semáforo P1, ventanita, filtro, lista, en vivo, «Mi ubicación» | Hecho (TC-997..1002) | `features/mapa/`, `shared/mapa-sitios.ts` |
 | M2 · API A1 (refresh con `X-Cliente: movil`) | **A1 hecho** (TC-994..996); pendiente A2–A4 (registro, suscripciones, FCM) | — |
+| Mapa de sitios (`/consola/mapa`) | Hecho (TC-997..1002) | — |
+| `pnpm servidor` (Docker + túnel + QR) y servidor fijo en el APK | Hecho (TC-1003..1007); guía §2.4 | — |
+| RF-15 Dispositivos de campo (Sitio → Dispositivo → Canal, clave HMAC por equipo, ESP32) | **Hecho** (TC-1008..1022); `docs/dispositivos.md`, `firmware/esp32/`, `scripts/dispositivo-prueba.mjs`. BD existente: ejecutar `03_dispositivos.sql` | MFA/RFC-001 sigue pendiente |
 | M3 reportes ciudadanos · M4 operador y cola sin conexión · M5 push | Pendientes | `docs/10-movil/plan-app-movil.md` §6 |
 | Monitor de disponibilidad (RNF-04, RNF-05) | Pendiente: `/health/ready` cada 30 s, leer `estado` y `dependencias`, API y canal remoto por separado (ADR-07) | — |
 | Aviso al operador en tiempo real (RF-13, RN-14) | Se publica y se reenvía por socket; falta verificarlo con un cliente (M5) | — |

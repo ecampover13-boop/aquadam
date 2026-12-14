@@ -26,6 +26,7 @@ export const PERMISOS = [
   'INSPECCION_PROGRAMAR',
   'PLAN_CONTINGENCIA_ACTIVAR',
   'USUARIOS_GESTIONAR',
+  'DISPOSITIVOS_GESTIONAR',
   'AUDITORIA_VER',
   'INDICADORES_VER',
 ] as const;
@@ -62,6 +63,7 @@ export const PERMISOS_POR_ROL: Record<RolCodigo, readonly Permiso[]> = {
     'INSPECCION_PROGRAMAR',
     'PLAN_CONTINGENCIA_ACTIVAR',
     'INDICADORES_VER',
+    'DISPOSITIVOS_GESTIONAR',
   ],
   ADMIN: [
     'SEMAFORO_VER',
@@ -73,5 +75,6 @@ export const PERMISOS_POR_ROL: Record<RolCodigo, readonly Permiso[]> = {
     'AUDITORIA_VER',
     'INDICADORES_VER',
     'ALERTA_VER',
+    'DISPOSITIVOS_GESTIONAR',
   ],
 };

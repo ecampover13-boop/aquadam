@@ -12,6 +12,7 @@ import { HydrologyModule } from './modules/hydrology/hydrology.module';
 import { RiskAlertingModule } from './modules/risk-alerting/risk-alerting.module';
 import { HydraulicSimulationModule } from './modules/hydraulic-simulation/hydraulic-simulation.module';
 import { GateControlModule } from './modules/gate-control/gate-control.module';
+import { DeviceRegistryModule } from './modules/device-registry/device-registry.module';
 import { ReportingModule } from './modules/reporting/reporting.module';
 
 /**
@@ -37,6 +38,7 @@ import { ReportingModule } from './modules/reporting/reporting.module';
     HydraulicSimulationModule,
     GateControlModule,
     ReportingModule,
+    DeviceRegistryModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

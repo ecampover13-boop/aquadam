@@ -20,6 +20,8 @@ const EnvSchema = z.object({
   LOGIN_MAX_INTENTOS: z.coerce.number().int().min(3).max(10).default(5),
   LOGIN_BLOQUEO_MINUTOS: z.coerce.number().int().min(1).default(15),
   INGEST_HMAC_SECRET: z.string().min(8),
+  // true: además de los dispositivos registrados (clave propia) se acepta el secreto compartido heredado (simulador).
+  INGEST_SECRETO_COMPARTIDO: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   ACTUATOR_HMAC_SECRET: z.string().min(8),
   ACTUATOR_URL: z.string().url(),
   MANIOBRA_ACK_TIMEOUT_SECONDS: z.coerce.number().int().min(5).default(30),

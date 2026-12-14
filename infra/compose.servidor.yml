@@ -15,6 +15,7 @@ services:
       # Se ejecutan SOLO al crear el volumen: estructura y datos de referencia (la BD no se crea con prisma migrate).
       - ../apps/api/database/01_estructura.sql:/docker-entrypoint-initdb.d/01_estructura.sql:ro
       - ../apps/api/database/02_datos_referencia.sql:/docker-entrypoint-initdb.d/02_datos_referencia.sql:ro
+      - ../apps/api/database/03_dispositivos.sql:/docker-entrypoint-initdb.d/03_dispositivos.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aquadam -d aquadam"]  # por TCP: durante la inicialización solo escucha el socket local
       interval: 5s
