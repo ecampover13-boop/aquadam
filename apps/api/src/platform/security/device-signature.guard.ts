@@ -1,9 +1,10 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
+import { CanActivate, ExecutionContext, Inject, Injectable } from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { Request } from 'express';
 import { DomainError } from '../../shared-kernel/domain/domain-error';
 import { actorSistema } from '../../shared-kernel/domain/actor';
 import { env } from '../config/env';
+import { AUTENTICACION_DISPOSITIVOS, type AutenticacionDispositivos } from '../../modules/device-registry/application/ports/in';
 
 /**
  * Autentica dispositivos de campo (sensores y actuador) con HMAC-SHA256 sobre el cuerpo crudo.
@@ -14,7 +15,7 @@ abstract class FirmaHmacGuard implements CanActivate {
   protected abstract readonly secretKey: 'INGEST_HMAC_SECRET' | 'ACTUATOR_HMAC_SECRET';
   protected abstract readonly permisos: string[];
 
-  canActivate(ctx: ExecutionContext): boolean {
+  canActivate(ctx: ExecutionContext): boolean | Promise<boolean> {
     const req = ctx.switchToHttp().getRequest<Request & { rawBody?: Buffer; actor?: unknown }>();
     const firma = req.header('x-signature');
     const ts = Number(req.header('x-timestamp'));
@@ -32,11 +33,39 @@ abstract class FirmaHmacGuard implements CanActivate {
   }
 }
 
-/** Sensores que envían lecturas. */
+/**
+ * Sensores que envían lecturas (RF-15). Dos caminos:
+ *  1. Dispositivo REGISTRADO (X-Device-Id = su código): clave propia, nonce (X-Nonce), revocable y limitado a sus canales.
+ *  2. Camino heredado con el secreto compartido (INGEST_HMAC_SECRET): solo si INGEST_SECRETO_COMPARTIDO=true (por defecto,
+ *     para el simulador). Un código de dispositivo registrado NUNCA puede usar el camino heredado.
+ */
 @Injectable()
 export class SensorSignatureGuard extends FirmaHmacGuard {
   protected readonly secretKey = 'INGEST_HMAC_SECRET' as const;
   protected readonly permisos = ['LECTURAS_INGESTAR'];
+
+  constructor(@Inject(AUTENTICACION_DISPOSITIVOS) private readonly dispositivos: AutenticacionDispositivos) {
+    super();
+  }
+
+  override async canActivate(ctx: ExecutionContext): Promise<boolean> {
+    const req = ctx.switchToHttp().getRequest<Request & { rawBody?: Buffer; actor?: unknown }>();
+    const actor = await this.dispositivos.autenticar({
+      dispositivo: req.header('x-device-id') ?? '',
+      ts: Number(req.header('x-timestamp')),
+      nonce: req.header('x-nonce') ?? '',
+      firma: req.header('x-signature') ?? '',
+      cuerpo: req.rawBody?.toString('utf8') ?? '',
+    });
+    if (actor) {
+      req.actor = actor;
+      return true;
+    }
+    if (!env().INGEST_SECRETO_COMPARTIDO) {
+      throw new DomainError('FIRMA_DISPOSITIVO_INVALIDA', 'Dispositivo no registrado y el secreto compartido está desactivado', { dispositivo: req.header('x-device-id') ?? 'desconocido' });
+    }
+    return await super.canActivate(ctx);
+  }
 }
 
 /** Actuador de compuertas que confirma (ACK) una orden. */
