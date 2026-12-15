@@ -27,6 +27,8 @@ const EnvSchema = z.object({
   MANIOBRA_ACK_TIMEOUT_SECONDS: z.coerce.number().int().min(5).default(30),
   OPEN_METEO_URL: z.string().url().default('https://api.open-meteo.com/v1/forecast'),
   OPEN_METEO_TIMEOUT_MS: z.coerce.number().int().default(4000),
+  /** RNF-06: límite de peticiones por minuto y por IP. 300 en producción; se sube solo para medir carga. */
+  RATE_LIMIT_POR_MIN: z.coerce.number().int().min(1).default(300),
   PUSH_PROVIDER: z.enum(['fake', 'expo']).default('fake'),
   EXPO_ACCESS_TOKEN: z.string().optional(),
   APP_VERSION: z.string().default('0.0.0-dev'),
