@@ -22,6 +22,7 @@ const SERVICIO = Symbol('HidrologiaService');
       inject: [PrismaService, UNIT_OF_WORK, AUDIT_TRAIL, EVENT_BUS, CLOCK],
       useFactory: (prisma, uow, audit, bus, clock) =>
         new HidrologiaService({
+          cacheEstadosMs: 3000, // RNF-06: el semáforo público no recalcula por cada visitante
           embalses: new PrismaEmbalseRepository(prisma),
           sensores: new PrismaSensorRepository(prisma),
           lecturas: new PrismaLecturaRepository(prisma),

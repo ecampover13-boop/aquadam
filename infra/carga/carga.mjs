@@ -25,7 +25,7 @@ export function percentil(valores, p) {
   return orden[idx];
 }
 
-export function resumir(duracionesMs, errores, segundos) {
+export function resumir(duracionesMs, errores, segundos, causas = {}) {
   const total = duracionesMs.length + errores;
   return {
     peticiones: total,
@@ -35,6 +35,7 @@ export function resumir(duracionesMs, errores, segundos) {
     p50: percentil(duracionesMs, 50),
     p95: percentil(duracionesMs, 95),
     p99: percentil(duracionesMs, 99),
+    causas,
   };
 }
 
@@ -45,6 +46,8 @@ export function resumir(duracionesMs, errores, segundos) {
 export async function medir({ vu, segundos, peticion }) {
   const duraciones = [];
   let errores = 0;
+  const causas = {};
+  const falla = (c) => { errores += 1; causas[c] = (causas[c] ?? 0) + 1; };
   const fin = performance.now() + segundos * 1000;
   const t0 = performance.now();
   await Promise.all(
@@ -53,14 +56,14 @@ export async function medir({ vu, segundos, peticion }) {
         const t = performance.now();
         try {
           if (await peticion()) duraciones.push(performance.now() - t);
-          else errores += 1;
-        } catch {
-          errores += 1;
+          else falla('RESPUESTA_NO_OK');
+        } catch (e) {
+          falla(String(e?.message?.startsWith('HTTP ') ? e.message : (e?.cause?.code ?? e?.name ?? 'ERROR')));
         }
       }
     }),
   );
-  return resumir(duraciones, errores, (performance.now() - t0) / 1000);
+  return resumir(duraciones, errores, (performance.now() - t0) / 1000, causas);
 }
 
 export const veredicto = (resumen, umbralP95Ms) =>
@@ -70,6 +73,7 @@ const fmt = (n) => (n === null ? '—' : n.toFixed(1));
 function imprimir(titulo, r, umbral) {
   console.log(`\n${titulo}`);
   console.log(`  peticiones ${r.peticiones} · errores ${r.errores} (${r.pctErrores.toFixed(2)} %) · ${r.rps.toFixed(0)} req/s`);
+  if (r.errores > 0) console.log(`  causas de error: ${JSON.stringify(r.causas)}`);
   console.log(`  p50 ${fmt(r.p50)} ms · p95 ${fmt(r.p95)} ms · p99 ${fmt(r.p99)} ms  → umbral p95 < ${umbral} ms: ${veredicto(r, umbral)}`);
 }
 
@@ -81,7 +85,12 @@ async function principal() {
   const secreto = process.env.AQUADAM_INGEST_SECRET;
   console.log(`Carga contra ${url} · ${vu} VU · ${seg} s por escenario`);
 
-  const sem = await medir({ vu, segundos: seg, peticion: async () => (await fetch(`${url}/api/v1/publico/semaforo`)).ok });
+  const sem = await medir({ vu, segundos: seg, peticion: async () => {
+    const r = await fetch(`${url}/api/v1/publico/semaforo`);
+    await r.arrayBuffer();
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return true;
+  } });
   imprimir('Semáforo público (GET /api/v1/publico/semaforo)', sem, UMBRALES.semaforoP95Ms);
   let ok = veredicto(sem, UMBRALES.semaforoP95Ms) === 'CUMPLE';
 

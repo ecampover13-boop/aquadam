@@ -23,6 +23,8 @@ export interface HidrologiaDeps {
   audit: AuditTrailPort;
   bus: EventBusPort;
   clock: ClockPort;
+  /** RNF-06: vigencia de la foto del estado de los embalses (varias consultas simultáneas comparten una). 0 = sin caché. */
+  cacheEstadosMs?: number;
 }
 
 /** Ventana de lecturas consideradas "actuales" para el semáforo. */
@@ -36,6 +38,9 @@ const VENTANA_TENDENCIA_MIN = 60;
 export class HidrologiaService implements ConsultasHidrologia, IngestaLecturas, GestionSensores {
   /** Último semáforo emitido por embalse, para detectar cambios y avisar a la consola. */
   private readonly ultimoSemaforo = new Map<string, NivelSemaforo>();
+
+  /** Foto reciente del estado de los embalses y su momento (RNF-06). Se comparte aunque aún esté calculándose. */
+  private fotoEstados: { en: number; datos: Promise<EstadoEmbalse[]> } | null = null;
 
   constructor(private readonly d: HidrologiaDeps) {}
 
@@ -94,7 +99,23 @@ export class HidrologiaService implements ConsultasHidrologia, IngestaLecturas, 
     };
   }
 
+  /**
+   * @req RNF-06 Con muchas consultas a la vez (semáforo público) se calcula UNA vez por ventana de `cacheEstadosMs`;
+   * las demás esperan esa misma consulta. Si falla, no se guarda: la siguiente consulta reintenta.
+   */
   async estadoEmbalses(): Promise<EstadoEmbalse[]> {
+    const vigenciaMs = this.d.cacheEstadosMs ?? 0;
+    if (vigenciaMs <= 0) return this.calcularEstados();
+    const ahora = this.d.clock.now().getTime();
+    if (this.fotoEstados && ahora - this.fotoEstados.en < vigenciaMs) return this.fotoEstados.datos;
+    const datos = this.calcularEstados();
+    const foto = { en: ahora, datos };
+    this.fotoEstados = foto;
+    datos.catch(() => { if (this.fotoEstados === foto) this.fotoEstados = null; });
+    return datos;
+  }
+
+  private async calcularEstados(): Promise<EstadoEmbalse[]> {
     const embalses = await this.d.embalses.listar();
     const estados = await Promise.all(embalses.map((e) => this.estadoDe(e.id)));
     return estados.filter((e): e is EstadoEmbalse => e !== null);
