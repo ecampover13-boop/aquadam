@@ -49,7 +49,7 @@ const ORDEN: Record<string, number> = {
   imports: [ReactiveFormsModule, ReqDirective, EstadoComponent, DialogoComponent, FechaHoraPipe, NumPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <ol class="pasos" aria-label="Avance de la maniobra" appReq="RF-06">
+    <ol class="pasos" aria-label="Avance de la maniobra" appReq="RF-06 RNF-07">
       @for (p of pasos; track p.clave; let i = $index) {
         <li [class.hecho]="i < pasoActual()" [class.actual]="i === pasoActual()" [attr.aria-current]="i === pasoActual() ? 'step' : null">
           <span class="n">{{ i + 1 }}</span>{{ p.texto }}

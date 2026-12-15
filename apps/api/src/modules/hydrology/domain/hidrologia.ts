@@ -1,5 +1,6 @@
 /**
  * Dominio hidrológico: calidad de lecturas, semáforo y tendencia. Funciones puras.
+ * @req RF-05 (RN-07, RN-09: umbrales y calidad de lectura son reglas de dominio)
  */
 
 export type NivelSemaforo = 'VERDE' | 'AMARILLO' | 'NARANJA' | 'ROJO';

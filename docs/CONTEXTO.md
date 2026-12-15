@@ -30,7 +30,8 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-13 (`feature/
 | M3 reportes ciudadanos · M4 operador y cola sin conexión · M5 push | Pendientes | `docs/10-movil/plan-app-movil.md` §6 |
 | Monitor de disponibilidad (RNF-04, RNF-05) | Pendiente: `/health/ready` cada 30 s, leer `estado` y `dependencias`, API y canal remoto por separado (ADR-07) | — |
 | Aviso al operador en tiempo real (RF-13, RN-14) | Se publica y se reenvía por socket; falta verificarlo con un cliente (M5) | — |
-| Matriz de trazabilidad | 10 huecos, todos de fases futuras | `pnpm trace:matrix` |
+| Matriz de trazabilidad | **0 huecos** (REQ-C02 figura como DIFERIDO: es posterior a LB-1). Cierre: TC-1030..1058 | `pnpm trace:matrix` (`--strict` en CI) |
+| Mediciones RNF | RNF-04 monitor de disponibilidad (`pnpm disponibilidad`), RNF-05 MTTF/MTTR/MTBF (`pnpm confiabilidad`), RNF-06 carga (`pnpm carga`), RNF-07 maniobra de 4 pasos < 90 s (TC-913). **Pendiente de medir de verdad**: 30 días de disponibilidad, carga de 200 VU contra el servidor y SUS ≥ 70 con personas | scripts en `infra/` |
 
 Fuera de alcance hasta después de LB-1: MFA (RFC-001) y apertura de emergencia al 80 % (REQ-C02).
 

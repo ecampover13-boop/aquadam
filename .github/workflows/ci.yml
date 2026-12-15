@@ -48,16 +48,23 @@ jobs:
       - name: Pruebas de dominio y aplicación (unitarias)
         run: pnpm --filter @aquadam/api test:domain
 
-      - name: Migraciones + pruebas de integración API
+      - name: Crear la BD con los scripts SQL + pruebas de integración API
+        # La BD no se crea con prisma migrate (CLAUDE.md): se cargan los scripts de apps/api/database en orden.
         run: |
-          pnpm --filter @aquadam/api exec prisma migrate deploy
+          for f in 01_estructura 02_datos_referencia 03_dispositivos; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "apps/api/database/$f.sql"
+          done
+          pnpm --filter @aquadam/api exec prisma generate
           pnpm --filter @aquadam/api test:integration
 
       - name: Pruebas unitarias web
         run: pnpm --filter @aquadam/web test:ci
 
-      - name: Matriz de trazabilidad (RNF-11)
-        run: pnpm trace:matrix
+      - name: Herramientas de medición (RNF-04, RNF-06, RNF-13)
+        run: pnpm -s test:herramientas:breve
+
+      - name: Matriz de trazabilidad (RNF-11, falla si un requisito crítico queda sin prueba)
+        run: pnpm trace:matrix --strict
 
       - name: Empaquetar evidencia de la ejecución (RNF-13)
         if: always()

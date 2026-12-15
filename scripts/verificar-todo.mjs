@@ -28,6 +28,7 @@ const nodeTest = (s) => ultima(/[✔✘] (\d+ pasan · \d+ fallan[^\n]*)/g)(s)?.
 
 const SUITES = [
   { id: 'dominio', nombre: 'Dominio y casos de uso', cmd: 'pnpm -s test:domain:breve', resumen: nodeTest },
+  { id: 'herramientas', nombre: 'Herramientas (carga, monitor, CI)', cmd: 'pnpm -s test:herramientas:breve', resumen: nodeTest },
   { id: 'simulador', nombre: 'Simulador', cmd: 'pnpm -s test:sim:breve', resumen: nodeTest },
   { id: 'web', nombre: 'Web unitarias', cmd: 'pnpm -s test:web:breve', resumen: karma },
   { id: 'movil', nombre: 'App móvil unitarias', cmd: 'pnpm -s mobile:test:breve', resumen: karma },
