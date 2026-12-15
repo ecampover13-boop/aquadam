@@ -2,6 +2,7 @@ import { AggregateRoot } from '../../../shared-kernel/domain/aggregate-root';
 import { DomainError } from '../../../shared-kernel/domain/domain-error';
 import type { Actor } from '../../../shared-kernel/domain/actor';
 
+/** @req RF-05 (RN-10: la confirmación de una alerta es una regla de dominio) */
 export type EstadoAlerta = 'EMITIDA' | 'CONFIRMADA' | 'CERRADA' | 'CANCELADA';
 export type NivelSemaforo = 'VERDE' | 'AMARILLO' | 'NARANJA' | 'ROJO';
 export type NivelRiesgoZona = 'BAJO' | 'MEDIO' | 'ALTO';

@@ -69,4 +69,28 @@ test.describe('Maniobra de compuertas (proceso crítico)', () => {
     await evidencia(page, info, 'RNF-12', 'paso-a-manual');
     await escenario(page, {});
   });
+
+  test('[TC-913][RNF-07][RF-06] el flujo de la maniobra es de 4 pasos y se completa en menos de 90 s', async ({ page }) => {
+    const LIMITE_MS = 90_000;
+    await entrar(page, 'mvera@aquadam.local');
+    await escenario(page, {});
+    await abrirCompuerta(page, 'RC-CA2');
+    // El asistente declara 4 pasos de acción (Solicitar → Simular → Autorizar → Ejecutar) y la etapa final «Resultado».
+    await expect(page.locator('.pasos li')).toHaveText([/Solicitar/, /Simular/, /Autorizar/, /Ejecutar/, /Resultado/]);
+    const t0 = Date.now();
+    let acciones = 0;
+    await solicitar(page, 15); acciones += 1;                                          // 1. Solicitar
+    await page.getByRole('button', { name: 'Simular' }).click(); acciones += 1;     // 2. Simular
+    await expect(page.getByText('Resultado de la simulación')).toBeVisible();
+    await salir(page);
+    await entrar(page, 'lparedes@aquadam.local');
+    await abrirCompuerta(page, 'RC-CA2');
+    await page.getByRole('button', { name: 'Autorizar' }).click(); acciones += 1;   // 3. Autorizar (otro ingeniero, RN-06)
+    await page.getByRole('button', { name: 'Ejecutar', exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Ejecutar maniobra' }).click(); acciones += 1; // 4. Ejecutar
+    await expect(page.locator('aq-estado [data-estado="EJECUTADA"]').first()).toBeVisible({ timeout: 20_000 });
+    const ms = Date.now() - t0;
+    expect(acciones).toBeLessThanOrEqual(4);
+    expect(ms, `la maniobra tardó ${ms} ms`).toBeLessThan(LIMITE_MS);
+  });
 });

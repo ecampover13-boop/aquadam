@@ -2,6 +2,7 @@ import { AggregateRoot } from '../../../shared-kernel/domain/aggregate-root';
 import { DomainError } from '../../../shared-kernel/domain/domain-error';
 import type { Actor } from '../../../shared-kernel/domain/actor';
 
+/** @req RF-05 (RN-11: el bloqueo de la cuenta es una regla de dominio) */
 export type EstadoUsuario = 'ACTIVO' | 'BLOQUEADO' | 'SUSPENDIDO';
 export type RolCodigo = 'VISITANTE' | 'CIUDADANO' | 'OPERADOR' | 'INGENIERO' | 'ADMIN';
 
