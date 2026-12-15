@@ -28,7 +28,7 @@ type Capa = 'dominio' | 'aplicacion' | 'infraestructura' | 'web' | 'test' | 'e2e
 function capaDe(path: string): Capa {
   const p = path.split(sep).join('/');
   if (/^tests\/e2e-(web|movil)\//.test(p)) return 'e2e';
-  if (/__tests__|\.spec\.ts$|\.test\.ts$/.test(p)) return 'test';
+  if (/__tests__|\.spec\.ts$|\.test\.(ts|mjs)$/.test(p)) return 'test';
   // Clientes: la web, la consola compartida (ADR-09) y la app móvil.
   if (/^(apps\/(web|mobile)|packages\/consola)\//.test(p)) return 'web';
   if (p.includes('/domain/')) return 'dominio';
@@ -48,6 +48,10 @@ function* archivos(dir: string): Generator<string> {
 }
 
 const catalogo = readFileSync(CATALOGO, 'utf8');
+// Requisitos reservados (sección 5 del catálogo): su fila dice «Pendiente». No son huecos: están diferidos por decisión.
+const diferidos = new Set(
+  catalogo.split("\n").filter((l) => /^\|\s*(REQ-C\d{2})\s*\|\s*Pendiente/.test(l)).map((l) => l.match(/REQ-C\d{2}/)![0]),
+);
 const ids = [...new Set([...catalogo.matchAll(ID_RE)].map((m) => m[1]).filter((id) => !id.startsWith('TC-')))].sort();
 
 const hallazgos = new Map<string, Record<Capa, Set<string>>>();
@@ -96,8 +100,8 @@ for (const id of ids) {
   const codigo = n('dominio') + n('aplicacion') + n('infraestructura') + n('web');
   const pruebas = n('test') + n('e2e');
   const critico = CRITICOS.includes(id);
-  const estado = codigo === 0 ? 'SIN_CODIGO' : pruebas === 0 ? 'SIN_PRUEBA' : 'TRAZADO';
-  if (estado !== 'TRAZADO') huecos.push(`${id} → ${estado}${critico ? ' (CRÍTICO)' : ''}`);
+  const estado = diferidos.has(id) ? "DIFERIDO" : codigo === 0 ? 'SIN_CODIGO' : pruebas === 0 ? 'SIN_PRUEBA' : 'TRAZADO';
+  if (estado !== 'TRAZADO' && estado !== 'DIFERIDO') huecos.push(`${id} → ${estado}${critico ? ' (CRÍTICO)' : ''}`);
   filas.push([id, critico, n('dominio'), n('aplicacion'), n('infraestructura'), n('web'), n('test'), n('e2e'), estado].join(','));
   md.push(`| ${id} | ${critico ? 'sí' : ''} | ${n('dominio')} | ${n('aplicacion')} | ${n('infraestructura')} | ${n('web')} | ${n('test')} | ${n('e2e')} | ${estado} |`);
 }
