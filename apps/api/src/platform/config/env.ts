@@ -29,6 +29,8 @@ const EnvSchema = z.object({
   OPEN_METEO_TIMEOUT_MS: z.coerce.number().int().default(4000),
   /** RNF-06: límite de peticiones por minuto y por IP. 300 en producción; se sube solo para medir carga. */
   RATE_LIMIT_POR_MIN: z.coerce.number().int().min(1).default(300),
+  /** Proxies de confianza delante de la API (0 = ninguno; 2 = nginx + túnel). Ver platform/config/proxy.ts. */
+  TRUST_PROXY_SALTOS: z.coerce.number().int().min(0).max(5).default(0),
   PUSH_PROVIDER: z.enum(['fake', 'expo']).default('fake'),
   EXPO_ACCESS_TOKEN: z.string().optional(),
   APP_VERSION: z.string().default('0.0.0-dev'),
