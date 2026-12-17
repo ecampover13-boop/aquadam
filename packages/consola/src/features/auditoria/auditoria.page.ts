@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { AuditEntryDto, VerificacionCadenaDto } from '@aquadam/contracts';
 import { AuditoriaPort } from '../../core/ports';
@@ -71,7 +71,7 @@ import { FechaHoraPipe, NumPipe, fechaHora } from '../../shared/formato';
     .ayuda { color:var(--tinta-3); }
   `,
 })
-export class AuditoriaPage {
+export class AuditoriaPage implements OnInit {
   private readonly port = inject(AuditoriaPort);
   private readonly avisos = inject(AvisosService);
   protected readonly registros = signal<AuditEntryDto[]>([]);
@@ -91,7 +91,8 @@ export class AuditoriaPage {
     { clave: 'resultado', titulo: 'Resultado' },
   ];
 
-  constructor() {
+  /** La carga inicial se hace al iniciar el componente, no en el constructor. */
+  ngOnInit(): void {
     void this.cargar();
   }
 
