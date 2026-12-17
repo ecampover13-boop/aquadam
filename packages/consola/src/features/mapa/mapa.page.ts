@@ -213,7 +213,7 @@ export class MapaPage {
       }
     }
     // Encuadre automático solo cuando cambia el conjunto de sitios visibles (no en cada lectura en vivo).
-    const clave = [...vigentes].sort().join('|');
+    const clave = [...vigentes].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).join('|'); // orden por código, estable
     if (clave !== this.claveEncuadre && sitios.length) {
       this.claveEncuadre = clave;
       this.centrar();

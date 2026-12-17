@@ -47,4 +47,15 @@ describe('Cadena de auditoría', () => {
     assert.equal(r.integra, false);
     assert.equal(r.primerQuiebre!.secuencia, 5);
   });
+  it('[TC-204][RF-10][RNF-03] el orden de las claves es estable y no depende del idioma', () => {
+    const base = {
+      ts: new Date(Date.UTC(2026, 11, 6, 10, 0)),
+      actorId: 'u-1', actorNombre: 'Ing. A', actorRol: 'INGENIERO',
+      accion: 'MANIOBRA_SOLICITAR', entidad: 'Maniobra', entidadId: 'm-1',
+      resultado: 'OK' as const, detalle: { zeta: 1, Alfa: 2, 'ñandú': 3, beta: [{ y: 1, X: 2 }] },
+      hashPrevio: HASH_GENESIS,
+    };
+    assert.equal(canonico(base.detalle), '{"Alfa":2,"beta":[{"X":2,"y":1}],"zeta":1,"ñandú":3}');
+    assert.equal(sha(contenidoAHashear(base)), 'e9b36c136300ea500d4df699221c7d288f28a17e2eb0df7e03d6f11a8b10b152');
+  });
 });
