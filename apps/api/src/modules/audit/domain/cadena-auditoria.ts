@@ -22,6 +22,12 @@ export interface EntradaAuditoria {
   hash: string;
 }
 
+/**
+ * Orden por unidad de código (el mismo que el sort() por defecto), explícito y estable.
+ * No se usa localeCompare: depende del idioma del equipo y cambiaría los hashes de la cadena.
+ */
+export const porCodigo = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
 /** JSON con claves ordenadas: el mismo contenido produce siempre el mismo texto. */
 export function canonico(valor: unknown): string {
   if (valor === null || typeof valor !== 'object') return JSON.stringify(valor ?? null);
@@ -29,7 +35,7 @@ export function canonico(valor: unknown): string {
   if (Array.isArray(valor)) return `[${valor.map(canonico).join(',')}]`;
   const obj = valor as Record<string, unknown>;
   return `{${Object.keys(obj)
-    .sort()
+    .sort(porCodigo)
     .filter((k) => obj[k] !== undefined)
     .map((k) => `${JSON.stringify(k)}:${canonico(obj[k])}`)
     .join(',')}}`;
