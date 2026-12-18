@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ESTADOS_MANIOBRA, type IndicadoresDto } from '@aquadam/contracts';
 import { IndicadoresPort } from '../../core/ports';
 import { AvisosService } from '../../core/avisos.service';
@@ -76,7 +76,7 @@ const PERIODOS = [
     .ayuda { color:var(--tinta-3); }
   `,
 })
-export class IndicadoresPage {
+export class IndicadoresPage implements OnInit {
   private readonly port = inject(IndicadoresPort);
   private readonly avisos = inject(AvisosService);
   protected readonly consola = inject(ConsolaStore);
@@ -94,7 +94,8 @@ export class IndicadoresPage {
     })),
   );
 
-  constructor() {
+  /** La carga inicial se hace al iniciar el componente, no en el constructor. */
+  ngOnInit(): void {
     void this.cargar();
   }
 
