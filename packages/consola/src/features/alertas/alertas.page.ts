@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { EmitirAlertaSchema, NIVELES_SEMAFORO, type AlertaDto, type EmitirAlertaInput, type ZonaRiesgoDto } from '@aquadam/contracts';
 import { AlertasPort } from '../../core/ports';
@@ -110,7 +110,7 @@ import { errorDe, validarFormulario } from '../../shared/zod-form';
     .error { color:var(--critico); font-size:var(--t-sm); }
   `,
 })
-export class AlertasPage {
+export class AlertasPage implements OnInit {
   private readonly port = inject(AlertasPort);
   protected readonly sesion = inject(SesionStore);
   private readonly avisos = inject(AvisosService);
@@ -137,7 +137,8 @@ export class AlertasPage {
     { clave: 'confirmadaEn', titulo: 'Confirmada', valor: (a) => fechaHora(a.confirmadaEn) },
   ];
 
-  constructor() {
+  /** La carga inicial se hace al iniciar el componente, no en el constructor. */
+  ngOnInit(): void {
     void this.cargar();
   }
 
