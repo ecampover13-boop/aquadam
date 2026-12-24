@@ -44,3 +44,16 @@ describe('Trazabilidad de requisitos críticos (RNF-11)', () => {
     assert.match(ci, /trace:matrix --strict/);
   });
 });
+
+describe('El CI puede escribir su evidencia desde cero (RNF-13)', () => {
+  it('[TC-1073][RNF-13] los scripts de pruebas del dominio crean reports/ antes de escribir el JUnit (la carpeta no se versiona)', () => {
+    const api = JSON.parse(readFileSync(join(RAIZ, 'apps/api/package.json'), 'utf8'));
+    const ignorados = readFileSync(join(RAIZ, '.gitignore'), 'utf8');
+    assert.match(ignorados, /^reports\/$/m, 'reports/ no se versiona, por eso el script debe crearla');
+    for (const nombre of ['test:domain', 'test:domain:breve']) {
+      const cmd = api.scripts[nombre];
+      assert.match(cmd, /mkdirSync\('reports',\{recursive:true\}\)/, nombre);
+      assert.ok(cmd.indexOf('mkdirSync') < cmd.indexOf('--test'), `${nombre}: crear la carpeta antes de correr`);
+    }
+  });
+});
