@@ -28,6 +28,11 @@ const nodeTest = (s) => ultima(/[✔✘] (\d+ pasan · \d+ fallan[^\n]*)/g)(s)?.
 
 const SUITES = [
   { id: 'dominio', nombre: 'Dominio y casos de uso', cmd: 'pnpm -s test:domain:breve', resumen: nodeTest },
+  { id: 'lint', nombre: 'Análisis estático (ESLint, API)', cmd: 'pnpm -s lint', resumen: () => 'sin errores' },
+  {
+    id: 'cobertura', nombre: 'Cobertura dominio y aplicación', cmd: 'pnpm -s cobertura',
+    resumen: (s) => { const m = s.match(/all files\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)/); return m ? `líneas ${m[1]} % · ramas ${m[2]} % · funciones ${m[3]} %` : null; },
+  },
   { id: 'herramientas', nombre: 'Herramientas (carga, monitor, CI)', cmd: 'pnpm -s test:herramientas:breve', resumen: nodeTest },
   { id: 'simulador', nombre: 'Simulador', cmd: 'pnpm -s test:sim:breve', resumen: nodeTest },
   { id: 'web', nombre: 'Web unitarias', cmd: 'pnpm -s test:web:breve', resumen: karma },

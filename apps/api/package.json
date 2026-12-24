@@ -10,6 +10,7 @@
     "test": "pnpm test:domain && pnpm test:integration",
     "test:domain:breve": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=../../scripts/reporter-breve.mjs --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
     "test:domain": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
+    "test:cobertura": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-branches=85 --test-coverage-functions=85 --test-coverage-include=\"src/**/domain/**/*.ts\" --test-coverage-include=\"src/**/application/**/*.ts\" --test-coverage-exclude=\"src/**/__tests__/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=reports/lcov.info \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
     "test:integration": "jest --config jest.integration.config.js --passWithNoTests",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts"
@@ -40,6 +41,7 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@eslint/js": "^9",
     "@nestjs/cli": "^11.0.0",
     "@nestjs/testing": "^11.0.0",
     "@types/cookie-parser": "^1.4.8",
@@ -47,12 +49,15 @@
     "@types/jest": "^29.5.14",
     "@types/node": "^22.10.0",
     "@types/supertest": "^6.0.2",
+    "eslint": "^9",
+    "globals": "^17.15.1",
     "jest": "^29.7.0",
     "jest-junit": "^16.0.0",
     "prisma": "^6.2.0",
     "supertest": "^7.0.0",
     "ts-jest": "^29.2.5",
     "tsx": "^4.19.2",
-    "typescript": "~5.8.3"
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8"
   }
 }

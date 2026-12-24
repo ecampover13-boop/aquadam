@@ -15,7 +15,6 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev --parallel",
-    "lint": "turbo run lint",
     "test": "turbo run test",
     "test:domain": "pnpm --filter @aquadam/api test:domain",
     "verificar": "node scripts/verificar-todo.mjs",
@@ -36,6 +35,8 @@
     "trace:matrix": "tsx scripts/trace-matrix.ts",
     "respaldo": "node infra/respaldo/respaldo-bd.mjs",
     "respaldo:verificar": "node infra/respaldo/respaldo-bd.mjs --verificar",
+    "lint": "pnpm --filter @aquadam/api lint",
+    "cobertura": "pnpm --filter @aquadam/api test:cobertura",
     "audit:prod": "pnpm audit --prod --audit-level=critical",
     "secrets:scan": "gitleaks detect --no-banner --redact",
     "db:up": "docker compose -f infra/compose.dev.yml up -d db",

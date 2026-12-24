@@ -48,8 +48,14 @@ jobs:
       - name: Arquitectura hexagonal (RNF-10)
         run: pnpm arch:check | tee reports-arch.txt
 
+      - name: Análisis estático (ESLint, RNF-10)
+        run: pnpm lint
+
       - name: Pruebas de dominio y aplicación (unitarias)
         run: pnpm --filter @aquadam/api test:domain
+
+      - name: Cobertura de dominio y aplicación (umbral 85 %)
+        run: pnpm cobertura
 
       - name: Crear la BD con los scripts SQL + pruebas de integración API
         # La BD no se crea con prisma migrate (CLAUDE.md): se cargan los scripts de apps/api/database en orden.
