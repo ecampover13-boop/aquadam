@@ -12,6 +12,10 @@ import type {
   ConfirmarManualInput,
   CrearUsuarioInput,
   ActualizarUsuarioInput,
+  ConfigDispositivoInput,
+  DispositivoConClaveDto,
+  DispositivoDto,
+  RegistrarDispositivoInput,
   EmitirAlertaInput,
   EstadoEmbalseDto,
   EstadoSensor,
@@ -36,6 +40,7 @@ import {
   AuditoriaPort,
   AuthPort,
   CompuertasPort,
+  DispositivosPort,
   HidrologiaPort,
   IndicadoresPort,
   ManiobrasPort,
@@ -179,6 +184,27 @@ export class HttpUsuariosAdapter extends UsuariosPort {
   }
   actualizar(id: string, i: ActualizarUsuarioInput) {
     return p(this.http.patch<UsuarioDto>(`${this.API}/usuarios/${id}`, i));
+  }
+}
+
+@Injectable()
+export class HttpDispositivosAdapter extends DispositivosPort {
+  private readonly API = inject(CONFIG_CONSOLA).apiUrl;
+  private readonly http = inject(HttpClient);
+  listar() {
+    return p(this.http.get<DispositivoDto[]>(`${this.API}/gestion-dispositivos`));
+  }
+  registrar(i: RegistrarDispositivoInput) {
+    return p(this.http.post<DispositivoConClaveDto>(`${this.API}/gestion-dispositivos`, i));
+  }
+  rotarClave(id: string) {
+    return p(this.http.post<DispositivoConClaveDto>(`${this.API}/gestion-dispositivos/${id}/rotar-clave`, {}));
+  }
+  revocar(id: string) {
+    return p(this.http.post<DispositivoDto>(`${this.API}/gestion-dispositivos/${id}/revocar`, {}));
+  }
+  configurar(id: string, c: ConfigDispositivoInput) {
+    return p(this.http.put<DispositivoDto>(`${this.API}/gestion-dispositivos/${id}/configuracion`, c));
   }
 }
 

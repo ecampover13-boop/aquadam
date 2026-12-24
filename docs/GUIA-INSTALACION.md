@@ -159,6 +159,10 @@ Qué hace, en orden: compila la web → levanta con Docker Compose (`infra/compo
 
 **Si el teléfono dice «No hay conexión con el servidor»:** pulse *Probar conexión*. «No se encontró el servidor» = dirección mal escrita, servidor apagado o sin Internet. «El servidor rechazó la app (CORS)» = el origen `https://localhost` de la app no está en `WEB_ORIGIN` (ya lo está en este servidor; en la API de la sección 3 hay que agregarlo y reiniciarla, porque el modo watch no vuelve a leer el `.env`). «La app solo se conecta por https» = use la dirección del túnel y no `http://IP`.
 
+## 2.5 Registrar un dispositivo (ESP32) y verlo en vivo
+
+Guía completa: [dispositivos.md](dispositivos.md). Resumen: entre como ingeniero o administrador → **Dispositivos de campo → + Conectar un equipo** y siga el asistente (elige el equipo, descarga el programa del ESP32 ya configurado y espera la primera conexión en vivo). Si su base ya existía, ejecute antes `apps/api/database/03_dispositivos.sql`.
+
 ## 3. Modo completo: base de datos + API + simulador + web
 
 ### 3.1 Instalar PostGIS (una sola vez)

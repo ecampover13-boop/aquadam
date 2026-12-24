@@ -60,6 +60,13 @@ export const MENSAJES_ERROR = {
   },
   SIN_CAMBIO_DE_APERTURA: { http: 422, mensaje: 'La apertura objetivo es igual a la actual.' },
 
+  // Dispositivos de campo (RF-15)
+  DISPOSITIVO_NO_ENCONTRADO: { http: 404, mensaje: 'No se encontró el dispositivo.' },
+  DISPOSITIVO_DUPLICADO: { http: 409, mensaje: 'Ya existe un dispositivo o un canal con ese código.' },
+  DISPOSITIVO_REVOCADO: { http: 403, mensaje: 'El dispositivo fue revocado y ya no puede enviar datos.' },
+  CANAL_AJENO: { http: 403, mensaje: 'El dispositivo intentó enviar datos de un canal que no tiene asignado.' },
+  FIRMA_REPETIDA: { http: 401, mensaje: 'La petición del dispositivo ya se había recibido (repetición).' },
+
   // Hidrología (RN-07, RN-09)
   FIRMA_DISPOSITIVO_INVALIDA: { http: 401, mensaje: 'La firma del dispositivo no es válida.' },
   SENSOR_INACTIVO: { http: 409, mensaje: 'El sensor no está en servicio.' },

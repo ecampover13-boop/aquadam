@@ -20,11 +20,17 @@ const EnvSchema = z.object({
   LOGIN_MAX_INTENTOS: z.coerce.number().int().min(3).max(10).default(5),
   LOGIN_BLOQUEO_MINUTOS: z.coerce.number().int().min(1).default(15),
   INGEST_HMAC_SECRET: z.string().min(8),
+  // true: además de los dispositivos registrados (clave propia) se acepta el secreto compartido heredado (simulador).
+  INGEST_SECRETO_COMPARTIDO: z.enum(['true', 'false']).default('true').transform((v) => v === 'true'),
   ACTUATOR_HMAC_SECRET: z.string().min(8),
   ACTUATOR_URL: z.string().url(),
   MANIOBRA_ACK_TIMEOUT_SECONDS: z.coerce.number().int().min(5).default(30),
   OPEN_METEO_URL: z.string().url().default('https://api.open-meteo.com/v1/forecast'),
   OPEN_METEO_TIMEOUT_MS: z.coerce.number().int().default(4000),
+  /** RNF-06: límite de peticiones por minuto y por IP. 300 en producción; se sube solo para medir carga. */
+  RATE_LIMIT_POR_MIN: z.coerce.number().int().min(1).default(300),
+  /** Proxies de confianza delante de la API (0 = ninguno; 2 = nginx + túnel). Ver platform/config/proxy.ts. */
+  TRUST_PROXY_SALTOS: z.coerce.number().int().min(0).max(5).default(0),
   PUSH_PROVIDER: z.enum(['fake', 'expo']).default('fake'),
   EXPO_ACCESS_TOKEN: z.string().optional(),
   APP_VERSION: z.string().default('0.0.0-dev'),

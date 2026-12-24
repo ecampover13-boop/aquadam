@@ -24,10 +24,14 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-13 (`feature/
 | Android / APK 0.2.0 | Compila; **no probado en teléfono/emulador** (el emulador no arrancó) | `docs/evidencias/apk/v0.2.0/` (SHA-256) |
 | Mapa de sitios (RF-11/RF-12): presas con semáforo P1, ventanita, filtro, lista, en vivo, «Mi ubicación» | Hecho (TC-997..1002) | `features/mapa/`, `shared/mapa-sitios.ts` |
 | M2 · API A1 (refresh con `X-Cliente: movil`) | **A1 hecho** (TC-994..996); pendiente A2–A4 (registro, suscripciones, FCM) | — |
+| Mapa de sitios (`/consola/mapa`) | Hecho (TC-997..1002) | — |
+| `pnpm servidor` (Docker + túnel + QR) y servidor fijo en el APK | Hecho (TC-1003..1007); guía §2.4 | — |
+| RF-15 Dispositivos de campo (Sitio → Dispositivo → Canal, clave HMAC por equipo, ESP32) | **Hecho** (TC-1008..1022); `docs/dispositivos.md`, `firmware/esp32/`, `scripts/dispositivo-prueba.mjs`. BD existente: ejecutar `03_dispositivos.sql` | MFA/RFC-001 sigue pendiente |
 | M3 reportes ciudadanos · M4 operador y cola sin conexión · M5 push | Pendientes | `docs/10-movil/plan-app-movil.md` §6 |
 | Monitor de disponibilidad (RNF-04, RNF-05) | Pendiente: `/health/ready` cada 30 s, leer `estado` y `dependencias`, API y canal remoto por separado (ADR-07) | — |
 | Aviso al operador en tiempo real (RF-13, RN-14) | Se publica y se reenvía por socket; falta verificarlo con un cliente (M5) | — |
-| Matriz de trazabilidad | 10 huecos, todos de fases futuras | `pnpm trace:matrix` |
+| Matriz de trazabilidad | **0 huecos** (REQ-C02 figura como DIFERIDO: es posterior a LB-1). Cierre: TC-1030..1058 | `pnpm trace:matrix` (`--strict` en CI) |
+| Mediciones RNF | RNF-04 monitor de disponibilidad (`pnpm disponibilidad`), RNF-05 MTTF/MTTR/MTBF (`pnpm confiabilidad`), RNF-06 carga (`pnpm carga`), RNF-07 maniobra de 4 pasos < 90 s (TC-913). **RNF-06 medido en laptop (generador y servidor en la misma máquina, Docker Desktop)**: semáforo público con 200 VU, 0 % de errores, p95 entre 330 y 480 ms (50 VU: 131 ms) → **no cumple 300 ms de forma estable**; hay que repetirlo con el generador en otra máquina o en el servidor definitivo. Se corrigió lo que lo impedía: límites de tasa por ruta (`RATE_LIMIT_POR_MIN`), caché de 3 s del estado de embalses y `TRUST_PROXY_SALTOS`. Probado y descartado: no registrar en el log cada visita al semáforo (p95 307–475 ms, mejora pequeña e inestable). La ingesta (p95 < 200 ms) no se midió. **Pendiente de medir**: 30 días de disponibilidad y SUS ≥ 70 con personas | scripts en `infra/` |
 
 Fuera de alcance hasta después de LB-1: MFA (RFC-001) y apertura de emergencia al 80 % (REQ-C02).
 

@@ -7,6 +7,7 @@ import type {
   CalidadLectura,
   EstadoAlerta,
   EstadoCompuerta,
+  EstadoDispositivo,
   EstadoManiobra,
   EstadoSensor,
   EstadoUsuario,
@@ -14,9 +15,11 @@ import type {
   NivelRiesgoZona,
   NivelSemaforo,
   RolCodigo,
+  TipoDispositivo,
   TipoSensor,
 } from './enums';
 import type { Permiso } from './permisos';
+import type { ConfigDispositivoInput } from './schemas';
 
 export interface Pagina<T> {
   items: T[];
@@ -247,3 +250,39 @@ export type EventoTiempoReal =
   | { tipo: 'COMPUERTA'; compuertaId: string; aperturaPct: number; estado: EstadoCompuerta; ts: string }
   | { tipo: 'ALERTA'; alertaId: string; zonaId: string; estado: EstadoAlerta; ts: string }
   | { tipo: 'SENSOR'; sensorId: string; estado: EstadoSensor; ts: string };
+
+// ── Dispositivos de campo (RF-15) ────────────────────────────
+export interface CanalDispositivoDto {
+  sensorId: string;
+  codigo: string;
+  tipo: TipoSensor;
+  unidad: string;
+  estado: EstadoSensor;
+  ultimoValor: number | null;
+}
+
+export interface DispositivoDto {
+  id: string;
+  codigo: string;
+  nombre: string;
+  tipo: TipoDispositivo;
+  estado: EstadoDispositivo;
+  embalseId: string;
+  embalseNombre: string;
+  claveVersion: number;
+  /** Última petición válida recibida; null si nunca habló. */
+  ultimaSenal: string | null;
+  registradoPor: string;
+  creadoEn: string;
+  revocadoEn: string | null;
+  canales: CanalDispositivoDto[];
+  /** Ajustes remotos del equipo y su versión (sube con cada cambio). */
+  configuracion: ConfigDispositivoInput;
+  configVersion: number;
+}
+
+/** La clave viaja SOLO en la respuesta de registrar y de rotar: no se guarda ni se puede volver a consultar. */
+export interface DispositivoConClaveDto {
+  dispositivo: DispositivoDto;
+  clave: string;
+}

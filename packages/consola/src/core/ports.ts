@@ -19,6 +19,10 @@ import type {
   ConfirmarManualInput,
   CrearUsuarioInput,
   ActualizarUsuarioInput,
+  ConfigDispositivoInput,
+  DispositivoConClaveDto,
+  DispositivoDto,
+  RegistrarDispositivoInput,
   EmitirAlertaInput,
   EstadoEmbalseDto,
   EstadoSensor,
@@ -97,6 +101,15 @@ export abstract class UsuariosPort {
   abstract listar(f: { texto?: string; rol?: RolCodigo; estado?: string; pagina: number; tamano: number }): Promise<Pagina<UsuarioDto>>;
   abstract crear(i: CrearUsuarioInput): Promise<UsuarioDto>;
   abstract actualizar(id: string, i: ActualizarUsuarioInput): Promise<UsuarioDto>;
+}
+
+/** Dispositivos de campo (RF-14): Sitio → Dispositivo → Canal. La clave solo se entrega al registrar y al rotar. */
+export abstract class DispositivosPort {
+  abstract listar(): Promise<DispositivoDto[]>;
+  abstract registrar(i: RegistrarDispositivoInput): Promise<DispositivoConClaveDto>;
+  abstract rotarClave(id: string): Promise<DispositivoConClaveDto>;
+  abstract revocar(id: string): Promise<DispositivoDto>;
+  abstract configurar(id: string, c: ConfigDispositivoInput): Promise<DispositivoDto>;
 }
 
 export abstract class AuditoriaPort {

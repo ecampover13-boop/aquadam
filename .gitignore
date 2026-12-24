@@ -40,3 +40,6 @@ keystore.properties
 .servidor.env
 .servidor-url
 reports/servidor/
+
+# Firmware: la configuración local lleva WiFi y clave del dispositivo
+firmware/**/config.local.h

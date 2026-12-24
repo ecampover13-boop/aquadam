@@ -4,7 +4,7 @@
  *  - el cuerpo HTTP en la API (validación de lógica) — nunca se confía solo en el cliente.
  */
 import { z } from 'zod';
-import { ROLES, ESTADOS_USUARIO, NIVELES_SEMAFORO, ESTADOS_SENSOR } from './enums';
+import { ROLES, ESTADOS_USUARIO, NIVELES_SEMAFORO, ESTADOS_SENSOR, TIPOS_SENSOR, TIPOS_DISPOSITIVO } from './enums';
 
 const uuid = z.string().uuid();
 const texto = (min: number, max: number) => z.string().trim().min(min).max(max);
@@ -133,3 +133,39 @@ export const FiltroAuditoriaSchema = z.object({
   tamano: z.coerce.number().int().min(1).max(200).default(50),
 });
 export type FiltroAuditoria = z.infer<typeof FiltroAuditoriaSchema>;
+
+// ── Dispositivos de campo (RF-15) ────────────────────────────
+export const CanalDispositivoSchema = z
+  .object({
+    codigo: z.string().trim().min(3).max(40).regex(/^[A-Za-z0-9._-]+$/, 'Solo letras, números, punto, guion y guion bajo'),
+    tipo: z.enum(TIPOS_SENSOR),
+    unidad: texto(1, 10),
+    rangoMin: z.number().finite(),
+    rangoMax: z.number().finite(),
+    saltoMaximo: z.number().finite().positive(),
+  })
+  .refine((c) => c.rangoMin < c.rangoMax, { message: 'El mínimo debe ser menor que el máximo', path: ['rangoMax'] });
+export type CanalDispositivoInput = z.infer<typeof CanalDispositivoSchema>;
+
+export const RegistrarDispositivoSchema = z.object({
+  codigo: z.string().trim().min(3).max(40).regex(/^[A-Za-z0-9._-]+$/, 'Solo letras, números, punto, guion y guion bajo'),
+  nombre: texto(3, 120),
+  tipo: z.enum(TIPOS_DISPOSITIVO),
+  embalseId: uuid,
+  canales: z.array(CanalDispositivoSchema).max(12),
+});
+export type RegistrarDispositivoInput = z.infer<typeof RegistrarDispositivoSchema>;
+
+/** Ajustes que la consola cambia y el equipo descarga solo (firmados) cada vez que consulta. */
+export const ConfigDispositivoSchema = z.object({
+  intervaloS: z.number().int().min(5, 'Mínimo 5 segundos').max(3600, 'Máximo 3600 segundos (1 hora)'),
+  enPausa: z.boolean(),
+  /** Cota a la que está instalado el sensor de nivel (m): nivel = cota − distancia medida + ajuste. */
+  alturaSensorM: z.number().finite().min(0).max(1000),
+  /** Calibración: se suma a la lectura de nivel (m). */
+  ajusteM: z.number().finite().min(-50).max(50),
+  /** Mediciones por envío; se toma la mediana (filtra ecos falsos). */
+  muestras: z.number().int().min(1).max(15),
+});
+export type ConfigDispositivoInput = z.infer<typeof ConfigDispositivoSchema>;
+export const CONFIG_DISPOSITIVO_DEFECTO: ConfigDispositivoInput = { intervaloS: 30, enPausa: false, alturaSensorM: 5, ajusteM: 0, muestras: 5 };

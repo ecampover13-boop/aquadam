@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpCode, Inject, Param, ParseUUIDPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
+import { limitePorRuta } from '../../../../platform/config/limite-tasa';
 import { z } from 'zod';
 import {
   CambiarEstadoSensorSchema,
@@ -56,7 +57,7 @@ export class PublicoController {
   constructor(@Inject(CONSULTAS_HIDROLOGIA) private readonly consultas: ConsultasHidrologia) {}
 
   @Get('semaforo')
-  @Throttle({ default: { limit: 120, ttl: 60_000 } })
+  @Throttle({ default: { limit: limitePorRuta(120), ttl: 60_000 } })
   async semaforo(): Promise<SemaforoPublicoDto[]> {
     const estados = await this.consultas.estadoEmbalses();
     return estados.map((e) => {
@@ -128,7 +129,7 @@ export class IngestaController {
 
   @Post()
   @HttpCode(202)
-  @Throttle({ default: { limit: 600, ttl: 60_000 } })
+  @Throttle({ default: { limit: limitePorRuta(600), ttl: 60_000 } })
   registrar(@Body(new ZodPipe(LoteLecturasSchema)) b: LoteLecturasInput, @ActorActual() actor: Actor) {
     return this.ingesta.registrar(b.lecturas, actor);
   }
