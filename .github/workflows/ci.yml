@@ -42,6 +42,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @aquadam/contracts build
 
+      - name: Dependencias vulnerables en producción (RNF-01; falla con críticas)
+        run: pnpm audit:prod
+
       - name: Arquitectura hexagonal (RNF-10)
         run: pnpm arch:check | tee reports-arch.txt
 

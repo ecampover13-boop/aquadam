@@ -8,8 +8,8 @@
     "start": "node dist/main.js",
     "lint": "eslint \"src/**/*.ts\"",
     "test": "pnpm test:domain && pnpm test:integration",
-    "test:domain:breve": "node --import tsx --test --test-reporter=../../scripts/reporter-breve.mjs --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
-    "test:domain": "node --import tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
+    "test:domain:breve": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=../../scripts/reporter-breve.mjs --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
+    "test:domain": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
     "test:integration": "jest --config jest.integration.config.js --passWithNoTests",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts"
