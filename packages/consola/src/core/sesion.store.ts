@@ -67,9 +67,12 @@ export class SesionStore {
     if (this.temporizador) clearTimeout(this.temporizador);
     const ms = Math.max(5_000, new Date(s.expiraEn).getTime() - Date.now() - 60_000);
     this.temporizador = setTimeout(() => {
-      this.restaurar().then((ok) => {
-        if (!ok) void this.cerrar('expirada');
-      });
+      // Si renovar la sesión falla, se cierra como expirada (antes la promesa rechazada quedaba sin atender).
+      this.restaurar()
+        .then((ok) => {
+          if (!ok) void this.cerrar('expirada');
+        })
+        .catch(() => void this.cerrar('expirada'));
     }, ms);
   }
 }
