@@ -46,6 +46,7 @@ La nota es un juicio del evaluador sobre la evidencia citada; no una métrica au
 - `infra/compose.servidor.yml`: `restart: unless-stopped` en API, simulador y nginx, **pero no en `db`**. Tras reiniciar Docker la BD quedó detenida y la API devolvió 502 hasta arrancarla a mano.
 - La API no tiene `healthcheck` en Docker; no hay copias de seguridad (`pg_dump`) ni restauración probada.
 - Disponibilidad (RNF-04) medida solo con herramienta; faltan 30 días de datos.
+- **Actualización:** los tres primeros hallazgos de esta sección ya están corregidos (ver el plan, fila 4).
 
 ### 2.6 Seguridad (3,5)
 Bien:
@@ -62,6 +63,8 @@ Hallazgos:
 - MFA (RFC-001) diferido por decisión.
 
 ### 2.7 Mantenibilidad (3,5)
+> **Actualización:** `pnpm lint` ya funciona y la cobertura se mide con umbral (filas 5 y 7 del plan). Quedan las pruebas de integración con BD (fila 9).
+
 Bien: arquitectura hexagonal verificada (`arch:check`, 4 árboles), TypeScript `strict`, 4 archivos con `TODO`/`FIXME` y 4 usos de `any` fuera de pruebas, 215 pruebas (114 dominio, 26 web, 15 móvil, 7 simulador, 14 herramientas, 39 e2e), nombres de prueba con ID de requisito.
 
 Hallazgos:
@@ -81,17 +84,19 @@ Hallazgos:
 
 ## 3. Plan de mejoras
 
-Cada fila es un bloque independiente (un commit). «Ahora» = se aplica en esta evaluación.
+Cada fila es un bloque independiente (un commit). Estado a 2026-12-24.
+
+**Adicionales hechos tras la evaluación:** contenedores de API y simulador sin root y web con `nginx-unprivileged`, instalaciones con `--ignore-scripts` y Prisma con versión fija (`2cc5bba`); arreglo de la prueba TC-1034..1037 en CI y de 4 bugs de fiabilidad de SonarCloud (`767afee`).
 
 | # | Mejora | Característica | Estado |
 |---|---|---|---|
-| 1 | Este informe | todas | Ahora |
-| 2 | Puerta de `pnpm audit` en CI (críticas en producción), parche de `ws` y justificación de las altas restantes | Seguridad | Ahora |
-| 3 | Cabeceras de seguridad y compresión en nginx de la web | Seguridad, Eficiencia | Ahora |
-| 4 | `restart` y `healthcheck` en la BD y la API; script de copia y restauración de la BD | Fiabilidad | Ahora |
-| 5 | ESLint operativo en la API, integrado en `pnpm verificar` y en el CI | Mantenibilidad | Ahora |
-| 6 | Pruebas automáticas de accesibilidad (axe) en las pantallas principales | Interacción | Ahora |
-| 7 | Cobertura de pruebas del dominio con informe en CI | Mantenibilidad | Ahora |
+| 1 | Este informe | todas | Hecho |
+| 2 | Puerta de `pnpm audit` en CI (críticas en producción), parche de `ws` y justificación de las altas restantes | Seguridad | Hecho (`67ef550`) |
+| 3 | Cabeceras de seguridad y compresión en nginx de la web | Seguridad, Eficiencia | **No aplicado**: queda pendiente |
+| 4 | `restart` y `healthcheck` en la BD y la API; script de copia y restauración de la BD | Fiabilidad | Hecho: `restart` en BD, `healthcheck` de la API, nginx que re-resuelve DNS y `pnpm respaldo` / `respaldo:verificar` (`docs/respaldo-bd.md`) |
+| 5 | ESLint operativo en la API, integrado en `pnpm verificar` y en el CI | Mantenibilidad | Hecho |
+| 6 | Pruebas automáticas de accesibilidad (axe) en las pantallas principales | Interacción | **No aplicado**: queda pendiente (tamaño) |
+| 7 | Cobertura de pruebas del dominio con informe en CI | Mantenibilidad | Hecho: `pnpm cobertura`, umbral 85 % (medido: líneas 92,4 %, ramas 91,2 %, funciones 93,5 %) |
 | 8 | Migrar a Zod 4 / Prisma 7 | Seguridad | Backlog: cambio mayor con riesgo de regresión; lo vulnerable está mitigado |
 | 9 | Pruebas de integración de repositorios con PostgreSQL en CI | Mantenibilidad, Fiabilidad | Backlog: requiere un trabajo propio (BD de pruebas y datos) |
 | 10 | Métricas y trazas (Prometheus/OpenTelemetry) | Fiabilidad | Backlog |
