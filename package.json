@@ -4,6 +4,11 @@
   "private": true,
   "description": "AquaDam Control — Monitoreo de represas, compuertas y alerta temprana de inundaciones",
   "packageManager": "pnpm@9.15.0",
+  "pnpm": {
+    "overrides": {
+      "ws": ">=8.23.0"
+    }
+  },
   "engines": {
     "node": ">=22"
   },
@@ -29,6 +34,7 @@
     "test:e2e:movil": "playwright test -c tests/e2e-movil/playwright.config.ts",
     "arch:check": "depcruise apps/api/src --config .dependency-cruiser.cjs && depcruise packages/consola/src --config .dependency-cruiser.cjs && depcruise apps/web/src --config .dependency-cruiser.cjs && depcruise apps/mobile/src --config .dependency-cruiser.cjs",
     "trace:matrix": "tsx scripts/trace-matrix.ts",
+    "audit:prod": "pnpm audit --prod --audit-level=critical",
     "secrets:scan": "gitleaks detect --no-banner --redact",
     "db:up": "docker compose -f infra/compose.dev.yml up -d db",
     "sim": "pnpm --filter @aquadam/simulator start",
