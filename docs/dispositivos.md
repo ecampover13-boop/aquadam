@@ -39,6 +39,8 @@ El código `simulador-campo` y similares siguen con el secreto compartido hereda
 
 ## Poner en marcha un ESP32 (con el asistente)
 
+> Primera prueba con una placa real, paso a paso y con lista de errores: [guia-prueba-esp32.md](guia-prueba-esp32.md).
+
 1. Consola → **Dispositivos de campo → + Conectar un equipo**.
 2. **Equipo**: elija nivel, lluvia, caudal o estación completa. **Datos**: sitio y nombre (el código y los canales ya vienen sugeridos).
 3. **Conectar**: copie la clave, escriba su WiFi (2,4 GHz) y descargue `<codigo>.ino`: ya incluye servidor, código, clave y canales. Siga la guía de cableado que muestra la pantalla.
