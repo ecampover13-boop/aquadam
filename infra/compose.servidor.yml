@@ -20,6 +20,8 @@ services:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aquadam -d aquadam"]  # por TCP: durante la inicialización solo escucha el socket local
       interval: 5s
       retries: 20
+    # RNF-04: si Docker o el equipo se reinician, la BD vuelve sola (antes quedaba detenida y la API respondía 502).
+    restart: unless-stopped
 
   # Una sola vez por arranque: crea los usuarios demo (idempotente).
   seed:
@@ -52,6 +54,13 @@ services:
     depends_on:
       db: { condition: service_healthy }
       seed: { condition: service_completed_successfully }
+    # RNF-04: Docker marca la API como sana solo cuando /health/live responde.
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health/live >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     restart: unless-stopped
 
   simulador:
