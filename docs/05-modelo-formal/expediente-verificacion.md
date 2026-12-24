@@ -1,6 +1,6 @@
 # Modelo formal y expediente de verificación (Fase 5, RF-06, RNF-11, RNF-13)
 
-Elementos de configuración: **CI-MOD-01** (`models/gate-control/GateControl.tla` y sus 21 archivos `.cfg`) y **CI-MOD-02** (este expediente y `docs/05-modelo-formal/resultados/`).
+Elementos de configuración: **CI-MOD-01** (`models/gate-control/GateControl.tla` y sus 19 archivos `.cfg`) y **CI-MOD-02** (este expediente y `docs/05-modelo-formal/resultados/`).
 Entrada: `docs/04-especificacion/especificacion-formal.md` (operaciones OP-1 a OP-8, invariantes INV-01 a INV-09, restricciones RES-01 a RES-04, propiedades P-01 a P-09).
 
 ## 1. Qué se verificó y con qué

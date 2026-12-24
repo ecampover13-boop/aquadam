@@ -1,13 +1,13 @@
 TLC2 Version 2026.12.24.201134 (rev: cc8aa01)
 Running breadth-first search Model-Checking con trabajadores en paralelo (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file <repo>\models\gate-control\GateControl.tla
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-14483382527635362279\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -30,7 +30,7 @@ Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.9E-9
-  based on the actual fingerprints:  val = 2.1E-9
+  based on the actual fingerprints:  val = 1.3E-8
 656780 states generated, 194068 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 21.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 5).

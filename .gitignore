@@ -48,3 +48,5 @@ backups/
 
 # Binarios descargados (verificador TLC); se instalan con `pnpm modelo:instalar`
 tools/
+# TLC: trazas binarias de contraejemplo (residuo; la traza legible queda en docs/05-modelo-formal/resultados/)
+models/**/*_TTrace_*

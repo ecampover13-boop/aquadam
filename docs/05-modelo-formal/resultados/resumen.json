@@ -53,9 +53,9 @@
     "esperado": "violacion",
     "resultado": "violacion",
     "detalle": "Temporal property P08_EjecucionTermina was violated.",
-    "generados": 161289,
-    "distintos": 60529,
-    "profundidad": 12,
+    "generados": 187785,
+    "distintos": 69344,
+    "profundidad": 13,
     "pasosContraejemplo": 9,
     "cumple": true
   },

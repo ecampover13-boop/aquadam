@@ -1,13 +1,13 @@
 TLC2 Version 2026.12.24.201134 (rev: cc8aa01)
-Running breadth-first search Model-Checking with fp 110 and seed 2233609248596371405 with 1 worker on 16 cores with 3495MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Running breadth-first search Model-Checking with 1 worker on 16 cores with 3495MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file <repo>\models\gate-control\GateControl.tla
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-8873595514520630941\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -109,4 +109,4 @@ State 6: <FalloEnvio(1) line 175, col 5 to line 177, col 81 of module GateContro
 1911 states generated, 1067 distinct states found, 718 states left on queue.
 The depth of the complete state graph search is 6.
 Finished at (fecha)
-Trace exploration spec path: .\GateControl_TTrace_1798153001.tla
+Trace exploration spec path: .\GateControl_TTrace_1798156439.tla

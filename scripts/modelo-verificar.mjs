@@ -7,7 +7,7 @@
  * Sin --completo se omiten las ejecuciones marcadas `lenta` (tardan minutos).
  */
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const RAIZ = resolve(import.meta.dirname, '..');
@@ -53,7 +53,8 @@ export const limpiar = (t) =>
   t.replaceAll(RAIZ, '<repo>').replaceAll(RAIZ.replaceAll('\\', '/'), '<repo>')
     .replace(/\(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\)/g, '(fecha)').replace(/at \d{4}-\d\d-\d\d \d\d:\d\d:\d\d/g, 'at (fecha)')
     .replace(/with fp \d+ and seed -?\d+ with \d+ workers on \d+ cores with [^\[]+\[pid: \d+\]/, 'con trabajadores en paralelo')
-    .replace(/\[pid: \d+\]/g, '').replace(/Finished in \d+s?/g, 'Finished').replace(/\r/g, '');
+    .replace(/\[pid: \d+\]/g, '')
+    .replace(/with fp \d+ and seed -?\d+ /, '').replace(/[A-Za-z]:\\[^\s]*\\Temp\\tlc-\d+/g, '<tmp>').replace(/Finished in \d+s?/g, 'Finished').replace(/\r/g, '');
 
 /** Las verificaciones que deben terminar sin error usan todos los núcleos; las que buscan un contraejemplo usan 1 trabajador, así la búsqueda es en anchura estricta y el contraejemplo es el MÁS CORTO y siempre el mismo. */
 function ejecutar(e) {
@@ -61,6 +62,8 @@ function ejecutar(e) {
   mkdirSync(meta, { recursive: true });
   const r = spawnSync('java', ['-XX:+UseParallelGC', '-cp', JAR, 'tlc2.TLC', '-workers', e.esperado === 'ok' ? 'auto' : '1', '-cleanup', '-metadir', meta, '-config', `${e.nombre}.cfg`, 'GateControl.tla'], { cwd: MODELO, encoding: 'utf8', maxBuffer: 1 << 28 });
   rmSync(meta, { recursive: true, force: true });
+  // TLC deja en la carpeta del modelo un archivo *_TTrace_* por cada contraejemplo: es un residuo (la traza ya está en la salida guardada).
+  for (const x of readdirSync(MODELO)) if (x.includes('_TTrace_')) rmSync(join(MODELO, x), { force: true });
   return `${r.stdout ?? ''}${r.stderr ?? ''}`;
 }
 

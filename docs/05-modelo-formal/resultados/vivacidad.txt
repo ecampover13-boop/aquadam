@@ -1,13 +1,13 @@
 TLC2 Version 2026.12.24.201134 (rev: cc8aa01)
 Running breadth-first search Model-Checking con trabajadores en paralelo (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
 Parsing file <repo>\models\gate-control\GateControl.tla
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
-Parsing file C:\Users\campo\AppData\Local\Temp\tlc-6868315888918452923\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file <tmp>\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
 Semantic processing of module Naturals
 Semantic processing of module Integers
 Semantic processing of module Sequences
@@ -27,18 +27,18 @@ Computed 4 initial states...
 Computed 8 initial states...
 Computed 16 initial states...
 Finished computing initial states: 20 distinct states generated at (fecha).
-Checking 2 branches of temporal properties for the current state space with 240558 total distinct states at (fecha)
+Checking 2 branches of temporal properties for the current state space with 244766 total distinct states at (fecha)
 Finished checking temporal properties in 02s at (fecha)
-Progress(15) at (fecha): 353.875 states generated (353.875 s/min), 120.280 distinct states found (120.280 ds/min), 25.801 states left on queue.
-Progress(21) at (fecha): 656.780 states generated, 194.068 distinct states found, 0 states left on queue.
+Progress(15) at (fecha): 360.449 states generated (360.449 s/min), 122.383 distinct states found (122.383 ds/min), 26.121 states left on queue.
+Progress(20) at (fecha): 656.780 states generated, 194.068 distinct states found, 0 states left on queue.
 Checking 2 branches of temporal properties for the complete state space with 388136 total distinct states at (fecha)
 Finished checking temporal properties in 04s at (fecha)
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 4.9E-9
-  based on the actual fingerprints:  val = 3.2E-9
+  based on the actual fingerprints:  val = 1.3E-9
 656780 states generated, 194068 distinct states found, 0 states left on queue.
-The depth of the complete state graph search is 21.
+The depth of the complete state graph search is 20.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 5).
 Finished at (fecha)
