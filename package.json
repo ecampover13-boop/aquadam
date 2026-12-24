@@ -24,6 +24,8 @@
     "carga": "node infra/carga/carga.mjs",
     "disponibilidad": "node infra/monitor/disponibilidad.mjs",
     "confiabilidad": "node apps/simulator/src/confiabilidad.mjs",
+    "confiabilidad:campana": "node apps/simulator/src/campana.mjs --horas 720 --salida docs/03-confiabilidad/datos",
+    "recuperacion": "node infra/monitor/recuperacion.mjs",
     "test:sim:breve": "pnpm -s --filter @aquadam/simulator test:breve",
     "test:web:breve": "pnpm -s --filter @aquadam/web test:breve",
     "mobile:test:breve": "pnpm -s --filter @aquadam/mobile test:breve",

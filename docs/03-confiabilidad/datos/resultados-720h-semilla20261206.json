@@ -1,0 +1,171 @@
+{
+  "parametros": {
+    "horas": 720,
+    "semilla": 20261206,
+    "ordenes": 1000,
+    "replicas": 30,
+    "pasoS": 60
+  },
+  "componentes": [
+    {
+      "codigo": "RC-NIV-01",
+      "tipo": "NIVEL",
+      "embalse": "EMB-RC",
+      "mttfH": 72,
+      "mttrMin": 45,
+      "fallos": 7,
+      "reparados": 7,
+      "mttfObsH": 102.06190476190477,
+      "mttrObsMin": 47.71428571428571,
+      "mtbfObsH": 102.85714285714286,
+      "disponibilidadObs": 0.9922685185185185,
+      "disponibilidadTeorica": 0.9896907216494846
+    },
+    {
+      "codigo": "RC-NIV-02",
+      "tipo": "NIVEL",
+      "embalse": "EMB-RC",
+      "mttfH": 48,
+      "mttrMin": 90,
+      "fallos": 15,
+      "reparados": 15,
+      "mttfObsH": 46.49333333333333,
+      "mttrObsMin": 90.4,
+      "mtbfObsH": 48,
+      "disponibilidadObs": 0.9686111111111111,
+      "disponibilidadTeorica": 0.9696969696969697
+    },
+    {
+      "codigo": "RC-QIN-01",
+      "tipo": "CAUDAL",
+      "embalse": "EMB-RC",
+      "mttfH": 60,
+      "mttrMin": 60,
+      "fallos": 18,
+      "reparados": 18,
+      "mttfObsH": 38.736111111111114,
+      "mttrObsMin": 75.83333333333333,
+      "mtbfObsH": 40,
+      "disponibilidadObs": 0.9684027777777777,
+      "disponibilidadTeorica": 0.9836065573770492
+    },
+    {
+      "codigo": "RC-PLU-01",
+      "tipo": "PRECIPITACION",
+      "embalse": "EMB-RC",
+      "mttfH": 120,
+      "mttrMin": 30,
+      "fallos": 4,
+      "reparados": 4,
+      "mttfObsH": 179.3625,
+      "mttrObsMin": 38.25,
+      "mtbfObsH": 180,
+      "disponibilidadObs": 0.9964583333333333,
+      "disponibilidadTeorica": 0.995850622406639
+    },
+    {
+      "codigo": "RC-PZM-01",
+      "tipo": "PIEZOMETRO",
+      "embalse": "EMB-RC",
+      "mttfH": 200,
+      "mttrMin": 120,
+      "fallos": 5,
+      "reparados": 5,
+      "mttfObsH": 142.09,
+      "mttrObsMin": 114.6,
+      "mtbfObsH": 144,
+      "disponibilidadObs": 0.9867361111111111,
+      "disponibilidadTeorica": 0.9900990099009901
+    },
+    {
+      "codigo": "LJ-NIV-01",
+      "tipo": "NIVEL",
+      "embalse": "EMB-LJ",
+      "mttfH": 90,
+      "mttrMin": 40,
+      "fallos": 7,
+      "reparados": 7,
+      "mttfObsH": 102.31904761904762,
+      "mttrObsMin": 32.285714285714285,
+      "mtbfObsH": 102.85714285714285,
+      "disponibilidadObs": 0.9947685185185186,
+      "disponibilidadTeorica": 0.9926470588235293
+    },
+    {
+      "codigo": "LJ-QIN-01",
+      "tipo": "CAUDAL",
+      "embalse": "EMB-LJ",
+      "mttfH": 80,
+      "mttrMin": 50,
+      "fallos": 8,
+      "reparados": 8,
+      "mttfObsH": 89.3875,
+      "mttrObsMin": 36.75,
+      "mtbfObsH": 90,
+      "disponibilidadObs": 0.9931944444444445,
+      "disponibilidadTeorica": 0.9896907216494846
+    },
+    {
+      "codigo": "LJ-PLU-01",
+      "tipo": "PRECIPITACION",
+      "embalse": "EMB-LJ",
+      "mttfH": 150,
+      "mttrMin": 30,
+      "fallos": 4,
+      "reparados": 4,
+      "mttfObsH": 179.6125,
+      "mttrObsMin": 23.25,
+      "mtbfObsH": 180,
+      "disponibilidadObs": 0.9978472222222222,
+      "disponibilidadTeorica": 0.9966777408637874
+    }
+  ],
+  "funciones": [
+    {
+      "embalse": "EMB-RC",
+      "sensoresNivel": [
+        "RC-NIV-01",
+        "RC-NIV-02"
+      ],
+      "disponibilidadObs": 1
+    },
+    {
+      "embalse": "EMB-LJ",
+      "sensoresNivel": [
+        "LJ-NIV-01"
+      ],
+      "disponibilidadObs": 0.9947685185185186
+    }
+  ],
+  "replicas": [
+    {
+      "embalse": "EMB-RC",
+      "replicas": 30,
+      "media": 0.9995285493827161,
+      "min": 0.9953240740740741,
+      "max": 1
+    },
+    {
+      "embalse": "EMB-LJ",
+      "replicas": 30,
+      "media": 0.9929097222222221,
+      "min": 0.9859490740740741,
+      "max": 0.9990046296296297
+    }
+  ],
+  "actuador": {
+    "ordenes": 1000,
+    "OK": 892,
+    "SIN_ACK": 66,
+    "DESVIO": 42,
+    "manual": {
+      "k": 108,
+      "n": 1000,
+      "tasa": 0.108,
+      "ic95": [
+        0.09024089880433964,
+        0.12875938968739056
+      ]
+    }
+  }
+}

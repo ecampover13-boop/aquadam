@@ -1,0 +1,3 @@
+{"ts":"2026-12-24T22:08:02.976Z","contenedor":"aquadam-servidor-db-1","ruta":"/health/ready","repeticion":1,"codigoDocker":0,"cayo":true,"caidoMs":2104,"recuperado":true,"muestras":10}
+{"ts":"2026-12-24T22:08:13.716Z","contenedor":"aquadam-servidor-db-1","ruta":"/health/ready","repeticion":2,"codigoDocker":0,"cayo":true,"caidoMs":1028,"recuperado":true,"muestras":7}
+{"ts":"2026-12-24T22:08:29.254Z","contenedor":"aquadam-servidor-db-1","ruta":"/health/ready","repeticion":3,"codigoDocker":0,"cayo":true,"caidoMs":5253,"recuperado":true,"muestras":16}
