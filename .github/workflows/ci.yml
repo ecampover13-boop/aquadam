@@ -39,7 +39,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter @aquadam/contracts build
 
       - name: Dependencias vulnerables en producción (RNF-01; falla con críticas)
@@ -97,7 +97,7 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter @aquadam/contracts build
       - run: pnpm exec playwright install --with-deps chromium firefox
       - name: E2E en Chromium y Firefox (RNF-08) contra adaptadores mock
