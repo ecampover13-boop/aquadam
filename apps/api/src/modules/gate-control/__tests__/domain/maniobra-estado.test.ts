@@ -30,7 +30,10 @@ describe('Máquina de estados de la maniobra', () => {
   it('[TC-052][RF-06] todo estado es alcanzable desde SOLICITADA (no hay estados inaccesibles)', () => {
     const vistos = new Set<EstadoManiobra>(['SOLICITADA']);
     const cola: EstadoManiobra[] = ['SOLICITADA'];
-    while (cola.length) for (const s of TRANSICIONES[cola.shift()!]) if (!vistos.has(s)) (vistos.add(s), cola.push(s));
+    while (cola.length) for (const s of TRANSICIONES[cola.shift()!]) if (!vistos.has(s)) {
+        vistos.add(s);
+        cola.push(s);
+      }
     assert.deepEqual([...vistos].sort(), Object.keys(TRANSICIONES).sort());
   });
 
@@ -38,7 +41,10 @@ describe('Máquina de estados de la maniobra', () => {
     for (const inicio of ESTADOS_ACTIVOS) {
       const vistos = new Set<EstadoManiobra>([inicio]);
       const cola = [inicio];
-      while (cola.length) for (const s of TRANSICIONES[cola.shift()!]) if (!vistos.has(s)) (vistos.add(s), cola.push(s));
+      while (cola.length) for (const s of TRANSICIONES[cola.shift()!]) if (!vistos.has(s)) {
+        vistos.add(s);
+        cola.push(s);
+      }
       assert.ok([...vistos].some((s) => ESTADOS_TERMINALES.includes(s)), `${inicio} no alcanza un terminal`);
     }
   });

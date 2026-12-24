@@ -64,7 +64,9 @@ async function principal() {
   const url = a.url ?? 'http://localhost:8080';
   mkdirSync(dirname(archivo), { recursive: true });
   console.log(`Monitor de disponibilidad: ${url}/health/live cada ${cadaS} s → ${archivo} (Ctrl+C para terminar)`);
-  for (;;) {
+  let activo = true;
+  process.once('SIGINT', () => { activo = false; console.log('\nMonitor detenido.'); process.exit(0); });
+  while (activo) {
     const m = await sondear(url);
     appendFileSync(archivo, JSON.stringify(m) + '\n');
     console.log(`${m.ts} ${m.ok ? 'OK ' : 'CAÍDA'} ${m.estado} ${m.ms} ms`);

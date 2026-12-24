@@ -36,4 +36,8 @@ async function bootstrap() {
   await app.listen(config.API_PORT);
 }
 
-bootstrap();
+// Un fallo al arrancar (configuración inválida, puerto ocupado) debe verse y terminar con código 1, no quedar como promesa sin atender.
+bootstrap().catch((e: unknown) => {
+  console.error('La API no pudo iniciar:', e);
+  process.exit(1);
+});

@@ -22,3 +22,34 @@ describe('Dependencias y secretos en el CI (RNF-01)', () => {
     assert.equal(raiz.pnpm?.overrides?.ws, '>=8.23.0');
   });
 });
+
+const leer = (ruta) => readFileSync(join(RAIZ, ruta), 'utf8').replace(/\r\n/g, '\n');
+
+describe('Contenedores y CI endurecidos (RNF-01)', () => {
+  it('[TC-1081][RNF-01] la API y el simulador no corren como root', () => {
+    const api = leer('infra/docker/api.Dockerfile');
+    const completo = api.slice(api.indexOf('AS completo'), api.indexOf('FROM node:22-alpine\n', api.indexOf('AS completo')));
+    assert.match(completo, /^USER node$/m, 'etapa «completo» (la que usa compose)');
+    assert.match(api.slice(api.lastIndexOf('FROM node:22-alpine')), /^USER node$/m, 'etapa final');
+    assert.match(leer('infra/docker/simulator.Dockerfile'), /^USER node$/m);
+  });
+
+  it('[TC-1082][RNF-01] la web usa nginx sin privilegios y escucha en 8080', () => {
+    assert.match(leer('infra/docker/web.Dockerfile'), /FROM nginxinc\/nginx-unprivileged:/);
+    assert.match(leer('infra/docker/nginx.conf'), /listen 8080;/);
+  });
+
+  it('[TC-1083][RNF-01] las instalaciones no ejecutan scripts de dependencias (--ignore-scripts)', () => {
+    for (const f of ['infra/docker/api.Dockerfile', 'infra/docker/web.Dockerfile']) assert.match(leer(f), /pnpm install --frozen-lockfile --ignore-scripts/, f);
+    const instalaciones = leer('.github/workflows/ci.yml').match(/pnpm install[^\n]*/g) ?? [];
+    assert.ok(instalaciones.length >= 2);
+    for (const i of instalaciones) assert.match(i, /--frozen-lockfile --ignore-scripts/, i);
+  });
+
+  it('[TC-1084][RNF-01] la imagen final fija la versión de prisma y no ejecuta prisma migrate (la BD se crea con SQL)', () => {
+    const api = leer('infra/docker/api.Dockerfile');
+    const comandos = api.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n'); // los comentarios pueden nombrarlo
+    assert.match(comandos, /npx --yes --ignore-scripts prisma@\d+\.\d+\.\d+ generate/);
+    assert.doesNotMatch(comandos, /prisma migrate/);
+  });
+});

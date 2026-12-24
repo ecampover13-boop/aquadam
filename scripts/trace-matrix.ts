@@ -52,7 +52,7 @@ const catalogo = readFileSync(CATALOGO, 'utf8');
 const diferidos = new Set(
   catalogo.split("\n").filter((l) => /^\|\s*(REQ-C\d{2})\s*\|\s*Pendiente/.test(l)).map((l) => l.match(/REQ-C\d{2}/)![0]),
 );
-const ids = [...new Set([...catalogo.matchAll(ID_RE)].map((m) => m[1]).filter((id) => !id.startsWith('TC-')))].sort();
+const ids = [...new Set([...catalogo.matchAll(ID_RE)].map((m) => m[1]).filter((id) => !id.startsWith('TC-')))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
 const hallazgos = new Map<string, Record<Capa, Set<string>>>();
 for (const id of ids) {
