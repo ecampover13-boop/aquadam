@@ -45,3 +45,6 @@ reports/servidor/
 firmware/**/config.local.h
 # Copias de seguridad de la BD (RNF-04): contienen datos reales, nunca al repositorio
 backups/
+
+# Binarios descargados (verificador TLC); se instalan con `pnpm modelo:instalar`
+tools/
