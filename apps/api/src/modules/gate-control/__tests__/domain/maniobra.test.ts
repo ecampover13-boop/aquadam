@@ -101,6 +101,15 @@ describe('Autorización', () => {
     assert.equal(m.estado, 'AUTORIZADA');
   });
 
+  it('[TC-1100][RN-05] la frontera es estricta: con 14 min 59 s la simulación vale y con 15 min exactos está vencida', () => {
+    const m = solicitar(35);
+    m.registrarSimulacion(350, T0);
+    const en = (ms: number) => new Date(T0.getTime() + ms);
+    assert.equal(codigoDe(() => m.autorizar(ING_B, { evacuacionConfirmada: false, ahora: en(15 * 60_000) })), 'SIMULACION_REQUERIDA');
+    m.autorizar(ING_B, { evacuacionConfirmada: false, ahora: en(15 * 60_000 - 1000) });
+    assert.equal(m.estado, 'AUTORIZADA');
+  });
+
   it('[TC-023][RN-02] si la evacuación se revocó después de solicitar, no se autoriza (TOCTOU)', () => {
     const m = solicitar(45, true);
     m.registrarSimulacion(450, T0);

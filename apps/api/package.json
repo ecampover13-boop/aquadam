@@ -11,6 +11,7 @@
     "test:domain:breve": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=../../scripts/reporter-breve.mjs --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
     "test:domain": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/junit-dominio.xml \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
     "test:cobertura": "node -e \"require('node:fs').mkdirSync('reports',{recursive:true})\" && node --import tsx --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-branches=85 --test-coverage-functions=85 --test-coverage-include=\"src/**/domain/**/*.ts\" --test-coverage-include=\"src/**/application/**/*.ts\" --test-coverage-exclude=\"src/**/__tests__/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=reports/lcov.info \"src/**/__tests__/{domain,application}/**/*.test.ts\"",
+    "cleanroom:certificar": "node --import tsx src/modules/gate-control/__tests__/cleanroom/certificar.ts",
     "test:integration": "jest --config jest.integration.config.js --passWithNoTests",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts"

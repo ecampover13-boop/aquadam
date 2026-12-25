@@ -1,0 +1,89 @@
+{
+  "generadoPor": "pnpm cleanroom:certificar",
+  "semilla": 20261224,
+  "segundos": 25.8,
+  "muestra": {
+    "corridas": 100000,
+    "operaciones": 1308826,
+    "aceptadas": 540265,
+    "rechazadas": 747753,
+    "porOperacion": {
+      "solicitar": 711907,
+      "simular": 140738,
+      "autorizar": 161390,
+      "iniciar": 70732,
+      "vigilar": 23477,
+      "confirmarEjecucion": 56990,
+      "confirmarManual": 29635,
+      "rechazar": 44738,
+      "cancelar": 49829,
+      "fallo-envio": 19390
+    }
+  },
+  "cobertura": {
+    "estadosVisitados": [
+      "AUTORIZADA",
+      "CANCELADA",
+      "CONFIRMADA_MANUAL",
+      "EJECUTADA",
+      "EN_EJECUCION",
+      "RECHAZADA",
+      "REQUIERE_MANUAL",
+      "SIMULADA",
+      "SOLICITADA"
+    ],
+    "transicionesCubiertas": 12,
+    "transicionesPosibles": 12
+  },
+  "fallos": 0,
+  "corridasConFallo": 0,
+  "primerosFallos": [],
+  "certificacion": {
+    "porOperacion": {
+      "confianza95": {
+        "confiabilidadMinima": 0.9999977111328433,
+        "fallosMaximosPorMillon": 2.2888671566412278
+      },
+      "confianza99": {
+        "confiabilidadMinima": 0.9999964814558358,
+        "fallosMaximosPorMillon": 3.5185441641938375
+      }
+    },
+    "porCorrida": {
+      "confianza95": {
+        "confiabilidadMinima": 0.9999700431259805
+      },
+      "confianza99": {
+        "confiabilidadMinima": 0.9999539493585035
+      }
+    },
+    "operacionesEntreFallosMinimas95": 436897
+  },
+  "deteccionDeDefectos": [
+    {
+      "mutante": "vigencia-inclusiva",
+      "corridasHastaDetectar": 100,
+      "fallosEn2000Corridas": 110
+    },
+    {
+      "mutante": "paso-cero",
+      "corridasHastaDetectar": 1,
+      "fallosEn2000Corridas": 2185
+    },
+    {
+      "mutante": "limite-inclusivo",
+      "corridasHastaDetectar": 10,
+      "fallosEn2000Corridas": 1556
+    },
+    {
+      "mutante": "sin-segregacion",
+      "corridasHastaDetectar": 5,
+      "fallosEn2000Corridas": 849
+    },
+    {
+      "mutante": "ack-sin-comparar",
+      "corridasHastaDetectar": 2,
+      "fallosEn2000Corridas": 1135
+    }
+  ]
+}

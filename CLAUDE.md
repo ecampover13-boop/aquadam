@@ -58,6 +58,10 @@ Por defecto usar las variantes **breve** (solo resumen y fallos). Las completas,
 | E2E app móvil (Pixel 7) | `pnpm test:e2e:movil:breve` | `E2E_VERSION=vX.Y.Z pnpm test:e2e:movil` |
 | Arquitectura (4 árboles) | `pnpm arch:check` | — |
 | Matriz de trazabilidad | `pnpm trace:matrix` | — |
+| Matriz maestra de evidencia (10 columnas, generada) | `pnpm matriz:maestra` (regenerar) · `pnpm matriz:maestra:verificar` | — |
+| Auditoría de configuración (inventario de CI) | `pnpm scm:auditar` · huellas de una versión: `pnpm scm:manifiesto <tag>` · diferencias: `pnpm scm:comparar <a> <b>` | — |
+| Métricas del producto (15, con resultados en `docs/09-metricas/resultados/`) | `pnpm metricas:calcular --etiqueta <nombre>` · comparar: `pnpm metricas:comparar <antes.json> <despues.json>` | — |
+| Modelo formal TLA+ (TLC) | `pnpm modelo:verificar` (`modelo:instalar` la primera vez) | `pnpm modelo:verificar:completo` |
 
 | Qué | Comando |
 |---|---|

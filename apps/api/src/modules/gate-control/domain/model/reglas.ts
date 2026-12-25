@@ -8,6 +8,6 @@ export const REGLAS_MANIOBRA = {
   LIMITE_APERTURA_SIN_EVACUACION_PCT: 40,
   /** RN-04: variación máxima de apertura en una sola maniobra. */
   PASO_MAXIMO_PCT: 20,
-  /** RN-05: antigüedad máxima de la simulación para poder autorizar. */
+  /** RN-05: la simulación debe tener MENOS de estos minutos para poder autorizar (con 15 exactos ya está vencida). */
   VIGENCIA_SIMULACION_MIN: 15,
 } as const;

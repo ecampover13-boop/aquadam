@@ -51,7 +51,7 @@ matriz de trazabilidad a partir de esas marcas.
 | RN-01 | La apertura de una compuerta es un entero entre 0 y 100 % | `AperturaPct` (dominio) + `CHECK` en BD + esquema Zod |
 | **RN-02** | **Una apertura objetivo mayor a 40 % exige evacuación confirmada en las zonas aguas abajo** (= REQ-C01). Se verifica al solicitar, al autorizar y al ejecutar | `LimiteAperturaPolicy` |
 | RN-03 | Solo una maniobra activa por compuerta | caso de uso + índice único parcial en BD |
-| RN-04 | Una maniobra no puede variar la apertura más de 20 puntos | `PasoMaximoPolicy` |
+| RN-04 | Una maniobra no puede variar la apertura más de 20 puntos, y el objetivo debe ser distinto de la apertura actual (`SIN_CAMBIO_DE_APERTURA`) | `PasoMaximoPolicy` |
 | RN-05 | Para autorizar se requiere una simulación de menos de 15 minutos | `SimulacionVigentePolicy` |
 | RN-06 | Quien solicita una maniobra no puede autorizarla | `SegregacionPolicy` |
 | RN-07 | Las lecturas de sensores en FALLA o MANTENIMIENTO no cuentan para el semáforo | `SemaforoCalculator` |

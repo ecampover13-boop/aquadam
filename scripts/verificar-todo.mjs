@@ -42,6 +42,8 @@ const SUITES = [
     resumen: (s) => { const n = (s.match(/no dependency violations found/g) ?? []).length; return `${n}/4 árboles sin violaciones`; },
   },
   { id: 'api', nombre: 'Compilación API', cmd: 'pnpm -s --filter @aquadam/api build', resumen: () => 'compila' },
+  { id: 'configuracion', nombre: 'Auditoría de configuración', cmd: 'pnpm -s scm:auditar', resumen: (s) => s.match(/(\d+) elementos/)?.[0] ? `${s.match(/(\d+) elementos/)[0]} sin hallazgos` : null },
+  { id: 'matriz', nombre: 'Matriz maestra de evidencia', cmd: 'pnpm -s matriz:maestra:verificar', resumen: (s) => s.match(/(\d+) requisitos, (\d+) huecos declarados/)?.[0] ?? null },
   { id: 'trazabilidad', nombre: 'Matriz de trazabilidad', cmd: 'pnpm -s trace:matrix', resumen: (s) => s.match(/Huecos: \d+/)?.[0] ?? null },
   { id: 'e2e', nombre: 'E2E web (Chromium, Firefox, móvil)', cmd: 'pnpm -s test:e2e:breve', resumen: playwright, e2e: true },
   { id: 'e2e-movil', nombre: 'E2E app móvil (Pixel 7)', cmd: 'pnpm -s test:e2e:movil:breve', resumen: playwright, e2e: true },
