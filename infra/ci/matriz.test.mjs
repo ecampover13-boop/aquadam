@@ -50,8 +50,10 @@ describe('Matriz maestra de evidencia (fase 10)', () => {
     assert.ok(h.every((x) => !x.declarado));
     assert.deepEqual(huecosDe([{ ...vacia, critico: false }]), [], 'un requisito no crítico no se exige');
     assert.deepEqual(huecosDe([{ ...vacia, diferido: true }]), [], 'un requisito diferido no se exige');
-    const c = contradiccionesDe([{ ...vacia, id: 'RF-98', critico: false }, { ...vacia, id: 'RF-97', diferido: true, pruebas: { propios: ['TC-1'], deHijos: [] } }], { especificacion: { 'RN-90': {} }, modelo: {}, riesgos: [{ id: 'R-90', implementado: 'Sí', evidencia: 'nada' }] });
-    assert.deepEqual(c.inconsistencias.map((x) => x.req).sort(), ['R-90', 'RF-97', 'RF-98', 'RN-90']);
+    const c = contradiccionesDe([{ ...vacia, id: 'RF-98', critico: false }, { ...vacia, id: 'RF-97', diferido: true, pruebas: { propios: ['TC-1'], deHijos: [] } }], { archivosPorReq: {}, especificacion: { 'RN-90': {} }, modelo: {}, riesgos: [{ id: 'R-90', implementado: 'Sí', evidencia: 'nada' }] });
+    assert.deepEqual(c.inconsistencias.map((x) => x.req).sort(), ['R-90', 'RF-98', 'RN-90']);
+    const c2 = contradiccionesDe([{ ...vacia, id: 'RF-97', diferido: true, pruebas: { propios: ['TC-1'], deHijos: [] } }], { archivosPorReq: { 'RF-97': new Set(['apps/api/x.test.ts']) }, especificacion: {}, modelo: {}, riesgos: [] });
+    assert.deepEqual(c2.inconsistencias.map((x) => x.req), ['RF-97'], 'diferido con pruebas del producto');
   });
 
   it('[TC-1137][RNF-11] la matriz guardada es exactamente la que se genera hoy (no está desactualizada) y tiene las 10 columnas', () => {

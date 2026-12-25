@@ -200,7 +200,9 @@ export function contradiccionesDe(filas, d) {
   for (const f of filas) {
     const tienePrueba = f.pruebas.propios.length > 0 || f.pruebas.deHijos.length > 0;
     if (!f.diferido && !tienePrueba && ['RF', 'RN'].some((p) => f.id.startsWith(p + '-'))) c.push({ req: f.id, texto: 'Está en el catálogo como vigente y no tiene ninguna prueba con su ID y un TC' });
-    if (f.diferido && tienePrueba) c.push({ req: f.id, texto: 'Está marcado como diferido y ya tiene pruebas: el catálogo está desactualizado' });
+    // Un requisito diferido puede tener pruebas del análisis (modelo formal, herramientas); solo contradice al catálogo si hay pruebas del PRODUCTO.
+    const enProducto = [...(d.archivosPorReq[f.id] ?? [])].some((x) => /^(apps|packages)\//.test(x));
+    if (f.diferido && enProducto) c.push({ req: f.id, texto: 'Está marcado como diferido y ya tiene código o pruebas del producto: el catálogo está desactualizado' });
   }
   for (const id of Object.keys(d.especificacion)) if (!d.modelo[id] && !(ALIAS[id] ?? []).some((a) => d.modelo[a])) c.push({ req: id, texto: 'Tiene especificación formal pero ninguna propiedad en el expediente del modelo' });
   for (const k of d.riesgos.filter((r) => r.implementado === 'Sí')) if (!/TC-|prueba|`|CI|docs\//.test(k.evidencia)) c.push({ req: k.id, texto: 'Control marcado como implementado sin evidencia citada' });

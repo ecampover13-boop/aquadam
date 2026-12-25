@@ -1,0 +1,74 @@
+[
+  {
+    "nombre": "c02-contradiccion",
+    "que": "REQ-C02 contradice REQ-C01: con la emergencia declarada, P-01 (seguro al avanzar) se viola",
+    "esperado": "violacion",
+    "resultado": "violacion",
+    "detalle": "Action property P01_SeguraAlAvanzar is violated",
+    "generados": 268,
+    "distintos": 135,
+    "profundidad": 3,
+    "pasosContraejemplo": 3,
+    "cumple": true
+  },
+  {
+    "nombre": "c02-seguridad",
+    "que": "Con la regla revisada (excepción acotada a 80 % y solo en emergencia declarada) se cumplen la regla revisada, el tope, la segregación, la vigencia y el resto de invariantes",
+    "esperado": "ok",
+    "resultado": "ok",
+    "detalle": "",
+    "generados": 8736504,
+    "distintos": 1976848,
+    "profundidad": 23,
+    "pasosContraejemplo": 0,
+    "cumple": true
+  },
+  {
+    "nombre": "c02-mutante-sin-tope",
+    "que": "Mutante: sin el tope de 80 %, la propiedad del tope lo detecta",
+    "esperado": "violacion",
+    "resultado": "violacion",
+    "detalle": "Action property P02E_TopeSinEvacuacion is violated",
+    "generados": 4213,
+    "distintos": 2078,
+    "profundidad": 5,
+    "pasosContraejemplo": 5,
+    "cumple": true
+  },
+  {
+    "nombre": "c02-mutante-sin-declaracion",
+    "que": "Mutante: si no se vuelve a comprobar que la emergencia siga declarada, la regla revisada lo detecta",
+    "esperado": "violacion",
+    "resultado": "violacion",
+    "detalle": "Action property P01E_SeguraAlAvanzar is violated",
+    "generados": 8247,
+    "distintos": 3854,
+    "profundidad": 6,
+    "pasosContraejemplo": 6,
+    "cumple": true
+  },
+  {
+    "nombre": "c02-meta-paso-actual",
+    "que": "Con RN-04 (paso de 20 puntos) la meta de REQ-C02 (cerrada a 80 % en una maniobra) es inalcanzable: segunda contradicción",
+    "esperado": "ok",
+    "resultado": "ok",
+    "detalle": "",
+    "generados": 8736504,
+    "distintos": 1976848,
+    "profundidad": 23,
+    "pasosContraejemplo": 0,
+    "cumple": true
+  },
+  {
+    "nombre": "c02-meta-paso-relajado",
+    "que": "Con el paso de emergencia relajado a 80 puntos la meta sí es alcanzable (el contraejemplo es el camino)",
+    "esperado": "violacion",
+    "resultado": "violacion",
+    "detalle": "Invariant NoMeta80EnUnaManiobra is violated",
+    "generados": 22249,
+    "distintos": 11348,
+    "profundidad": 7,
+    "pasosContraejemplo": 7,
+    "cumple": true
+  }
+]

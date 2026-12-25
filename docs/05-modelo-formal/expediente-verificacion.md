@@ -61,6 +61,9 @@ El modelo es **finito**: TLC recorre todos los estados alcanzables dentro de est
 | RN-14 / RNF-12 | P-08: con el vigilante y el operador, toda ejecución termina (`P08_EjecucionTermina`) | `vivacidad` | **Se cumple** | `resultados/vivacidad.txt` |
 | RN-14 / RNF-12 | Sin el vigilante, P-08 no se cumple | `sin-vigilante` | **Violada**: la maniobra queda EN_EJECUCION para siempre | `resultados/sin-vigilante.txt` |
 | RF-06 | P-09: los 9 estados son alcanzables desde la solicitud | 9 ejecuciones `alcanza-*` | **Los 9 alcanzables**, de 2 a 7 pasos | `resultados/alcanza-*.txt` |
+| REQ-C02 / REQ-C01 | La apertura de emergencia contradice P-01: con la emergencia declarada se viola | `c02-contradiccion` | **Violada**, 3 estados | `incidente-req-c02.md`, `resultados/c02-contradiccion.txt` |
+| REQ-C02 | Regla revisada: excepción acotada a 80 % con emergencia declarada, más segregación, vigencia y demás invariantes | `c02-seguridad` | **Se cumple** | `resultados/c02-seguridad.txt` |
+| REQ-C02 / RN-04 | La meta (80 % en una maniobra) es inalcanzable con el paso de 20 y alcanzable con el paso relajado | `c02-meta-paso-actual`, `c02-meta-paso-relajado` | **Inalcanzable / alcanzable** | `resultados/c02-meta-*.txt` |
 
 ## 5. Estados válidos, inválidos, inalcanzables y contradictorios
 

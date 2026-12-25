@@ -12,8 +12,8 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RF-02** ★ Autorización | R-06, R-18 | R-06 Sí, R-18 No | — | — | TC-1013, TC-1023, TC-116, TC-040… (8) | CI-COD-07, CI-TST-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, evidencias; 1 capturas) |
 | **RF-03** Usuarios | — | — | — | — | TC-304, TC-981 | CI-COD-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 3 (10-movil, evidencias; 1 capturas) |
 | **RF-04** Procesos de negocio | — | — | — | — | TC-500, TC-501, TC-502, TC-503… | CI-COD-03, CI-TST-05 | v0.1.0 | — | 4 (10-movil, evidencias; 1 capturas) |
-| **RF-05** Reglas de negocio | vía R-10, R-01, R-19, R-02 | vía hijos | — | — | TC-1038, TC-1039, TC-1040, TC-1101… · 50 vía hijos (6) | CI-COD-01, CI-COD-02, CI-COD-03, CI-COD-07 | v0.1.0 | M-03 (No cumple)*, M-06 (Sin datos)*, M-11 (Cumple)*, M-12 (Cumple)*, M-13 (Cumple)*, M-14 (No cumple)* | 15 (04-especificacion, 00-arquitectura, 02-seguridad; 1 capturas) |
-| **RF-06** ★ Proceso crítico | R-01, R-02, R-03 · vía R-19, R-10 | R-01 Sí, R-02 Sí, R-03 Sí | vía hijos | 3 propiedades | TC-100, TC-115, TC-122, TC-050… · 33 vía hijos (22) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple), M-03 (No cumple)* | 17 (02-seguridad, 04-especificacion, 05-modelo-formal; 4 capturas) |
+| **RF-05** Reglas de negocio | vía R-10, R-01, R-19, R-02 | vía hijos | — | — | TC-1038, TC-1039, TC-1040, TC-1101… · 50 vía hijos (6) | CI-COD-01, CI-COD-02, CI-COD-03, CI-COD-07 | v0.1.0 | M-03 (No cumple)*, M-06 (Sin datos)*, M-11 (Cumple)*, M-12 (Cumple)*, M-13 (Cumple)*, M-14 (No cumple)* | 17 (04-especificacion, 00-arquitectura, 02-seguridad; 1 capturas) |
+| **RF-06** ★ Proceso crítico | R-01, R-02, R-03 · vía R-19, R-10 | R-01 Sí, R-02 Sí, R-03 Sí | vía hijos | 3 propiedades | TC-100, TC-115, TC-122, TC-050… · 33 vía hijos (22) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple), M-03 (No cumple)* | 19 (02-seguridad, 04-especificacion, 05-modelo-formal; 4 capturas) |
 | **RF-07** Trazabilidad | — | — | — | — | TC-922 | CI-TST-02 | v0.1.0 | M-07 (Cumple) | 1 (GUIA-INSTALACION.md) |
 | **RF-08** Validaciones | R-10 | R-10 Sí | — | — | TC-062, TC-063, TC-064, TC-065… | CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
 | **RF-09** Errores | R-12 | R-12 Sí | — | — | TC-060, TC-061, TC-965 | CI-COD-06, CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
@@ -37,21 +37,21 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RNF-12** Recuperación | R-03, R-16 | R-03 Sí, R-16 Sí | — | 3 propiedades | TC-120, TC-122, TC-055, TC-033… (9) | CI-CNF-02, CI-COD-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-09 (Cumple) | 8 (02-seguridad, 03-confiabilidad, 04-especificacion) |
 | **RNF-13** Evidencia | — | — | — | — | TC-1097, TC-1053, TC-1054, TC-1055… (9) | CI-TST-04 | sin tag (develop) | — | 1 (05-modelo-formal) |
 | **RN-01** La apertura de una compuerta es un ente… | R-10 | R-10 Sí | — | — | TC-001, TC-062 | CI-COD-01, CI-TST-05 | v0.1.0 | — | 6 (00-arquitectura, 02-seguridad, 04-especificacion) |
-| **RN-02** ★ Una apertura objetivo mayor a 40 % exig… | R-01, R-19 | R-01 Sí, R-19 No | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 2 propiedades | TC-110, TC-111, TC-112, TC-011… (15) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 9 (00-arquitectura, 02-seguridad, 04-especificacion) |
-| **RN-03** ★ Solo una maniobra activa por compuerta | R-10 | R-10 Sí | OP-1; INV-02 | 1 propiedades | TC-114, TC-054 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 6 (00-arquitectura, 02-seguridad, 04-especificacion) |
-| **RN-04** Una maniobra no puede variar la apertur… | R-02 | R-02 Sí | OP-1; INV-08 | 1 propiedades | TC-014, TC-015, TC-1038, TC-1040… | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-14 (No cumple) | 6 (00-arquitectura, 02-seguridad, 04-especificacion) |
-| **RN-05** ★ Para autorizar se requiere una simulaci… | R-02 | R-02 Sí | OP-3; INV-05 | 2 propiedades | TC-021, TC-022, TC-1100, TC-1038… (6) | CI-COD-01, CI-COD-03, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple) | 10 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
-| **RN-06** ★ Quien solicita una maniobra no puede au… | R-02 | R-02 Sí | OP-3, OP-8; INV-04 | 2 propiedades | TC-113, TC-117, TC-020, TC-040… (7) | CI-COD-01, CI-COD-07, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 12 (00-arquitectura, 02-seguridad, 04-especificacion; 1 capturas) |
+| **RN-02** ★ Una apertura objetivo mayor a 40 % exig… | R-01, R-19 | R-01 Sí, R-19 No | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 2 propiedades | TC-110, TC-111, TC-112, TC-011… (15) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 10 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-03** ★ Solo una maniobra activa por compuerta | R-10 | R-10 Sí | OP-1; INV-02 | 1 propiedades | TC-114, TC-054 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 7 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-04** Una maniobra no puede variar la apertur… | R-02 | R-02 Sí | OP-1; INV-08 | 2 propiedades | TC-014, TC-015, TC-1038, TC-1040… | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-14 (No cumple) | 8 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-05** ★ Para autorizar se requiere una simulaci… | R-02 | R-02 Sí | OP-3; INV-05 | 2 propiedades | TC-021, TC-022, TC-1100, TC-1038… (6) | CI-COD-01, CI-COD-03, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple) | 11 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
+| **RN-06** ★ Quien solicita una maniobra no puede au… | R-02 | R-02 Sí | OP-3, OP-8; INV-04 | 2 propiedades | TC-113, TC-117, TC-020, TC-040… (7) | CI-COD-01, CI-COD-07, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 13 (00-arquitectura, 02-seguridad, 04-especificacion; 1 capturas) |
 | **RN-07** Las lecturas de sensores en FALLA o MAN… | R-09 | R-09 Sí | — | — | TC-411, TC-412, TC-413 | CI-COD-03, CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
 | **RN-08** ★ Toda transición de una maniobra se audi… | R-07 | R-07 Sí | — | — | TC-100 | CI-COD-01, CI-COD-02, CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
 | **RN-09** Lectura fuera del rango físico del sens… | R-09 | R-09 Sí | — | — | TC-400, TC-999 | CI-COD-03, CI-COD-07, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 04-especificacion, guia-prueba-esp32.md) |
 | **RN-10** Una alerta de evacuación se confirma so… | — | — | — | — | TC-600, TC-601 | CI-COD-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 2 (02-seguridad, 04-especificacion) |
 | **RN-11** Cinco intentos de login fallidos bloque… | R-04 | R-04 Sí | — | — | TC-312, TC-300, TC-301, TC-302… (6) | CI-COD-02, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 04-especificacion, evaluacion-iso25010.md) |
 | **RN-12** Un usuario no puede cambiar su propio r… | R-06 | R-06 Sí | — | — | TC-303 | CI-COD-02, CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
-| **RN-13** Una compuerta FUERA_SERVICIO no admite… | — | — | OP-1, OP-4; INV-09 | 1 propiedades | TC-016 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 4 (00-arquitectura, 04-especificacion, 05-modelo-formal) |
-| **RN-14** ★ Sin ACK del actuador en N segundos la m… | R-03 | R-03 Sí | OP-5, OP-6, OP-7; INV-03, INV-06, INV-07 | 3 propiedades | TC-120, TC-121, TC-032, TC-033… (5) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 9 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
-| **REQ-C01** Límite de apertura sin evacuación | R-01, R-19 | R-01 Sí, R-19 No | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 4 propiedades | TC-110, TC-011, TC-800, TC-910… (15) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 9 (02-seguridad, 04-especificacion, 05-modelo-formal) |
-| **REQ-C02** (diferido) Pendiente (incidente) | R-19 | R-19 No | — | — | — | — | sin tag (develop) | — | 5 (02-seguridad, 04-especificacion, 05-modelo-formal) |
+| **RN-13** Una compuerta FUERA_SERVICIO no admite… | — | — | OP-1, OP-4; INV-09 | 1 propiedades | TC-016 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 5 (00-arquitectura, 04-especificacion, 05-modelo-formal) |
+| **RN-14** ★ Sin ACK del actuador en N segundos la m… | R-03 | R-03 Sí | OP-5, OP-6, OP-7; INV-03, INV-06, INV-07 | 3 propiedades | TC-120, TC-121, TC-032, TC-033… (5) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 10 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
+| **REQ-C01** Límite de apertura sin evacuación | R-01, R-19 | R-01 Sí, R-19 No | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 5 propiedades | TC-110, TC-011, TC-800, TC-910… (15) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 11 (02-seguridad, 04-especificacion, 05-modelo-formal) |
+| **REQ-C02** (diferido) Pendiente (incidente) | R-19 | R-19 No | — | 3 propiedades | TC-1138, TC-1139, TC-1140, TC-1141… | CI-MOD-01, CI-MOD-02, CI-TST-04 | sin tag (develop) | — | 7 (02-seguridad, 04-especificacion, 05-modelo-formal) |
 
 ## Huecos de trazabilidad
 
@@ -81,7 +81,7 @@ Riesgos con control **No implementado** (coherentes con los requisitos diferidos
 ## Resumen
 
 - Requisitos en la matriz: **44** (críticos: 10; diferidos: 1).
-- Con al menos una prueba (propia o vía hijos): **43**.
+- Con al menos una prueba (propia o vía hijos): **44**.
 - Con riesgo asociado: **29**; con métrica: **19**; con versión en un tag: **36**.
 - Huecos sin declarar en requisitos críticos: **0**.
 
