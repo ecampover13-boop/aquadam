@@ -1,5 +1,7 @@
 # Informe técnico final de certificación — AquaDam Control
 
+Aclaración de siglas: la integración continua (GitHub Actions) se escribe completa; las siglas `CI-` solo identifican elementos de configuración. El significado de R, M, H, L, SC y TC está en el glosario (sección 3.2).
+
 Estructura exigida por la sección 10 del documento «Proyecto Final». Elemento de configuración: CI-DOC-01.
 Principio del curso: **lo que no tiene evidencia, no existe.** Cada afirmación de este informe termina en un archivo, un comando o un identificador (TC, R, M, SC) que se puede comprobar.
 
@@ -10,9 +12,10 @@ Principio del curso: **lo que no tiene evidencia, no existe.** Cada afirmación 
 | Proyecto | AquaDam Control: monitoreo de represas, maniobra segura de compuertas y alerta temprana aguas abajo |
 | Equipo | Campoverde Belduma Erick Joseph, Darwin Alejandro Esmeraldas Farias, José Andrés Dalgo Urdín, Campoverde Álvarez Roberto Carlos y Cárdenas Chuquimarca Kelly Samantha. El desarrollo y la evidencia técnica del repositorio están a nombre de Erick Campoverde |
 | Curso, docente y universidad | Ingeniería de Software II, 6to. semestre paralelo «B», periodo 2026 – E2; docente Ing. Jimmy Molina Ríos, Ph.D.; Universidad Técnica de Machala |
-| Versión evaluada | **`v2.0.0`** (línea base LB-2), commit `b6f05df`, 2026-12-24 |
+| Producto evaluado | **`v2.0.0`** (línea base LB-2), commit `b6f05df`, 2026-12-24. Los cambios posteriores están en la sección 18.4 |
 | Línea base anterior | `v1.0.0` (LB-1), commit `451431e` |
-| Repositorio | `github.com/ecampover13-boop/aquadam` (privado; acceso a pedido) |
+| Repositorio | `github.com/ecampover13-boop/aquadam` (privado). **Pendiente del responsable:** dar acceso de lectura al docente antes de la defensa (GitHub, Settings, Collaborators) |
+| Versión de este informe | Es el elemento de configuración `CI-DOC-01` y se controla en la rama `develop`. No puede nombrar su propio commit: la versión exacta es la que muestra `git log -1 -- docs/11-informe-final/informe-final.md`. `b6f05df` identifica el producto, no el informe. Entrará a una línea base cuando el responsable cree el siguiente tag |
 | Fecha del informe | 2026-12-24 |
 
 Cómo reconstruir el estado exacto de cada línea base: `git checkout v1.0.0` o `git checkout v2.0.0`, y comparar con los manifiestos `docs/07-scm/lineas-base/<tag>.manifiesto.json` (huella SHA-256 de cada elemento de configuración). Comando: `pnpm scm:manifiesto <tag>`.
@@ -22,21 +25,20 @@ Cómo reconstruir el estado exacto de cada línea base: `git checkout v1.0.0` o 
 AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una represa con simulación previa, límites de seguridad y alerta de evacuación aguas abajo. Es un sistema de misión crítica: un error de maniobra puede inundar a personas.
 
 **Qué se demuestra con evidencia**
-- 10 requisitos críticos con cadena completa de trazabilidad y 0 huecos (matriz maestra de 45 filas).
-- Las reglas RN-02, RN-03, RN-04, RN-05, RN-06, RN-13 y RN-14 verificadas con un modelo formal (TLA+ y TLC) de hasta 24 475 156 estados, y con mutantes que prueban que las propiedades detectan errores.
-- Certificación estadística del dominio: 100 000 corridas, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza.
-- Un incidente impuesto (REQ-C02) con la contradicción **demostrada con el modelo**, no con opinión, y resuelto con 4 decisiones aprobadas.
-- Un cambio de emergencia (RFC-001, MFA) con la cadena completa hasta una nueva línea base `v2.0.0` y el CI de GitHub en verde.
-- 321 identificadores de prueba (TC) distintos en el repositorio; dominio y aplicación con 175 pruebas y cobertura de ramas de 91.76 %.
+- De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
+- El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
+- Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador, emergencias ni MFA.
+- Pruebas ejecutadas el 2026-12-24 en `develop`: 176 de dominio y aplicación, 76 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 304 unitarias aprobadas y 0 fallidas, más 2 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
-- Disponibilidad de 30 días (no hay datos de operación) y tiempo real de evacuación.
-- Usabilidad (prueba SUS con personas) y pruebas en Android real o emulador.
-- Comportamiento de sensores y actuador reales: todo es simulado.
-- 6 de las 15 métricas no cumplen su umbral (sección 13).
-- Pruebas de integración de la API contra PostgreSQL en el CI: el paso existe pero tiene 0 casos.
+- Que la web y el móvil compartan servicios y datos: el APK se compila en **modo demo** y no se probó contra la API real ni en emulador (secciones 16.3 y 16.6).
+- Disponibilidad de 30 días, usabilidad (SUS) y pruebas en Android real: no hay datos.
+- Pruebas de seguridad dinámicas (ZAP) ni pruebas de integración de la API más allá de la regla RN-03.
+- Comportamiento de sensores y actuador reales: todo es simulado, y 6 de las 15 métricas no cumplen su umbral (sección 13).
+- La vivacidad de RN-14 con las emergencias de REQ-C02 y un modelo propio de la MFA (sección 9).
 
-**Dictamen:** certificado **con reservas** para las reglas de seguridad de la maniobra; **no certificado** para disponibilidad, usabilidad y operación en campo (sección 16).
+**Dictamen:** certificado **con reservas** para las reglas de seguridad de la maniobra; **no certificado** para disponibilidad, rendimiento y operación en campo; **no demostrado** para usabilidad y Android (sección 16).
 
 ## 3. Descripción del sistema y criticidad
 
@@ -50,32 +52,98 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 
 Detalle: `docs/00-arquitectura/arquitectura.md` (vista de contenedores, hexágono, máquina de estados).
 
+### 3.1 Un caso completo, de principio a fin
+
+Este caso se usa en todas las fases del informe. Embalse RC, una tormenta fuerte, compuerta cerrada (0 %).
+
+1. **Sube el nivel.** El sensor RC-NIV-01 envía lecturas firmadas (HMAC con nonce); la API descarta las sospechosas (RN-09) y el semáforo público pasa a amarillo.
+2. **Solicitar.** La ingeniera A pide abrir la compuerta al 20 % y debe verificar su identidad con la MFA (RFC-001). El sistema comprueba que tenga permiso (RF-02), que el salto no pase de 20 puntos (RN-04), que no haya otra maniobra activa en esa compuerta (RN-03) y, si el objetivo pasara de 40 %, que haya evacuación confirmada aguas abajo (RN-02). Estado: SOLICITADA.
+3. **Simular.** El sistema calcula el caudal que saldría. La simulación vale 15 minutos (RN-05). Estado: SIMULADA.
+4. **Autorizar.** Otra persona, el ingeniero B, autoriza con MFA. No puede ser A (RN-06). Se revisa de nuevo la simulación vigente y la regla de 40 %. Estado: AUTORIZADA.
+5. **Ejecutar.** Un ingeniero ejecuta con MFA y el sistema comprueba la regla de 40 % por tercera vez (anti-TOCTOU). Sale la orden al actuador. Estado: EN_EJECUCION.
+6. **Termina.** Si el actuador confirma la apertura pedida en 30 segundos, EJECUTADA. Si no confirma o confirma otra apertura, el vigilante la pasa a REQUIERE_MANUAL (RN-14) y una persona en campo la confirma: CONFIRMADA_MANUAL.
+7. **Queda registrado.** Cada transición se guarda en la cadena de auditoría con hash SHA-256 (RN-08, RF-10).
+
+Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APERTURA_EXCEDE_LIMITE_SIN_EVACUACION`. Si hay una emergencia estructural declarada (REQ-C02), se permite hasta 80 % con los mismos pasos 3 a 7.
+
+![Figura 1](figuras/fig2-estados.png)
+
+| Paso del caso | Dónde aparece en este informe |
+|---|---|
+| 1. Lecturas y semáforo | Seguridad R-08 y R-09 (sección 5); confiabilidad de sensores (sección 6) |
+| 2 a 5. Solicitar, simular, autorizar, ejecutar | Especificación OP-1 a OP-4 (sección 8); modelo P-01 a P-04 (sección 9); trazabilidad de RN-02 a RN-06 (sección 14) |
+| 6. Fallo del actuador | RN-14 y M-03 (secciones 6 y 9); Cleanroom (sección 7) |
+| MFA en los pasos 2, 4 y 5 | RFC-001 (sección 15) |
+| Emergencia | REQ-C02 (sección 15) |
+| 7. Auditoría | R-07 (sección 5); RF-10 y RN-08 (sección 14) |
+
+### 3.2 Glosario
+
+| Sigla | Significado |
+|---|---|
+| RF, RNF, RN | Requisito funcional, no funcional y regla de negocio del catálogo (por ejemplo RN-03: una maniobra activa por compuerta) |
+| REQ-C01, REQ-C02, RFC-001 | Requisitos y solicitud de cambio del curso: límite de 40 %, apertura de emergencia al 80 % y MFA |
+| ★ | Requisito crítico (10 en total) |
+| R-nn | Riesgo de la matriz de seguridad (R-01: apertura sin evacuación; R-10: modificaciones concurrentes) |
+| M-nn | Métrica del catálogo de 15 métricas |
+| TC-nnn | Identificador de un caso de prueba, escrito al inicio del nombre de la prueba |
+| H-nn | Hallazgo de la especificación formal (H-01 a H-06) |
+| L-1 | Límite conocido: la evacuación se puede revocar después de la última verificación |
+| SC-nnn | Solicitud de cambio del registro de cambios |
+| LB-n | Línea base de configuración (LB-1 = `v1.0.0`, LB-2 = `v2.0.0`) |
+| `CI-xxx-nn` | Elemento de configuración (no confundir con integración continua, que aquí se escribe completa) |
+| OP-n, INV-n, P-nn | Operación, invariante de la especificación y propiedad del modelo |
+| EMB-RC, EMB-LJ | Embalses del escenario; EMB-LJ tiene un único sensor de nivel |
+| ACK | Confirmación del actuador |
+| TOCTOU | Cambio del dato entre que se verifica y se usa; por eso RN-02 se verifica tres veces |
+| TLA+, TLC | Lenguaje de especificación formal y su verificador de modelos |
+| MFA, TOTP | Segundo factor de autenticación con código temporal |
+
+
+
 ## 4. Requisitos y arquitectura
 
 | Tema | Resultado |
 |---|---|
-| Catálogo | 15 RF, 13 RNF, 13 RN, 10 críticos con criterios de aceptación, más REQ-C02 y RFC-001: `docs/01-requisitos/catalogo-requisitos.md` |
+| Catálogo | 15 RF, 13 RNF y 14 RN (RN-01 a RN-14) suman 42; con REQ-C01, REQ-C02 y RFC-001 son las **45 filas** de la matriz maestra. 10 son críticos (★) con criterios de aceptación: `docs/01-requisitos/catalogo-requisitos.md` |
 | Arquitectura | Hexagonal por módulo (`domain` puro, `application` con puertos, `infrastructure`). Se hace cumplir con `pnpm arch:check` (4 árboles, 0 violaciones, medida M-08) |
 | Clientes | Web Angular 20 y app móvil Ionic/Capacitor comparten **un solo paquete de consola** (`packages/consola`) y la misma API |
 | Base de datos | PostgreSQL 16 + PostGIS; 19 tablas: las 16 del modelo pedido (15 de LB-1 más `mfa_tokens`) y 3 propias del proyecto (2 de dispositivos de campo y `emergencias_estructurales`), creadas con `apps/api/database/*.sql` |
 | Decisiones | 9 ADR registrados (`arquitectura.md`, sección 5) |
-| Honestidad | El APK entregable se compila en **modo demo** (ejecuta el dominio en el teléfono); existe la configuración para apuntar a un servidor real pero no se construyó ni probó en emulador (sección 16) |
+| Honestidad | El APK entregable se compila en **modo demo** (ejecuta el dominio en el teléfono): no se probó contra la API real ni en emulador. Por eso no se demuestra que web y móvil compartan datos (sección 16.3) |
+
+
+![Figura 2](figuras/fig1-arquitectura.png)
+
+![Figura 3](figuras/fig3-datos.png)
 
 ## 5. Ingeniería de seguridad (fase 1)
 
 - **Qué se hizo:** 11 activos, 20 riesgos y 2 matrices: Activo → Amenaza → Vulnerabilidad → Riesgo → Control → Evidencia, y Etapa → Riesgo → Práctica → Evidencia.
-- **Resultado:** 17 riesgos con control implementado y 3 con control parcial. Riesgos que quedan con residual Alto: R-15 (servicio en una sola PC). Medios: R-01, R-02, R-03, R-04, R-08, R-09, R-16, R-18, R-19, R-20.
+- **Cómo se priorizó:** cada activo tiene confidencialidad, integridad y disponibilidad de 1 a 5 (por ejemplo, las órdenes de maniobra A-01 tienen 3, 5 y 5). Cada riesgo se puntúa **probabilidad × impacto**, con probabilidad de 1 a 5 e impacto de 1 a 5 (5 = pérdida de vidas). Crítico es 15 o más, Alto 10 a 14, Medio 5 a 9. El orden pone primero el impacto 5 (seguridad de las personas) y después el nivel. Ejemplo: R-01 (apertura sin evacuación) es 3×5 = 15, Crítico.
+- **Resultado:** 17 riesgos con control implementado y **3 con control parcial**: R-14 (secretos en el repositorio: se escanea, pero la clave de demostración es pública a propósito), R-15 (saturación: hay límites de tasa, pero un ataque volumétrico supera una sola PC) y R-20 (tráfico sin cifrar: depende del túnel y el APK de depuración acepta HTTP). Con residual Alto queda R-15. Con residual Medio: R-01, R-02, R-03, R-04, R-08, R-09, R-16, R-18, R-19 y R-20.
 - **Controles clave:** Argon2id, JWT de 15 minutos con refresh rotativo, HMAC con nonce entre simulador y API, cadena de hashes de auditoría, límites de tasa, contenedores sin root y, desde `v2.0.0`, MFA en las operaciones críticas.
 - **Límites declarados:** sin pruebas dinámicas de seguridad (ZAP), respaldos en la misma máquina, HTTPS depende del túnel, el APK de depuración acepta HTTP.
-- **Evidencia:** `docs/02-seguridad/matriz-riesgos.md` (secciones 3 a 7); la matriz maestra lleva cada riesgo a su requisito y su prueba.
+- **Hallazgos L-1 y H-04:** tienen su propio tratamiento con riesgo, control compensatorio, responsable y prueba en la sección 16.5.
+- **Evidencia:** `docs/02-seguridad/matriz-riesgos.md`, sección 1 (método), sección 3 (matriz 1) y sección 4 (prioridad); la matriz maestra lleva cada riesgo a su requisito y su prueba.
 
 ## 6. Análisis de confiabilidad (fase 2)
 
-- **Qué se hizo:** matriz Fallo → Frecuencia → Impacto → Recuperación → Indicador, con 720 horas simuladas (semilla 20261206) y recuperación **real** de los servicios reiniciando contenedores.
-- **Resultados:** MTTF mínimo de sensores 38.7 h (umbral 48); apertura manual 10.8 % (umbral 10 %); MTTR de sensores 114.6 min (umbral 60); disponibilidad de la función de nivel 99.291 % (umbral 99.5 %); recuperación real: API 1.54 s y base de datos 2.79 s.
-- **Diagnóstico:** el mayor riesgo es el equipo único que aloja el servicio (impacto total, no medible); luego el sensor de nivel único de EMB-LJ (con dos sensores subiría a 99.995 %) y el canal remoto del actuador.
-- **Límite:** los datos de sensores y actuador son **simulados** (supuestos del escenario); sirven para diagnosticar, no para afirmar el comportamiento de equipos reales.
-- **Evidencia:** `docs/03-confiabilidad/informe-confiabilidad.md` y sus datos en `docs/03-confiabilidad/datos/`. Repetir: `pnpm confiabilidad:campana`.
+- **Qué se hizo:** matriz Fallo → Frecuencia → Impacto → Recuperación → Indicador, con 720 horas simuladas (semilla 20261206) y recuperación **real** de los servicios reiniciando contenedores (API 1.54 s, base de datos 2.79 s).
+- **Fórmulas:** MTTR = duración de fallos reparados ÷ n.º de fallos; MTTF = tiempo en servicio ÷ n.º de fallos; **MTBF = MTTF + MTTR**; disponibilidad = tiempo en servicio ÷ ventana (o MTTF ÷ MTTF + MTTR). El MTBF de cada sensor está en la tabla 2.1 del informe de confiabilidad (de 40.0 h a 180.0 h).
+- **Cada cifra es de un componente distinto.** No se pueden combinar: el MTTF de 38.7 h es del sensor de caudal RC-QIN-01 (18 fallos), el MTTR de 114.6 min es del piezómetro RC-PZM-01 y la disponibilidad de 99.291 % es de la **función de nivel de EMB-LJ** (promedio de 30 réplicas). Con el MTTF de un componente y el MTTR de otro se obtendría 95.3 %, que no describe a ninguno.
+
+| Indicador (umbral) | Resultado | Componente | ¿Cumple? | Acción |
+|---|---|---|---|---|
+| M-01 disponibilidad de la API (99.5 % mensual) | Sin 30 días de datos | API | No demostrado | Dejar corriendo `pnpm disponibilidad` y reportar la medición corta como parcial |
+| M-02 MTTF (48 h o más) | 38.7 h | RC-QIN-01, entrada 60 h, 18 fallos | **No cumple**, dentro del ruido estadístico (24 %) | Repetir con réplicas; no cambiar el umbral |
+| M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | Decisión pendiente del responsable: bajar la pérdida de ACK (8 %) o justificar otro umbral |
+| M-04 MTTR (60 min o menos) | 114.6 min (también 90 y 76) | RC-PZM-01, RC-NIV-02 y RC-QIN-01: 3 de 8 sensores | **No cumple** | Repuestos y plan de mantenimiento |
+| M-05 disponibilidad de la función de nivel (99.5 %) | 99.291 % | EMB-LJ, un solo sensor | **No cumple** | Segundo sensor: 99.995 %, pero solo si fallan de forma independiente. No cubre causas comunes (corte eléctrico, tormenta, red) |
+
+- **Diagnóstico:** el mayor riesgo es el equipo único que aloja el servicio (impacto total, no medible); luego el sensor de nivel único de EMB-LJ y el canal remoto del actuador.
+- **Límite:** los datos de sensores y actuador son **simulados**; sirven para diagnosticar, no para afirmar el comportamiento de equipos reales.
+- **Evidencia:** `docs/03-confiabilidad/informe-confiabilidad.md`, secciones 1 a 6, datos en `docs/03-confiabilidad/datos/`. Repetir: `pnpm confiabilidad:campana`.
 
 ## 7. Aplicación de Cleanroom (fase 3)
 
@@ -84,12 +152,12 @@ Detalle: `docs/00-arquitectura/arquitectura.md` (vista de contenedores, hexágon
 - **El motor sí detecta defectos:** de 5 defectos inyectados (entre ellos el real H-01), los 5 se encuentran, el más difícil en 100 corridas.
 - **Qué reveló:** RN-03 (una maniobra activa por compuerta) no pertenece al agregado sino al caso de uso y al índice único de la base de datos.
 - **Comparación con detectar y corregir:** los defectos de reglas de negocio (H-01, H-03) se encontraron tarde, por la formalización y no por las pruebas; Cleanroom los habría anticipado al escribir la especificación.
-- **Límite:** certifica el dominio con un modelo de uso supuesto, no la base de datos, la red ni el actuador. No se volvió a certificar con las emergencias de REQ-C02.
+- **Límite:** certifica el dominio de `v1.0.0` con un modelo de uso supuesto (cada operación tiene una probabilidad que fijamos nosotros), no la base de datos, la red ni el actuador. **No se volvió a certificar con las emergencias de REQ-C02 ni con la MFA**; para esas partes valen las pruebas unitarias y el modelo con `--c02`, no la cifra de 0.99997.
 - **Evidencia:** `docs/06-cleanroom/expediente-cleanroom.md`, `docs/06-cleanroom/datos/certificacion.json`. Repetir: `pnpm cleanroom:certificar`.
 
 ## 8. Especificación funcional y formal (fase 4)
 
-- **Qué se hizo:** 7 requisitos críticos formalizados (RF-06, RN-02, RN-03, RN-05, RN-06, RN-14, REQ-C01) con estado, 8 operaciones con precondición y postcondición, invariantes y restricciones.
+- **Qué se hizo:** 7 requisitos formalizados: 6 de los 10 críticos (RF-06, RN-02, RN-03, RN-05, RN-06, RN-14) y REQ-C01. Quedan sin formalizar RF-01, RF-02, RF-10 y RN-08 con estado, 8 operaciones con precondición y postcondición, invariantes y restricciones.
 - **Matriz:** Requisito → Operación → Precondición → Postcondición → Invariante → Restricción → Evidencia, en la sección 5 del documento.
 - **Ambigüedades detectadas (6):** H-01 y H-03 corregidas en el código y el catálogo; H-02 y H-06 resueltas; **H-04** (la confirmación manual no aplica RN-02 ni RN-04) es una decisión de diseño declarada; **H-05** (la idempotencia no compara parámetros) sigue **aplazada**, con riesgo bajo.
 - **Evidencia:** `docs/04-especificacion/especificacion-formal.md`.
@@ -101,6 +169,8 @@ Detalle: `docs/00-arquitectura/arquitectura.md` (vista de contenedores, hexágon
 - **Los mutantes prueban las propiedades:** quitar la última verificación, RN-06 o RN-05 produce contraejemplos de 6, 4 y 6 pasos.
 - **Comportamientos no previstos (contraejemplos):** L-1 (la evacuación se revoca después de la última verificación), H-04 y la ausencia del vigilante. Están explicados, no ocultos.
 - **Límite:** la verificación es **acotada** (1 a 2 compuertas, 2 a 3 maniobras, 2 usuarios, 5 aperturas); no cubre base de datos, permisos ni concurrencia real. **La vivacidad de RN-14 no se volvió a verificar sobre el modelo extendido de REQ-C02**, y la MFA no tiene modelo propio.
+- **Qué cubre RN-04 y RN-13:** el modelo las verifica (invariantes INV-08 e INV-09) aunque la especificación formal no las incluye; por eso hay dos conjuntos distintos y se listan por separado en la sección 2.
+- **MFA sin modelo propio:** la MFA es una condición que se evalúa **antes** de las reglas del dominio y no cambia la máquina de estados de la maniobra, por eso no se agregó al modelo. Lo que la cubre son 25 pruebas (TC-1168 a TC-1192): una por cada operación crítica (solicitar, autorizar, ejecutar y declarar emergencia: 4 de 4 exigen la verificación), el rechazo de un código repetido, el bloqueo tras 5 fallos y la caducidad de la ventana de 10 minutos. Es una enumeración de 4 casos, no una verificación exhaustiva de estados; modelarla en TLA+ queda como mejora.
 - **Evidencia:** `docs/05-modelo-formal/expediente-verificacion.md` y `docs/05-modelo-formal/resultados/`. Repetir: `pnpm modelo:verificar`.
 
 ## 10. Gestión de configuración y líneas base (fase 6)
@@ -117,19 +187,19 @@ Detalle: `docs/00-arquitectura/arquitectura.md` (vista de contenedores, hexágon
 | LB-2 | `v2.0.0` | `b6f05df` | REQ-C02 (apertura de emergencia) y RFC-001 (MFA) |
 
 - **Reconstruir una línea base:** manifiestos con SHA-256 en `docs/07-scm/lineas-base/`; diferencias: `pnpm scm:comparar v1.0.0 v2.0.0` (22 de 43 elementos cambiaron).
-- **Hecho a declarar:** `v2.0.0` se creó primero sobre `9a627e5` y su CI falló; se **movió** a `b6f05df` después de corregir el CI (SC-020). Un tag movido es una irregularidad de control; está registrada.
+- **Hecho a declarar:** `v2.0.0` se creó primero sobre `9a627e5` y su integración continua falló; se **movió** a `b6f05df` después de corregir la integración continua (SC-020). Un tag movido es una irregularidad de control; está registrada.
 
 ## 11. Repositorio y control de versiones (fase 7)
 
-- Git con ramas `feature/…` y `hotfix/…` desde `develop`, merges `--no-ff`, commits en español con el identificador del requisito, y `main` solo recibe pull requests (pull requests 1 a 10 en GitHub).
+- Git con ramas `feature/ID-tema` y `hotfix/ID-tema` desde `develop`, merges `--no-ff`, commits en español con el identificador del requisito, y `main` solo recibe pull requests (pull requests 1 a 10 en GitHub).
 - **Conflicto de integración controlado:** en un repositorio temporal y repetible, con transcripción guardada: `docs/07-scm/escenario-integracion.md`, `pnpm scm:escenario`. Parte de un `reglas.ts` congelado de LB-1 (`scripts/fixtures/`).
 - **Límite:** el escenario es ilustrativo, no historia real del proyecto; los pull requests reales no tuvieron conflictos.
-- **Evidencia:** `git log --oneline v1.0.0..v2.0.0` y el CI de GitHub con 26 corridas; los rojos que quedan en la lista (`ci #19`, `#20`, `#22`, `#23`) son de antes de las correcciones descritas en SC-020.
+- **Evidencia:** `git log --oneline v1.0.0..v2.0.0` y la integración continua de GitHub con 26 corridas; los rojos que quedan en la lista (`ci #19`, `#20`, `#22`, `#23`) son de antes de las correcciones descritas en SC-020.
 
 ## 12. Gestión de cambios (fase 8)
 
-- **Registro:** 20 solicitudes de cambio (SC-001 a SC-020) con tipo, elementos afectados, rama, commit, requisito o riesgo, verificación y estado: `docs/07-scm/registro-cambios.md`. Plantillas de RFC, defecto, requisito y pull request en `.github/`.
-- **Regla aplicada:** un cambio sin solicitud, impacto, versión y evidencia no se acepta. Todos los cambios posteriores a LB-1 tienen las cuatro cosas: SC-017 (modelo del incidente), SC-018 (REQ-C02), SC-019 (RFC-001), SC-020 (corrección del CI).
+- **Registro:** 22 solicitudes de cambio (SC-001 a SC-022) con tipo, elementos afectados, rama, commit, requisito o riesgo, verificación y estado: `docs/07-scm/registro-cambios.md`. Plantillas de RFC, defecto, requisito y pull request en `.github/`.
+- **Regla aplicada:** un cambio sin solicitud, impacto, versión y evidencia no se acepta. Todos los cambios posteriores a LB-1 tienen las cuatro cosas: SC-017 (modelo del incidente), SC-018 (REQ-C02), SC-019 (RFC-001), SC-020 (corrección del la integración continua), SC-022 (RN-03 en la base de datos)).
 - **Cambios que corrigieron al propio proyecto:** SC-008 (H-01, frontera de RN-05) y SC-009 (H-03), encontrados por la formalización.
 
 ## 13. Métricas e indicadores del producto (fase 9)
@@ -146,24 +216,64 @@ Catálogo de 15 métricas con fórmula, unidad, fuente, umbral, naturaleza del d
 
 ## 14. Matriz de trazabilidad (fase 10)
 
-- **Matriz maestra de 10 columnas** (Requisito → Riesgo → Control → Especificación → Modelo → Prueba → Configuración → Versión → Métrica → Evidencia), generada del repositorio y no escrita a mano: `docs/10-matriz/matriz-maestra.md` y `.csv`. Regenerar: `pnpm matriz:maestra`; el CI falla si está desactualizada (TC-1137).
-- **Resultado:** 45 requisitos (44 del catálogo más RFC-001), **0 huecos sin declarar** y **12 huecos declarados**, todos en 4 requisitos críticos que no se formalizaron (RF-01, RF-02, RF-10 y RN-08: sin especificación formal, sin modelo y sin métrica cuantitativa), y **0 contradicciones** entre artefactos.
-- **Los 10 críticos con su cadena** (cifras de la matriz):
+- **Matriz maestra de 10 columnas** (Requisito → Riesgo → Control → Especificación → Modelo → Prueba → Configuración → Versión → Métrica → Evidencia), generada del repositorio y no escrita a mano: `docs/10-matriz/matriz-maestra.md` y `.csv`. Regenerar: `pnpm matriz:maestra`; la integración continua falla si está desactualizada (TC-1137).
+- **Por qué son 45 filas:** 15 RF + 13 RNF + 14 RN (RN-01 a RN-14) = 42, más REQ-C01, REQ-C02 y RFC-001 = 45. (Una versión anterior de este informe decía 13 RN; son 14.)
+- **Resultado:** 0 contradicciones entre artefactos y **12 huecos declarados**, todos en 4 requisitos críticos que no se formalizaron (RF-01, RF-02, RF-10 y RN-08: sin especificación formal, sin modelo y sin métrica cuantitativa). «0 huecos sin declarar» significa solo que cada hueco está escrito en la matriz; no significa que no existan. La matriz tampoco mira la base de datos: para RN-03 su fila decía «cumple» con el modelo y las pruebas de dominio, y la prueba contra PostgreSQL faltaba (14.2).
 
-| Requisito crítico | Riesgo | Pruebas | Modelo | Versión |
+### 14.1 Los 10 críticos y qué tiene cada uno
+
+Pruebas = identificadores TC distintos asignados a la fila en la matriz. M = métrica asociada del catálogo. «Completa» quiere decir que todas las columnas tienen contenido.
+
+| Requisito crítico | Riesgo | Especificación | Modelo | Pruebas (ejemplos) | Métricas | Estado |
+|---|---|---|---|---|---|---|
+| RF-01 Autenticación | R-04, R-05, R-18 | no | no | 17 (TC-310, TC-311, TC-313) | ninguna | Solo pruebas |
+| RF-02 Autorización | R-06, R-18 | no | no | 10 (TC-1013, TC-1023, TC-1155) | ninguna | Solo pruebas |
+| RF-06 Maniobra de compuertas | R-01, R-02, R-03 | por sus reglas hijas | P-04 | 74 (TC-100, TC-115, TC-122) | M-11, M-12, M-13 cumplen; M-14 y M-03 no | Completa |
+| RF-10 Auditoría | R-07 | no | no | 10 (TC-200, TC-201, TC-202) | ninguna | Solo pruebas |
+| RN-02 Límite de 40 % sin evacuación | R-01, R-19 | OP-1, OP-3, OP-4, INV-01 a INV-06 | P-01 | 27 (TC-1158, TC-1159, TC-1162) | M-11, M-12, M-13 cumplen | Completa |
+| RN-03 Una maniobra activa por compuerta | R-10 | OP-1, INV-02 | P-03 | 2 (TC-114, TC-054), más TC-1193 y TC-1194 en `develop` | M-13 cumple | Parcial hasta línea base (14.2) |
+| RN-05 Simulación vigente | R-02 | OP-3, INV-05 | vigencia y mutante | 8 (TC-1161, TC-1151, TC-021) | M-11 a M-13 cumplen; M-14 no | Completa |
+| RN-06 Segregación de funciones | R-02 | OP-3, OP-8, INV-04 | P-02 y mutante | 10 (TC-1160, TC-113, TC-117) | M-11 a M-13 cumplen | Completa |
+| RN-08 Cada transición se audita | R-07 | no | no | 3 (TC-1154, TC-1158, TC-100) | ninguna | Solo pruebas |
+| RN-14 Recuperación ante fallo del actuador | R-03 | OP-5 a OP-7, INV-03, INV-06, INV-07 | P-06 y P-08 | 5 (TC-120, TC-121, TC-032) | M-11 a M-13 cumplen; M-03 no | Completa |
+
+Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya contiene código o prueba del requisito. Las cifras de pruebas por fila difieren de las que daba una versión anterior (por ejemplo RF-06 decía 126) porque aquí se cuentan identificadores distintos.
+
+### 14.2 Ejemplo completo: RN-03
+
+| Campo | Contenido |
+|---|---|
+| Requisito | RN-03: una maniobra activa por compuerta |
+| Riesgo | R-10: modificaciones concurrentes que dejan estados inconsistentes (3×4, Alto) |
+| Control | Caso de uso (`activaDeCompuerta`) más el índice único parcial `uq_maniobra_activa_por_compuerta` (`apps/api/database/01_estructura.sql`, línea 174) |
+| Especificación y modelo | OP-1 e INV-02; propiedad P-03 verificada con TLC (`expediente-verificacion.md`, sección 4). El modelo no incluye la base de datos |
+| Prueba | TC-114 y TC-054 (dominio, con simulacros). **TC-1193:** dos solicitudes simultáneas sobre la misma compuerta con PostgreSQL real: una se acepta y la otra se rechaza con `MANIOBRA_ACTIVA_EXISTENTE`. TC-1194: una maniobra cancelada no ocupa la compuerta |
+| Versión | TC-114 y TC-054 en `v2.0.0` (`b6f05df`). TC-1193 y TC-1194 en `develop` desde 2026-12-24; todavía en ninguna línea base |
+| Métrica | M-13 (modelo 100 %); no mide la base de datos |
+| Evidencia | `apps/api/src/modules/gate-control/__tests__/infrastructure/prisma-maniobra.int-spec.ts`. Ejecutada el 2026-12-24 contra `postgis/postgis:16-3.4` con los 5 scripts SQL: 2 de 2 pasan, 0 fallan |
+| Estado | **Cumplido en `develop`; falta crear la línea base.** La prueba descubrió un defecto: la solicitud rechazada salía como error de Prisma, sin código del catálogo (en la API sería un error 500). Se corrigió en `prisma-maniobra.repository.ts` (SC-022) y la prueba pasó después |
+
+### 14.3 Cuántas pruebas hay
+
+| Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
-| RF-01 Autenticación | R-04, R-05, R-18 | 17 | no aplica | v0.1.0 |
-| RF-02 Autorización | R-06, R-18 | 10 | no aplica | v0.1.0 |
-| RF-06 Maniobra de compuertas | R-01, R-02, R-03 | 126 | sí | v0.1.0 |
-| RF-10 Auditoría | R-07 | 10 | no | v0.1.0 |
-| RN-02 Límite sin evacuación (con REQ-C01) | R-01, R-19 | 27 | sí | v0.1.0 |
-| RN-03 Una maniobra activa por compuerta | R-10 | 2 | sí | v0.1.0 |
-| RN-05 Simulación vigente | R-02 | 8 | sí | v0.1.0 |
-| RN-06 Segregación de funciones | R-02 | 10 | sí | v0.1.0 |
-| RN-08 Cada transición se audita | R-07 | 3 | no | v0.1.0 |
-| RN-14 Recuperación ante fallo del actuador | R-03 | 5 | sí | v0.1.0 |
+| Dominio y aplicación | 176 | 176 | 0 | 2026-12-24, `develop` |
+| Herramientas de medición | 76 | 76 | 0 | 2026-12-24, `develop` |
+| Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
+| Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
+| Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
+| Integración con PostgreSQL real | 2 | 2 | 0 | 2026-12-24, `develop` |
+| e2e web (3 navegadores) | 35 | 35 | 0 | verificación completa de RFC-001, antes de `v2.0.0` |
+| e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
+| **Total** | **345** | **345** | **0** | |
 
-- **Regla del curso:** una fila crítica sin evidencia verificable no se puede afirmar como demostrada. **Ninguna de las 10 está en esa situación**, con la salvedad de la sección 16 sobre RF-01, RF-02, RF-10 y RN-08, que tienen pruebas pero **no tienen especificación ni modelo formal** (no se formalizaron; se declaró desde el alcance de la fase 4).
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 345 pruebas ni con las 176 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+
+### 14.4 Cadena de trazabilidad
+
+![Figura 4](figuras/fig4-trazabilidad.png)
+
+- **Regla del curso:** una fila crítica sin evidencia verificable no se puede afirmar como demostrada. Las 10 tienen pruebas, pero RF-01, RF-02, RF-10 y RN-08 **no tienen especificación ni modelo formal** (no se formalizaron; se declaró desde el alcance de la fase 4).
 
 ## 15. Análisis de incidentes y cambios impuestos
 
@@ -190,8 +300,8 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 
 | Área | Dictamen | Fundamento |
 |---|---|---|
-| Reglas de seguridad de la maniobra (RN-02 a RN-06, RN-13, RN-14, REQ-C01, REQ-C02) | **Certificado con reservas** | Especificación, modelo verificado, mutantes, certificación estadística y 175 pruebas coinciden entre sí (0 contradicciones) |
-| Trazabilidad | **Certificado** | 45 filas, 0 huecos sin declarar, generada y verificada por el CI |
+| Reglas de seguridad de la maniobra (RN-02 a RN-06, RN-13, RN-14, REQ-C01, REQ-C02) | **Certificado con reservas** | Especificación, modelo verificado, mutantes, certificación estadística y 176 pruebas coinciden entre sí (0 contradicciones) |
+| Trazabilidad | **Certificado** | 45 filas, 12 huecos declarados, 0 contradicciones, generada y verificada por la integración continua |
 | Control de configuración y cambios | **Certificado con una irregularidad declarada** | Líneas base reconstruibles con SHA-256; el tag `v2.0.0` se movió una vez (SC-020) |
 | Seguridad | **Certificado con reservas** | 17 de 20 riesgos con control; sin pruebas dinámicas; MFA sin probar en teléfono real |
 | Confiabilidad y disponibilidad | **No certificado** | Datos simulados; 4 de 5 métricas de confiabilidad no cumplen; M-01 sin datos |
@@ -204,28 +314,53 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | N.º | Reserva | Efecto |
 |---|---|---|
 | 1 | La verificación del modelo es **acotada** y la vivacidad de RN-14 no se repitió con las emergencias | Las propiedades valen para las cotas probadas |
-| 2 | La certificación Cleanroom no incluye emergencias ni MFA | M-12 vale para el dominio de LB-1 |
-| 3 | La MFA no tiene modelo formal ni prueba con una aplicación autenticadora real | R-18 baja a Medio, no a Bajo |
+| 2 | La certificación Cleanroom no incluye emergencias ni MFA | M-12 vale para el dominio de LB-1 con un uso supuesto |
+| 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9) ni prueba con una aplicación autenticadora real | R-18 baja a Medio, no a Bajo |
 | 4 | RF-01, RF-02, RF-10 y RN-08 son críticos pero no están formalizados | Se apoyan solo en pruebas |
-| 5 | H-04 es una decisión de diseño y H-05 está aplazada | M-14 no cumple |
-| 6 | Sin pruebas de integración de la API contra PostgreSQL en el CI (el paso corre con 0 casos) | Solo se valida el SQL y el sistema completo manual de `v0.1.0` |
+| 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5) y H-05 está aplazada | M-14 no cumple |
+| 6 | Pruebas de integración de la API contra PostgreSQL: solo 2 casos (RN-03); el resto del paso de la integración continua corre sin casos | Solo se valida el SQL y el sistema completo manual de `v0.1.0` |
 | 7 | Todo dato de sensores y actuador es simulado; el ESP32 real no se probó | Ninguna afirmación sobre equipos reales |
 
 ### 16.3 Incumplimientos del documento del curso
 
-| Exigencia | Estado | Qué falta |
-|---|---|---|
-| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación: no caben antes de la entrega; el monitor `pnpm disponibilidad` está listo |
-| Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas |
-| Pruebas móviles en dispositivos declarados (RNF-09) | Incumplido | Android real o emulador |
-| Rendimiento (RNF-06) | Incumplido | Mejorar o justificar la meta; medir con servidor y generador separados |
-| Web y móvil comparten servicios | Cumplido en código, **no demostrado en el APK entregable** | Construir el APK contra servidor real (`pnpm mobile:apk:api`) y probarlo |
-| Pruebas de integración (15.7) | Parcial | Casos contra la BD real en el CI |
-| Pruebas de seguridad dinámicas (15.7) | Parcial | ZAP, inyección y autorización sistemática |
+Estado de cada exigencia y plan. Las fechas son propuestas del responsable del proyecto (Erick Campoverde) para antes de la entrega del 2026-12-28; **ninguna de estas acciones está ejecutada**.
+
+| Exigencia | Estado | Qué falta | Plan propuesto |
+|---|---|---|---|
+| Web y móvil comparten servicios y datos (14.1, 14.5) | Cumplido en código, **no demostrado en el APK entregable** | Compilar el APK contra la API real, probarlo en emulador y mostrar que una maniobra creada en el móvil aparece en la web | `pnpm mobile:apk:api`, emulador Pixel 7, 2026-12-27 |
+| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Dejar corriendo `pnpm disponibilidad` desde 2026-12-25 y reportar una medición corta, declarada como parcial |
+| Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Cuestionario a 5 personas o más, hasta 2026-12-27 |
+| Pruebas móviles en dispositivos declarados (RNF-09) | Incumplido | Android real o emulador | Junto con la primera fila |
+| Rendimiento (RNF-06) | Incumplido | p95 de 481 ms contra 300 ms | Mejorar o justificar la meta; medir con servidor y generador separados |
+| Pruebas de integración (15.7) | **Parcial** | Solo RN-03 tiene pruebas con la base real (TC-1193, TC-1194) | Agregar MFA y emergencias contra la base real |
+| Pruebas de seguridad dinámicas (15.7) | Parcial | ZAP, inyección y autorización sistemática | ZAP en modo baseline contra el entorno de pruebas (requiere descargar su imagen de Docker, con permiso del responsable) |
+| Certificación Cleanroom con REQ-C02 | Parcial | Repetir las corridas con emergencias | Extender el modelo de uso del dominio |
+| Vivacidad de RN-14 en el modelo extendido | Parcial | Repetir TLC con la propiedad de vivacidad y `--c02` | Una ejecución adicional de `pnpm modelo:verificar` |
 
 ### 16.4 Riesgos residuales
 
 Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matriz-riesgos.md`. Los de nivel Alto: R-15 (el servicio depende de un solo PC).
+
+### 16.5 Tratamiento de L-1 y H-04
+
+| | L-1: la evacuación se revoca después de la última verificación | H-04: la confirmación manual no aplica RN-02 ni RN-04 |
+|---|---|---|
+| Riesgo | R-01 y R-19. Una apertura sobre 40 % puede terminar sin evacuación confirmada. Probabilidad 2 (exige revocar justo en la ventana de ejecución, de 30 s como máximo por RN-14), impacto 5: nivel 10, Alto | R-01 y R-02. Tras un fallo del actuador, una persona puede confirmar una apertura física sobre 40 % o con un salto mayor de 20 puntos. Probabilidad 2, impacto 5: nivel 10, Alto |
+| Control compensatorio | Se verifica tres veces (solicitar, autorizar, ejecutar; TC-023, TC-031, TC-112), lo que reduce la ventana a la ejecución. Un cierre hasta 40 % no pide evacuación (TC-1142), así que la maniobra se puede revertir. La maniobra no se cancela en ejecución (TC-055) | Solo se confirma desde REQUIERE_MANUAL, con permiso de operador (TC-122); registra un hecho físico verificado en campo, no una orden; queda auditada con quién y cuándo (RN-08); la maniobra siguiente parte de la apertura real y sí cumple RN-04 y RN-02 |
+| Responsable | Aceptar el riesgo residual: responsable del proyecto. Operarlo: el ingeniero que ejecuta | Aceptar la decisión de diseño: responsable del proyecto. Confirmar en campo: el operador |
+| Prueba | TC-055; contraejemplo CE-1 del modelo (`Ejecutada_L1`, 7 pasos) | TC-122; Cleanroom V-11; contraejemplo CE-2 del modelo (`PasoFisico_H04`, 7 pasos) |
+| Estado | Riesgo residual aceptado. **Falta:** una prueba de sistema que revoque la evacuación en plena ejecución y luego cierre | Decisión de diseño declarada. **Falta:** una alerta cuando la apertura confirmada supere 40 % sin evacuación (no está implementada) |
+
+### 16.6 Qué evidencia corresponde a qué versión
+
+| Evidencia | Se obtuvo sobre | Vale para `v2.0.0` |
+|---|---|---|
+| Modelo TLA+ y 19 ejecuciones | `v1.0.0` (LB-1) | Sí para RN-02 a RN-06, RN-13 y RN-14; con emergencias solo las 6 ejecuciones `--c02` de invariantes; la vivacidad de RN-14 no se repitió |
+| Certificación Cleanroom (0.99997) | `v1.0.0` | Solo parcial: no incluye REQ-C02 ni MFA |
+| Datos de confiabilidad (720 h) | Escenario simulado, no depende de la versión | No describe equipos reales |
+| M-09 y M-15 (recuperación, latencia) | `v1.0.0` | No se repitieron tras RFC-001 (`rfc-001-mfa.md`, sección 9) |
+| Pruebas unitarias, e2e y matriz | `develop` posterior a `v2.0.0` y verificación completa de RFC-001 | Sí |
+| Prueba con PostgreSQL real (TC-1193) | `develop`, 2026-12-24 | No: es posterior a `v2.0.0` |
 
 ## 17. Conclusiones
 
@@ -270,6 +405,10 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 | Líneas base | `pnpm scm:manifiesto <tag>`, `pnpm scm:comparar <a> <b>`, `pnpm scm:auditar` |
 | Evidencia por versión (capturas y JUnit) | skill `evidencia-version`, resultado en `docs/evidencias/<versión>/` |
 
-### 18.3 Documentos de apoyo
+### 18.3 Cambios posteriores a v2.0.0
+
+Están en `develop` y no pertenecen todavía a ninguna línea base: SC-022 (la solicitud rechazada por RN-03 sale con el código `MANIOBRA_ACTIVA_EXISTENTE`; pruebas TC-1193 y TC-1194), este informe y sus cuatro figuras (`docs/11-informe-final/figuras/`), y la versión en Word.
+
+### 18.4 Documentos de apoyo
 
 `docs/auditoria-cumplimiento-proyecto-final.md` (contraste inicial con el curso; su veredicto es de antes de LB-1 y está superado por este informe), `docs/evaluacion-iso25010.md`, `docs/GUIA-INSTALACION.md`, `docs/CONTEXTO.md`.
