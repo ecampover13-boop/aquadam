@@ -86,3 +86,35 @@ describe('Gestión de configuración (fases 6 y 7)', () => {
     for (const t of ['rfc.md', 'defecto.md', 'requisito.md']) assert.ok(readFileSync(join(RAIZ, '.github/ISSUE_TEMPLATE', t)));
   });
 });
+
+describe('Escenario de integración controlada (fase 7)', () => {
+  const estructura = (t) => {
+    assert.match(t, /CONFLICT \(content\)/, 'debe haber un conflicto real de Git');
+    assert.match(t, /^UU /m, 'el archivo debe quedar sin fusionar');
+    assert.match(t, /RECHAZADA: el archivo contiene marcas de conflicto/, 'la compuerta debe detener el conflicto');
+    assert.match(t, /\[compuerta de calidad · resolución\] APROBADA/);
+    assert.match(t, /\[compuerta de calidad · develop integrada\] APROBADA/);
+    assert.match(t, /git log --graph/);
+    assert.match(t, /git revert --no-edit -m 1/);
+    assert.match(t, /parámetro de emergencia presente = false; frontera estricta presente = true; RN-02, RN-04 y RN-05 sin cambios = true/);
+    assert.match(t, /^RESULTADO: conflicto detectado/m);
+  };
+
+  it('[TC-1125][RNF-11] la transcripción guardada muestra conflicto, compuerta, resolución, historial y marcha atrás', () => {
+    estructura(leer('docs/07-scm/evidencias/escenario-integracion.txt'));
+  });
+
+  it('[TC-1126][RNF-11] el escenario se puede repetir y no toca el repositorio del proyecto', () => {
+    const antes = git('rev-parse', 'HEAD').stdout + git('branch', '--list').stdout + git('status', '--porcelain').stdout;
+    const r = spawnSync('node', ['scripts/escenario-integracion.mjs'], { cwd: RAIZ, encoding: 'utf8', timeout: 120_000 });
+    assert.equal(r.status, 0, r.stderr);
+    estructura(r.stdout);
+    const despues = git('rev-parse', 'HEAD').stdout + git('branch', '--list').stdout + git('status', '--porcelain').stdout;
+    assert.equal(despues, antes, 'el escenario modificó el repositorio del proyecto');
+  });
+
+  it('[TC-1127][RNF-11] el documento del escenario declara que es temporal, reproducible y no es historia real', () => {
+    const d = leer('docs/07-scm/escenario-integracion.md');
+    for (const frase of ['repositorio **temporal**', '**No toca**', 'ilustrativa', 'no está implementada', 'pnpm scm:escenario']) assert.ok(d.includes(frase), frase);
+  });
+});

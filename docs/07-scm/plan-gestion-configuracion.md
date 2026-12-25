@@ -173,6 +173,7 @@ La **auditoría funcional** (que cada elemento hace lo que dice) la cubren las p
 | ¿Por qué cambió? | Fila del registro y commit | `registro-cambios.md` e historial |
 | ¿Qué contiene cada línea base? | Manifiesto y evidencias | `docs/07-scm/lineas-base/`, `docs/evidencias/` |
 | ¿Cómo evolucionó el producto? | Historial lineal por merges `--no-ff`, un merge por tarea | `git log --first-parent develop` |
+| ¿Cómo se gestiona un conflicto de integración? | Escenario controlado: conflicto, compuerta de calidad, resolución, verificación y marcha atrás | `escenario-integracion.md`, `pnpm scm:escenario` |
 
 ## 10. Respaldo y recuperación
 
@@ -200,3 +201,4 @@ La **auditoría funcional** (que cada elemento hace lo que dice) la cubren las p
 | Estrategia de ramas, commits, tags e integración | Sección 3.3 y 3.4 |
 | Registrar solicitudes de cambio y su trazabilidad | Sección 6; `registro-cambios.md` |
 | El historial permite reconstruir la evolución | Sección 9; manifiestos; `registro-cambios.md` |
+| Gestionar al menos un conflicto o escenario de integración controlada | `escenario-integracion.md` y su evidencia |

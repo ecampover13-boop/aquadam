@@ -34,7 +34,7 @@ Es la lista oficial de lo que se controla en este proyecto. Está **validada por
 | CI-CFG-03 | Pipeline de integración continua | `.github/workflows/` | Responsable SCM | CI-TST-05 | En revisión |
 | CI-SCM-01 | Plantillas de requisito, RFC, defecto y pull request | `.github/ISSUE_TEMPLATE/`, `.github/PULL_REQUEST_TEMPLATE.md` | Responsable SCM | — | En revisión |
 | CI-SCM-02 | Registro de versiones | `CHANGELOG.md` | Responsable SCM | — | En revisión |
-| CI-SCM-03 | Plan de gestión de configuración, inventario, registro de cambios y herramienta de auditoría | `docs/07-scm/`, `scripts/scm.mjs` | Responsable SCM | CI-REQ-01 | En revisión |
+| CI-SCM-03 | Plan de gestión de configuración, inventario, registro de cambios y herramienta de auditoría | `docs/07-scm/`, `scripts/scm.mjs`, `scripts/escenario-integracion.mjs` | Responsable SCM | CI-REQ-01 | En revisión |
 | CI-TRZ-01 | Generador de la matriz de trazabilidad | `scripts/trace-matrix.ts` | QA | CI-REQ-01 | En revisión |
 | CI-MOD-03 | Instalador y ejecutor del modelo formal | `scripts/instalar-tla.mjs`, `scripts/modelo-verificar.mjs` | QA | CI-MOD-01 | En revisión |
 | CI-HER-01 | Herramientas de operación (servidor, reportero de pruebas, verificación total, dispositivo de prueba) | `scripts/` | Responsable SCM | — | En revisión |

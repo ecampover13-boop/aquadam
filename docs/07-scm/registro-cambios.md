@@ -42,4 +42,4 @@ Elemento de configuración **CI-SCM-03**. El proceso está en `plan-gestion-conf
 
 ## 4. Escenario de integración controlada
 
-Se documenta en `docs/07-scm/escenario-integracion.md` (siguiente parte de la fase 7).
+Se documenta en `docs/07-scm/escenario-integracion.md`, con la transcripción en `docs/07-scm/evidencias/escenario-integracion.txt`. Es un escenario reproducible en un repositorio temporal, no un cambio del proyecto.

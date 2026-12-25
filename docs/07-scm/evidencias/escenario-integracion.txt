@@ -1,0 +1,103 @@
+ESCENARIO DE INTEGRACIÓN CONTROLADA (Fase 7)
+Repositorio temporal; no se toca el repositorio del proyecto. Archivo de partida: apps/api/src/modules/gate-control/domain/model/reglas.ts
+
+── 1. Punto de partida (se toma el archivo real del proyecto) ──
+$ git init --quiet
+$ git add .
+$ git commit --quiet -m chore: línea base del escenario con reglas.ts real
+$ git tag LB-ejemplo
+$ git branch develop
+$ git checkout --quiet develop
+[compuerta de calidad · partida: solo las reglas vigentes] APROBADA
+
+── 2. Dos líneas de trabajo parten del mismo commit de develop ──
+$ git checkout --quiet -b feature/REQ-C02-parametro-emergencia
+$ git commit --quiet -am feat(gate-control): parámetro de apertura de emergencia [REQ-C02]
+$ git checkout --quiet develop
+$ git checkout --quiet -b feature/SC-008-frontera-vigencia
+$ git commit --quiet -am fix(gate-control): frontera estricta de la vigencia de la simulación [RN-05]
+
+── 3. Integración 1: la rama de RN-05 entra a develop (sin conflicto) ──
+$ git checkout --quiet develop
+$ git merge --no-ff --no-edit feature/SC-008-frontera-vigencia
+Merge made by the 'ort' strategy.
+ apps/api/src/modules/gate-control/domain/model/reglas.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git branch -d feature/SC-008-frontera-vigencia
+Deleted branch feature/SC-008-frontera-vigencia (was 7941cb6).
+
+── 4. Integración 2: la rama de REQ-C02 entra a develop → CONFLICTO ──
+$ git merge --no-ff --no-edit feature/REQ-C02-parametro-emergencia
+Auto-merging apps/api/src/modules/gate-control/domain/model/reglas.ts
+CONFLICT (content): Merge conflict in apps/api/src/modules/gate-control/domain/model/reglas.ts
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU apps/api/src/modules/gate-control/domain/model/reglas.ts
+El archivo en conflicto:
+    <<<<<<< HEAD
+      VIGENCIA_SIMULACION_MIN: 15, // frontera estricta: con 15 minutos exactos ya está vencida (H-01)
+    =======
+      VIGENCIA_SIMULACION_MIN: 15,
+      APERTURA_EMERGENCIA_PCT: 80,
+    >>>>>>> feature/REQ-C02-parametro-emergencia
+[compuerta de calidad · con el conflicto sin resolver] RECHAZADA: el archivo contiene marcas de conflicto
+
+── 5. Resolución: se conservan AMBOS cambios (no son excluyentes) ──
+Decisión: la vigencia queda con su frontera explícita (rama B) y el parámetro nuevo (rama A) se agrega después, sin tocar RN-02, RN-04 ni RN-05.
+[compuerta de calidad · resolución] APROBADA
+$ git add apps/api/src/modules/gate-control/domain/model/reglas.ts
+$ git commit --quiet --no-edit
+$ git branch -d feature/REQ-C02-parametro-emergencia
+Deleted branch feature/REQ-C02-parametro-emergencia (was f184331).
+
+── 6. Qué cambió y qué permaneció estable respecto de la línea base ──
+$ git diff LB-ejemplo develop -- apps/api/src/modules/gate-control/domain/model/reglas.ts
+diff --git a/apps/api/src/modules/gate-control/domain/model/reglas.ts b/apps/api/src/modules/gate-control/domain/model/reglas.ts
+index 3423b4c..822b291 100644
+--- a/apps/api/src/modules/gate-control/domain/model/reglas.ts
++++ b/apps/api/src/modules/gate-control/domain/model/reglas.ts
+@@ -9,5 +9,7 @@ export const REGLAS_MANIOBRA = {
+   /** RN-04: variación máxima de apertura en una sola maniobra. */
+   PASO_MAXIMO_PCT: 20,
+   /** RN-05: la simulación debe tener MENOS de estos minutos para poder autorizar (con 15 exactos ya está vencida). */
+-  VIGENCIA_SIMULACION_MIN: 15,
++  VIGENCIA_SIMULACION_MIN: 15, // frontera estricta: con 15 minutos exactos ya está vencida (H-01)
++  /** REQ-C02 (ilustrativo): apertura de emergencia por riesgo estructural; no está implementada. */
++  APERTURA_EMERGENCIA_PCT: 80,
+ } as const;
+[compuerta de calidad · develop integrada] APROBADA
+
+── 7. El historial permite reconstruir la evolución ──
+$ git log --graph --format=%h %s
+*   7949f61 Merge branch 'feature/REQ-C02-parametro-emergencia' into develop
+|\  
+| * f184331 feat(gate-control): parámetro de apertura de emergencia [REQ-C02]
+* |   be03dd7 Merge branch 'feature/SC-008-frontera-vigencia' into develop
+|\ \  
+| |/  
+|/|   
+| * 7941cb6 fix(gate-control): frontera estricta de la vigencia de la simulación [RN-05]
+|/  
+* 8930be0 chore: línea base del escenario con reglas.ts real
+$ git log --first-parent --format=%h %s
+7949f61 Merge branch 'feature/REQ-C02-parametro-emergencia' into develop
+be03dd7 Merge branch 'feature/SC-008-frontera-vigencia' into develop
+8930be0 chore: línea base del escenario con reglas.ts real
+$ git blame -s -L /VIGENCIA_SIMULACION_MIN/,+3 apps/api/src/modules/gate-control/domain/model/reglas.ts
+7941cb6 12)   VIGENCIA_SIMULACION_MIN: 15, // frontera estricta: con 15 minutos exactos ya está vencida (H-01)
+f184331 13)   /** REQ-C02 (ilustrativo): apertura de emergencia por riesgo estructural; no está implementada. */
+f184331 14)   APERTURA_EMERGENCIA_PCT: 80,
+
+── 8. Marcha atrás controlada: se revierte la integración de REQ-C02 ──
+$ git revert --no-edit -m 1 7949f61
+[develop 5da4501] Revert "Merge branch 'feature/REQ-C02-parametro-emergencia' into develop"
+ Date: Thu Dec 24 12:25:00 2026 +0000
+ 1 file changed, 2 deletions(-)
+Tras revertir: parámetro de emergencia presente = false; frontera estricta presente = true; RN-02, RN-04 y RN-05 sin cambios = true
+$ git log --first-parent --format=%h %s
+5da4501 Revert "Merge branch 'feature/REQ-C02-parametro-emergencia' into develop"
+7949f61 Merge branch 'feature/REQ-C02-parametro-emergencia' into develop
+be03dd7 Merge branch 'feature/SC-008-frontera-vigencia' into develop
+8930be0 chore: línea base del escenario con reglas.ts real
+
+RESULTADO: conflicto detectado, detenido por la compuerta, resuelto, verificado y revertible; el historial lo reconstruye.
