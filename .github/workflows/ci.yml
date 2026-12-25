@@ -60,7 +60,7 @@ jobs:
       - name: Crear la BD con los scripts SQL + pruebas de integración API
         # La BD no se crea con prisma migrate (CLAUDE.md): se cargan los scripts de apps/api/database en orden.
         run: |
-          for f in 01_estructura 02_datos_referencia 03_dispositivos 04_emergencia; do
+          for f in 01_estructura 02_datos_referencia 03_dispositivos 04_emergencia 05_mfa; do
             psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "apps/api/database/$f.sql"
           done
           pnpm --filter @aquadam/api exec prisma generate

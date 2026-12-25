@@ -13,6 +13,7 @@ export class AutorizarManiobraService implements AutorizarManiobra {
 
   async ejecutar(maniobraId: string, actor: Actor) {
     exigirPermiso(actor, 'MANIOBRA_AUTORIZAR');
+    await this.d.mfa.exigirVerificado(actor); // RFC-001
     const ctx = { actor, accion: 'MANIOBRA_AUTORIZAR', entidad: 'Maniobra', entidadId: maniobraId };
 
     const maniobra = await ejecutarAuditado(this.d, ctx, async () => {

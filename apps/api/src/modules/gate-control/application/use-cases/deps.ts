@@ -12,6 +12,7 @@ import type {
   CompuertaRepository,
   EmergenciaRepository,
   EvacuacionStatusPort,
+  MfaPort,
   ManiobraRepository,
   SimulacionHidraulicaPort,
 } from '../ports/out';
@@ -23,6 +24,8 @@ export interface GateControlDeps {
   maniobras: ManiobraRepository;
   compuertas: CompuertaRepository;
   emergencias: EmergenciaRepository;
+  /** RFC-001: verificación en dos pasos de las operaciones críticas. */
+  mfa: MfaPort;
   actuador: CompuertaActuatorPort;
   evacuacion: EvacuacionStatusPort;
   simulacion: SimulacionHidraulicaPort;

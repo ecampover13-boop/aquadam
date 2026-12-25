@@ -16,6 +16,16 @@ export const LoginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof LoginSchema>;
 
+/** RFC-001: código TOTP de 6 dígitos o código de recuperación (XXXX-XXXX). */
+export const CodigoMfaSchema = z.object({
+  codigo: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^(\d{6}|[0-9A-F]{4}-[0-9A-F]{4})$/, 'Ingrese los 6 dígitos de su aplicación o un código de recuperación'),
+});
+export type CodigoMfaInput = z.infer<typeof CodigoMfaSchema>;
+
 /** Política de contraseñas: mínimo 12, mayúscula, minúscula, dígito. */
 export const PasswordSchema = z
   .string()

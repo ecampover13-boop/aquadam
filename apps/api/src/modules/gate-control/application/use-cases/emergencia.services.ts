@@ -17,6 +17,7 @@ export class DeclararEmergenciaService implements DeclararEmergencia {
 
   async ejecutar(cmd: { embalseId: string; justificacion: string }, actor: Actor): Promise<EmergenciaEstructural> {
     exigirPermiso(actor, 'EMERGENCIA_GESTIONAR');
+    await this.d.mfa.exigirVerificado(actor); // RFC-001
     const ctx = { actor, accion: 'EMERGENCIA_DECLARAR', entidad: 'Embalse', entidadId: cmd.embalseId };
     return ejecutarAuditado(this.d, ctx, async () => {
       const ahora = this.d.clock.now();
