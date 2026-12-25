@@ -46,9 +46,9 @@ describe('Incidente REQ-C02 en el modelo formal', () => {
     assert.equal(por['c02-meta-paso-relajado'].resultado, 'violacion');
   });
 
-  it('[TC-1141][REQ-C02] el documento del incidente declara las contradicciones, las decisiones y que no hay cambio de código', () => {
+  it('[TC-1141][REQ-C02] el documento del incidente declara las contradicciones, las decisiones aprobadas y dónde se implementaron', () => {
     const d = leer('docs/05-modelo-formal/incidente-req-c02.md');
-    for (const x of ['Contradicción 1', 'Contradicción 2', 'D-1', 'D-2', 'D-3', 'D-4', '**No hay todavía cambio de código**', 'L-1']) assert.ok(d.includes(x), x);
+    for (const x of ['Contradicción 1', 'Contradicción 2', 'D-1', 'D-2', 'D-3', 'D-4', '## 7. Implementación', 'aprobó el responsable', 'L-1']) assert.ok(d.includes(x), x);
     for (const e of EJECUCIONES_C02) assert.ok(d.includes(`\`${e.nombre}\``), `el documento no menciona ${e.nombre}`);
   });
 });

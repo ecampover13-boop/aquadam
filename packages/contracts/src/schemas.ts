@@ -50,8 +50,14 @@ export const SolicitarManiobraSchema = z.object({
   aperturaObjetivoPct: AperturaSchema,
   justificacion: texto(10, 500),
   idempotencyKey: z.string().uuid(),
+  /** REQ-C02: maniobra de emergencia (exige una emergencia vigente en el embalse y una apertura mayor a 40 %). */
+  emergencia: z.boolean().optional(),
 });
 export type SolicitarManiobraInput = z.infer<typeof SolicitarManiobraSchema>;
+
+// REQ-C02 (D-2): quién declara y cómo
+export const DeclararEmergenciaSchema = z.object({ embalseId: uuid, justificacion: texto(20, 500) });
+export type DeclararEmergenciaInput = z.infer<typeof DeclararEmergenciaSchema>;
 
 export const MotivoSchema = z.object({ motivo: texto(10, 500) });
 export type MotivoInput = z.infer<typeof MotivoSchema>;

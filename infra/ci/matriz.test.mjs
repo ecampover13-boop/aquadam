@@ -40,7 +40,11 @@ describe('Matriz maestra de evidencia (fase 10)', () => {
     assert.deepEqual(matriz.huecos.filter((h) => !h.declarado), []);
     assert.deepEqual(matriz.contradicciones.inconsistencias, []);
     for (const id of FORMALIZADOS) assert.ok(matriz.filas.find((x) => x.id === id).configuracion.includes('CI-ESP-01'), id);
-    assert.equal(matriz.filas.find((x) => x.id === 'REQ-C02').diferido, true);
+    const c02 = matriz.filas.find((x) => x.id === 'REQ-C02');
+    assert.equal(c02.diferido, false, 'REQ-C02 ya está implementado');
+    assert.ok(c02.pruebas.propios.length >= 14, 'pruebas del producto de REQ-C02');
+    assert.ok(c02.riesgos.propios.includes('R-19'));
+    assert.equal(matriz.filas.find((x) => x.id === 'RFC-001')?.diferido ?? true, true, 'RFC-001 sigue diferido');
   });
 
   it('[TC-1136][RNF-11] el detector de huecos y de contradicciones funciona con datos de ejemplo', () => {

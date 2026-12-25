@@ -25,7 +25,7 @@ Principio del curso: «lo que no tiene evidencia, no existe». Todo cambio debe 
 4. Todo código de error nuevo se agrega a `packages/contracts/src/errores.ts` (hay un test que lo verifica).
 5. Nunca secretos en el repo; `.env` está en `.gitignore` y `.claude/settings.json` prohíbe leerlo.
 6. MFA (tabla `mfa_tokens`) NO se implementa todavía: es el RFC-001 posterior a la línea base LB-1.
-7. La apertura de emergencia al 80 % (REQ-C02) tampoco: es el incidente obligatorio posterior a LB-1.
+7. La apertura de emergencia al 80 % (REQ-C02) ya está implementada (incidente posterior a LB-1): `exigirAperturaSegura`, `EmergenciaEstructural`, `04_emergencia.sql`. No se debilita sin RFC; las decisiones D-1 a D-4 están en `docs/05-modelo-formal/incidente-req-c02.md`.
 
 ## Convenciones de trazabilidad
 

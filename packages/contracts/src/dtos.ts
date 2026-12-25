@@ -167,7 +167,23 @@ export interface ManiobraDto {
   creadaEn: string;
   actualizadaEn: string;
   accionesPermitidas: AccionManiobra[];
+  /** REQ-C02: la maniobra se solicitó como maniobra de emergencia. */
+  esEmergencia?: boolean;
   version: number;
+}
+
+/** REQ-C02: emergencia estructural declarada sobre un embalse. */
+export interface EmergenciaDto {
+  id: string;
+  embalseId: string;
+  justificacion: string;
+  declaradaPor: { id: string; nombre: string };
+  declaradaEn: string;
+  caducaEn: string;
+  vigente: boolean;
+  levantadaPor: { id: string; nombre: string } | null;
+  levantadaEn: string | null;
+  motivoLevantamiento: string | null;
 }
 
 export interface ZonaRiesgoDto {

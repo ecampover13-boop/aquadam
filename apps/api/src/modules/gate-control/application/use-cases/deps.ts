@@ -10,6 +10,7 @@ import type { DomainEvent } from '../../../../shared-kernel/domain/domain-event'
 import type {
   CompuertaActuatorPort,
   CompuertaRepository,
+  EmergenciaRepository,
   EvacuacionStatusPort,
   ManiobraRepository,
   SimulacionHidraulicaPort,
@@ -21,6 +22,7 @@ import type { Compuerta } from '../../domain/model/compuerta';
 export interface GateControlDeps {
   maniobras: ManiobraRepository;
   compuertas: CompuertaRepository;
+  emergencias: EmergenciaRepository;
   actuador: CompuertaActuatorPort;
   evacuacion: EvacuacionStatusPort;
   simulacion: SimulacionHidraulicaPort;
@@ -49,6 +51,18 @@ export async function publicar(d: GateControlDeps, ...agregados: { extraerEvento
   await d.bus.publish(agregados.flatMap((a) => a.extraerEventos()));
 }
 
+/** Contexto de seguridad de una maniobra existente: evacuación y, si es de emergencia, si su emergencia sigue vigente (REQ-C02). */
+export async function contextoSeguridad(d: GateControlDeps, m: Maniobra, compuerta: Compuerta) {
+  const ahora = d.clock.now();
+  const evacuacionConfirmada = await d.evacuacion.confirmadaAguasAbajo(compuerta.embalseId);
+  let emergenciaVigente = false;
+  if (m.emergenciaId) {
+    const e = await d.emergencias.porId(m.emergenciaId);
+    emergenciaVigente = !!e && e.estaVigente(ahora);
+  }
+  return { evacuacionConfirmada, emergenciaVigente, ahora };
+}
+
 export function datosAuditoria(m: Maniobra): Record<string, unknown> {
   const s = m.snapshot();
   return {
@@ -57,5 +71,6 @@ export function datosAuditoria(m: Maniobra): Record<string, unknown> {
     aperturaAnteriorPct: s.aperturaAnterior.valor,
     aperturaObjetivoPct: s.aperturaObjetivo.valor,
     modo: s.modo,
+    emergenciaId: s.emergenciaId,
   };
 }

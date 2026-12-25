@@ -25,6 +25,9 @@ import { CerrarManiobraService } from './application/use-cases/cerrar-maniobra.s
 import { VigilarManiobrasService } from './application/use-cases/vigilar-maniobras.service';
 import { ConsultarCompuertasService, ConsultarManiobrasService } from './application/use-cases/consultas.service';
 import { PrismaManiobraRepository } from './infrastructure/out/persistence/prisma-maniobra.repository';
+import { PrismaEmergenciaRepository } from './infrastructure/out/persistence/prisma-emergencia.repository';
+import { ConsultarEmergenciaService, DeclararEmergenciaService, LevantarEmergenciaService } from './application/use-cases/emergencia.services';
+import { EmergenciasController } from './infrastructure/in/http/emergencias.controller';
 import { PrismaCompuertaRepository } from './infrastructure/out/persistence/prisma-compuerta.repository';
 import { HmacCompuertaActuator } from './infrastructure/out/actuator/hmac-compuerta-actuator';
 import { EvacuacionStatusAdapter, SimulacionHidraulicaAdapter } from './infrastructure/out/cross-module/adapters';
@@ -40,7 +43,7 @@ const DEPS = Symbol('GateControlDeps');
  */
 @Module({
   imports: [ScheduleModule.forRoot(), RiskAlertingModule, HydraulicSimulationModule],
-  controllers: [ManiobrasController, CompuertasController, ActuadorAckController],
+  controllers: [EmergenciasController, ManiobrasController, CompuertasController, ActuadorAckController],
   providers: [
     {
       provide: DEPS,
@@ -48,6 +51,7 @@ const DEPS = Symbol('GateControlDeps');
       useFactory: (prisma, uow, audit, bus, clock, ids, evacuacion, simulador): GateControlDeps => ({
         maniobras: new PrismaManiobraRepository(prisma),
         compuertas: new PrismaCompuertaRepository(prisma),
+        emergencias: new PrismaEmergenciaRepository(prisma),
         actuador: new HmacCompuertaActuator(env().ACTUATOR_URL, env().ACTUATOR_HMAC_SECRET),
         evacuacion: new EvacuacionStatusAdapter(evacuacion),
         simulacion: new SimulacionHidraulicaAdapter(simulador),
@@ -69,6 +73,9 @@ const DEPS = Symbol('GateControlDeps');
     { provide: IN.VIGILAR_MANIOBRAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new VigilarManiobrasService(d) },
     { provide: IN.CONSULTAR_MANIOBRAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarManiobrasService(d) },
     { provide: IN.CONSULTAR_COMPUERTAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarCompuertasService(d) },
+    { provide: IN.DECLARAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new DeclararEmergenciaService(d) },
+    { provide: IN.LEVANTAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new LevantarEmergenciaService(d) },
+    { provide: IN.CONSULTAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarEmergenciaService(d) },
     WatchdogJob,
   ],
   exports: [IN.CONSULTAR_COMPUERTAS, IN.CONSULTAR_MANIOBRAS],

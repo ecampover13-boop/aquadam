@@ -38,6 +38,7 @@ import {
   AuditoriaMemoria,
   CompuertasMemoria,
   EmbalsesMemoria,
+  EmergenciasMemoria,
   LecturasMemoria,
   ManiobrasMemoria,
   SensoresMemoria,
@@ -98,6 +99,7 @@ export class MundoSimulado {
   readonly zonas: ZonasMemoria;
   readonly alertas: AlertasMemoria;
   readonly compuertas: CompuertasMemoria;
+  readonly emergencias = new EmergenciasMemoria();
   readonly maniobras: ManiobrasMemoria;
 
   // casos de uso (los mismos del backend)
@@ -198,7 +200,7 @@ export class MundoSimulado {
       { embalseId: E2, nivelM: 55.6, areaKm2: 6.5, qBase: 48, respuesta: 22, lluvia: (t) => campana(-20, 12, 7)(t) + campana(46, 10, 18)(t) },
     ];
 
-    this.uow.registrar(this.audit, this.usuarios, this.sensores, this.alertas, this.compuertas, this.maniobras);
+    this.uow.registrar(this.audit, this.usuarios, this.sensores, this.alertas, this.compuertas, this.emergencias, this.maniobras);
 
     // ── Usuarios demo (mismo agregado de dominio que la API) ──
     for (const u of USUARIOS_DEMO) {
@@ -241,6 +243,7 @@ export class MundoSimulado {
     const deps: GateControlDeps = {
       maniobras: this.maniobras,
       compuertas: this.compuertas,
+      emergencias: this.emergencias,
       actuador: {
         enviarOrden: async (o) => {
           if (this.caos().actuadorCaido) throw new Error('Actuador sin respuesta (modo caos)');

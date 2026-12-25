@@ -49,9 +49,9 @@ matriz de trazabilidad a partir de esas marcas.
 | ID | Regla | Dónde se impone |
 |---|---|---|
 | RN-01 | La apertura de una compuerta es un entero entre 0 y 100 % | `AperturaPct` (dominio) + `CHECK` en BD + esquema Zod |
-| **RN-02** | **Una apertura objetivo mayor a 40 % exige evacuación confirmada en las zonas aguas abajo** (= REQ-C01). Se verifica al solicitar, al autorizar y al ejecutar | `LimiteAperturaPolicy` |
+| **RN-02** | **Una apertura objetivo mayor a 40 % exige evacuación confirmada en las zonas aguas abajo** (= REQ-C01). Se verifica al solicitar, al autorizar y al ejecutar. **Excepción REQ-C02:** una maniobra de emergencia, con la emergencia declarada y vigente, puede llegar a 80 % sin evacuación (nunca más) | `LimiteAperturaPolicy` (`exigirAperturaSegura`) |
 | RN-03 | Solo una maniobra activa por compuerta | caso de uso + índice único parcial en BD |
-| RN-04 | Una maniobra no puede variar la apertura más de 20 puntos, y el objetivo debe ser distinto de la apertura actual (`SIN_CAMBIO_DE_APERTURA`) | `PasoMaximoPolicy` |
+| RN-04 | Una maniobra no puede variar la apertura más de 20 puntos, y el objetivo debe ser distinto de la apertura actual (`SIN_CAMBIO_DE_APERTURA`). En una maniobra de emergencia el paso máximo es de 80 puntos (REQ-C02) | `PasoMaximoPolicy` |
 | RN-05 | Para autorizar se requiere una simulación de menos de 15 minutos | `SimulacionVigentePolicy` |
 | RN-06 | Quien solicita una maniobra no puede autorizarla | `SegregacionPolicy` |
 | RN-07 | Las lecturas de sensores en FALLA o MANTENIMIENTO no cuentan para el semáforo | `SemaforoCalculator` |
@@ -75,6 +75,11 @@ matriz de trazabilidad a partir de esas marcas.
 - **When** el ingeniero A intenta autorizarla
 - **Then** se rechaza con `SEGREGACION_FUNCIONES` y la maniobra sigue SIMULADA.
 
+### REQ-C02 — Apertura de emergencia (excepción acotada a REQ-C01)
+- **Given** una compuerta cerrada, sin evacuación confirmada y una emergencia estructural declarada y vigente en su embalse
+- **When** un ingeniero solicita una maniobra de emergencia al 80 %, otro ingeniero la autoriza tras una simulación vigente y se ejecuta
+- **Then** la compuerta llega a 80 %, todo queda auditado y la emergencia no autoriza nada por sí sola; sin emergencia vigente, o por encima de 80 %, se rechaza con `EMERGENCIA_NO_VIGENTE` o `APERTURA_EXCEDE_TOPE_EMERGENCIA`.
+
 ### RN-14 / RNF-12 — Recuperación ante fallo del actuador
 - **Given** una maniobra EN_EJECUCION cuyo actuador no responde
 - **When** pasan 30 s sin ACK
@@ -84,5 +89,5 @@ matriz de trazabilidad a partir de esas marcas.
 
 | ID | Estado | Nota |
 |---|---|---|
-| REQ-C02 | Pendiente (incidente) | Apertura de emergencia al 80 % por riesgo de colapso estructural. Entra después de LB-1 |
+| REQ-C02 | Implementado (incidente posterior a LB-1; va en la línea base LB-2) | Apertura de emergencia al 80 % por riesgo de colapso estructural. Análisis y decisiones D-1 a D-4 en `docs/05-modelo-formal/incidente-req-c02.md` |
 | RFC-001 | Pendiente (cambio de emergencia) | MFA para operaciones críticas. Agrega la tabla `mfa_tokens` → LB-2 |

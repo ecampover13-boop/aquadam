@@ -2,7 +2,7 @@
 
 Elemento de configuración **CI-MOD-02** · Modelo: `models/gate-control/GateControlEmergencia.tla` (CI-MOD-01) · Ejecución: `pnpm modelo:verificar -- --c02`
 
-Este documento cubre la parte de **análisis y decisión** del incidente obligatorio (Fase 6 del curso). **No hay todavía cambio de código**: el modelo dice qué hay que cambiar y qué se pierde; la implementación y su regresión son un bloque aparte. Sin decisión del responsable (sección 5) no se programa nada.
+Este documento cubre el **análisis, la decisión y la implementación** del incidente obligatorio (Fase 6 del curso). Las secciones 1 a 4 y 6 son el análisis previo con el modelo, que no cambió el código; las decisiones de la sección 5 las aprobó el responsable el 2026-12-24 y la sección 7 registra cómo se implementaron.
 
 ## 1. El incidente
 
@@ -59,4 +59,17 @@ Las salidas completas están en `docs/05-modelo-formal/resultados/c02-*.txt` y e
 - El modelo es de **1 compuerta, 2 maniobras y 2 usuarios**; la emergencia es una bandera global, sin rol ni caducidad (D-2 se decide en la implementación, no se modela).
 - **Límite L-1 se mantiene y se amplía**: levantar la emergencia con una maniobra ya EN_EJECUCION no la detiene (igual que revocar la evacuación). La regla protege la decisión de iniciar, no el movimiento en curso.
 - El modelo no prueba que la declaración de emergencia sea legítima; eso es un control humano y de auditoría.
-- Ninguna de estas ejecuciones demuestra el comportamiento del código, que aún no existe para REQ-C02.
+- Estas ejecuciones demuestran el modelo, no el código; el código se prueba con TC-1142 a TC-1167 (sección 7).
+
+## 7. Implementación (decisiones aprobadas el 2026-12-24)
+
+| Decisión | Aprobada | Dónde está en el código |
+|---|---|---|
+| D-1 tope de 80 % | Sí | `REGLAS_MANIOBRA.TOPE_APERTURA_EMERGENCIA_PCT` y `exigirAperturaSegura` (`limite-apertura.policy.ts`) |
+| D-2 quién declara | Sí: INGENIERO o ADMIN (permiso `EMERGENCIA_GESTIONAR`), justificación de 20 caracteres o más, auditada, caduca a los 60 min | `EmergenciaEstructural`, `emergencia.services.ts`, `emergencias.controller.ts`, tabla `emergencias_estructurales` |
+| D-3 paso en emergencia | Sí: hasta 80 puntos solo para maniobras de emergencia | `exigirPasoMaximo(.., esEmergencia)` |
+| D-4 RN-05, RN-06, RN-03, RN-13, RN-14 se mantienen | Sí | sin cambios en esas reglas; TC-1151, TC-1160 y TC-1161 lo prueban |
+
+**Cómo se usa:** `POST /api/v1/emergencias` (declarar), `GET /api/v1/emergencias/vigente?embalseId=…`, `POST /api/v1/emergencias/:id/levantar`, y `POST /api/v1/maniobras` con `"emergencia": true`. En una base ya creada se ejecuta `apps/api/database/04_emergencia.sql` (idempotente).
+
+**Pendiente, dicho con claridad:** la pantalla de la consola para declarar y levantar la emergencia no está hecha (el modo demo ya incluye el almacenamiento en memoria); y la prueba contra PostgreSQL real de `04_emergencia.sql` se hizo a mano en un contenedor desechable, no en CI todavía.
