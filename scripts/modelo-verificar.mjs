@@ -3,7 +3,7 @@
  * Fase 5 — Ejecuta todas las verificaciones del modelo TLA+ (models/gate-control) con TLC y compara cada resultado con lo ESPERADO.
  * Guarda la salida completa de cada ejecución en docs/05-modelo-formal/resultados/ y un resumen en resumen.json.
  * Requiere tools/tla/tla2tools.jar (pnpm modelo:instalar) y Java.
- * Uso: node scripts/modelo-verificar.mjs [--solo nombre1,nombre2] [--completo]
+ * Uso: node scripts/modelo-verificar.mjs [--solo nombre1,nombre2] [--completo] [--c02]
  * Sin --completo se omiten las ejecuciones marcadas `lenta` (tardan minutos).
  */
 import { spawnSync } from 'node:child_process';
@@ -30,6 +30,16 @@ export const EJECUCIONES = [
   { nombre: 'mutante-segregacion', esperado: 'violacion', que: 'Mutante: sin RN-06, INV-04 debe detectarlo' },
   { nombre: 'mutante-vigencia', esperado: 'violacion', que: 'Mutante: sin RN-05, RES-02 debe detectarlo' },
   ...ESTADOS_ALCANZABLES.map((e) => ({ nombre: `alcanza-${e}`, esperado: 'violacion', que: `P-09: el estado ${e} es alcanzable (el contraejemplo es el camino hasta él)` })),
+];
+
+/** Incidente REQ-C02 (módulo GateControlEmergencia, que extiende al de LB-1). Se ejecutan con `--c02`; resumen aparte. */
+export const EJECUCIONES_C02 = [
+  { nombre: 'c02-contradiccion', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'REQ-C02 contradice REQ-C01: con la emergencia declarada, P-01 (seguro al avanzar) se viola' },
+  { nombre: 'c02-seguridad', modulo: 'GateControlEmergencia', esperado: 'ok', que: 'Con la regla revisada (excepción acotada a 80 % y solo en emergencia declarada) se cumplen la regla revisada, el tope, la segregación, la vigencia y el resto de invariantes' },
+  { nombre: 'c02-mutante-sin-tope', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Mutante: sin el tope de 80 %, la propiedad del tope lo detecta' },
+  { nombre: 'c02-mutante-sin-declaracion', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Mutante: si no se vuelve a comprobar que la emergencia siga declarada, la regla revisada lo detecta' },
+  { nombre: 'c02-meta-paso-actual', modulo: 'GateControlEmergencia', esperado: 'ok', que: 'Con RN-04 (paso de 20 puntos) la meta de REQ-C02 (cerrada a 80 % en una maniobra) es inalcanzable: segunda contradicción' },
+  { nombre: 'c02-meta-paso-relajado', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Con el paso de emergencia relajado a 80 puntos la meta sí es alcanzable (el contraejemplo es el camino)' },
 ];
 
 /** Interpreta la salida de TLC. */
@@ -60,7 +70,7 @@ export const limpiar = (t) =>
 function ejecutar(e) {
   const meta = join(RAIZ, 'reports', 'tlc', `meta-${e.nombre}`);
   mkdirSync(meta, { recursive: true });
-  const r = spawnSync('java', ['-XX:+UseParallelGC', '-cp', JAR, 'tlc2.TLC', '-workers', e.esperado === 'ok' ? 'auto' : '1', '-cleanup', '-metadir', meta, '-config', `${e.nombre}.cfg`, 'GateControl.tla'], { cwd: MODELO, encoding: 'utf8', maxBuffer: 1 << 28 });
+  const r = spawnSync('java', ['-XX:+UseParallelGC', '-cp', JAR, 'tlc2.TLC', '-workers', e.esperado === 'ok' ? 'auto' : '1', '-cleanup', '-metadir', meta, '-config', `${e.nombre}.cfg`, `${e.modulo ?? 'GateControl'}.tla`], { cwd: MODELO, encoding: 'utf8', maxBuffer: 1 << 28 });
   rmSync(meta, { recursive: true, force: true });
   // TLC deja en la carpeta del modelo un archivo *_TTrace_* por cada contraejemplo: es un residuo (la traza ya está en la salida guardada).
   for (const x of readdirSync(MODELO)) if (x.includes('_TTrace_')) rmSync(join(MODELO, x), { force: true });
@@ -74,7 +84,8 @@ function principal() {
   const resumen = [];
   let fallos = 0;
   const completo = process.argv.includes('--completo');
-  for (const e of EJECUCIONES.filter((x) => (solo ? solo.includes(x.nombre) : completo || !x.lenta))) {
+  const c02 = process.argv.includes('--c02');
+  for (const e of (c02 ? EJECUCIONES_C02 : EJECUCIONES).filter((x) => (solo ? solo.includes(x.nombre) : completo || c02 || !x.lenta))) {
     const salida = ejecutar(e);
     const r = interpretar(salida);
     const cumple = r.resultado === e.esperado;
@@ -83,7 +94,8 @@ function principal() {
     resumen.push({ nombre: e.nombre, que: e.que, esperado: e.esperado, ...r, cumple });
     console.log(`${cumple ? '✔' : '✘'} ${e.nombre.padEnd(30)} esperado ${e.esperado.padEnd(9)} obtenido ${r.resultado.padEnd(9)} ${r.distintos ?? '-'} estados · ${r.detalle}`);
   }
-  if (!solo && completo) writeFileSync(join(SALIDA, 'resumen.json'), JSON.stringify(resumen, null, 2) + '\n');
+  if (!solo && c02) writeFileSync(join(SALIDA, 'resumen-c02.json'), JSON.stringify(resumen, null, 2) + '\n');
+  if (!solo && completo && !c02) writeFileSync(join(SALIDA, 'resumen.json'), JSON.stringify(resumen, null, 2) + '\n');
   console.log(fallos === 0 ? `\n✔ ${resumen.length} de ${resumen.length} verificaciones con el resultado esperado` : `\n✘ ${fallos} verificaciones no dieron lo esperado`);
   process.exitCode = fallos === 0 ? 0 : 1;
 }
