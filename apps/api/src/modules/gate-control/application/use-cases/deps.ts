@@ -6,6 +6,7 @@ import type {
   UnitOfWorkPort,
 } from '../../../../shared-kernel/application/ports';
 import { DomainError } from '../../../../shared-kernel/domain/domain-error';
+import type { DomainEvent } from '../../../../shared-kernel/domain/domain-event';
 import type {
   CompuertaActuatorPort,
   CompuertaRepository,
@@ -44,7 +45,7 @@ export async function cargarCompuerta(d: GateControlDeps, id: string): Promise<C
 }
 
 /** Publica los eventos de los agregados DESPUÉS de confirmar la transacción. */
-export async function publicar(d: GateControlDeps, ...agregados: { extraerEventos(): any[] }[]) {
+export async function publicar(d: GateControlDeps, ...agregados: { extraerEventos(): DomainEvent[] }[]) {
   await d.bus.publish(agregados.flatMap((a) => a.extraerEventos()));
 }
 

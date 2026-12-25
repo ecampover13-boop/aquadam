@@ -64,10 +64,17 @@ describe('OpenMeteoAdapter (RF-14)', () => {
     globalThis.fetch = ((_: unknown, init?: RequestInit) =>
       new Promise((_res, rej) => init?.signal?.addEventListener('abort', () => rej(new Error('timeout'))))) as typeof fetch;
     Date.now = dateNow; // el timeout usa temporizadores reales
-    const t0 = Date.now();
-    const r = await new OpenMeteoAdapter(URL_BASE, 40).precipitacion24hMm(0, 0);
-    assert.equal(r, null);
-    assert.ok(Date.now() - t0 < 1500, 'debe cortar cerca del timeout configurado');
+    // AbortSignal.timeout usa un temporizador "unref": sin otro asa viva, Node da el bucle de eventos por terminado
+    // mientras el fetch simulado espera (en el CI: "Promise resolution is still pending but the event loop has already resolved").
+    const mantenerVivo = setInterval(() => undefined, 25);
+    try {
+      const t0 = Date.now();
+      const r = await new OpenMeteoAdapter(URL_BASE, 40).precipitacion24hMm(0, 0);
+      assert.equal(r, null);
+      assert.ok(Date.now() - t0 < 1500, 'debe cortar cerca del timeout configurado');
+    } finally {
+      clearInterval(mantenerVivo);
+    }
   });
 
   it('[TC-1035][RF-14] circuit breaker: 3 fallos seguidos abren el circuito 60 s y luego se reintenta', async () => {

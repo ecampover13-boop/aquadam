@@ -43,6 +43,8 @@ export class RealtimeGateway implements OnGatewayConnection, OnModuleInit {
   }
 
   private traducir(e: DomainEvent): EventoTiempoReal | null {
+    // Los datos de cada evento tienen una forma distinta según `e.tipo`; cada rama del switch toma solo sus campos.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const d = e.datos as Record<string, any>;
     const ts = e.ocurridoEn.toISOString();
     switch (e.tipo) {

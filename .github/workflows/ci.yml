@@ -39,7 +39,7 @@ jobs:
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter @aquadam/contracts build
 
       - name: Dependencias vulnerables en producción (RNF-01; falla con críticas)
@@ -48,8 +48,14 @@ jobs:
       - name: Arquitectura hexagonal (RNF-10)
         run: pnpm arch:check | tee reports-arch.txt
 
+      - name: Análisis estático (ESLint, RNF-10)
+        run: pnpm lint
+
       - name: Pruebas de dominio y aplicación (unitarias)
         run: pnpm --filter @aquadam/api test:domain
+
+      - name: Cobertura de dominio y aplicación (umbral 85 %)
+        run: pnpm cobertura
 
       - name: Crear la BD con los scripts SQL + pruebas de integración API
         # La BD no se crea con prisma migrate (CLAUDE.md): se cargan los scripts de apps/api/database en orden.
@@ -97,7 +103,7 @@ jobs:
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22, cache: pnpm }
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm --filter @aquadam/contracts build
       - run: pnpm exec playwright install --with-deps chromium firefox
       - name: E2E en Chromium y Firefox (RNF-08) contra adaptadores mock
