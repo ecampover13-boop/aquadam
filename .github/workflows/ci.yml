@@ -91,7 +91,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: evidencia-${{ github.ref_name }}-${{ github.sha }}
+          name: evidencia-${{ github.run_id }}-${{ github.sha }}
           path: evidence/
           retention-days: 90
 
@@ -112,7 +112,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: evidencia-e2e-${{ github.ref_name }}-${{ github.sha }}
+          name: evidencia-e2e-${{ github.run_id }}-${{ github.sha }}
           path: |
             tests/e2e-web/playwright-report/
             docs/evidencias/e2e/
