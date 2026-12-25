@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ESTADOS_MANIOBRA, type ManiobraDto } from '@aquadam/contracts';
@@ -67,7 +67,7 @@ import { EtiquetaPipe, FechaHoraPipe, NumPipe, fechaHora } from '../../shared/fo
     @media (max-width: 800px) { dl { grid-template-columns:1fr 1fr; } dl .ancho { grid-column: span 2; } }
   `,
 })
-export class ManiobrasPage {
+export class ManiobrasPage implements OnInit {
   private readonly maniobras = inject(ManiobrasPort);
   protected readonly consola = inject(ConsolaStore);
   protected readonly estados = ESTADOS_MANIOBRA;
@@ -90,7 +90,8 @@ export class ManiobrasPage {
     { clave: 'modo', titulo: 'Modo', valor: (m) => (m.modo === 'REMOTO' ? 'Remoto' : 'Manual') },
   ];
 
-  constructor() {
+  /** La carga inicial se hace al iniciar el componente, no en el constructor. */
+  ngOnInit(): void {
     void this.buscar();
   }
 

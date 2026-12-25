@@ -1,7 +1,7 @@
 # AquaDam Control
 
 Monitoreo de represas, operación de compuertas y alerta temprana de inundaciones.
-Proyecto final de Ingeniería de Software de misión crítica: seguridad, confiabilidad, verificación formal,
+Misión crítica: seguridad, confiabilidad, verificación formal,
 gestión de configuración y métricas sobre un sistema real (web + móvil + API).
 
 > Embalses, zonas y personas de este repositorio son **ficticios**.

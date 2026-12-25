@@ -23,7 +23,7 @@ describe('Evidencia de cada ejecución de CI (RNF-13)', () => {
     for (const parte of ['apps/api/reports', 'reports-arch.txt', 'reports/trace']) assert.ok(ci.includes(parte), parte);
     const subida = ci.slice(ci.indexOf('upload-artifact'));
     assert.match(subida, /if: always\(\)/);
-    assert.match(subida, /evidencia-\$\{\{ github\.ref_name \}\}-\$\{\{ github\.sha \}\}/);
+    assert.match(subida, /evidencia-\$\{\{ github\.run_id \}\}-\$\{\{ github\.sha \}\}/);
     assert.match(subida, /retention-days: \d+/);
   });
 
