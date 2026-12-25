@@ -44,7 +44,7 @@ describe('Matriz maestra de evidencia (fase 10)', () => {
     assert.equal(c02.diferido, false, 'REQ-C02 ya está implementado');
     assert.ok(c02.pruebas.propios.length >= 14, 'pruebas del producto de REQ-C02');
     assert.ok(c02.riesgos.propios.includes('R-19'));
-    assert.equal(matriz.filas.find((x) => x.id === 'RFC-001')?.diferido ?? true, true, 'RFC-001 sigue diferido');
+    assert.notEqual(matriz.filas.find((x) => x.id === 'RFC-001')?.diferido, true, 'RFC-001 ya está implementado');
   });
 
   it('[TC-1136][RNF-11] el detector de huecos y de contradicciones funciona con datos de ejemplo', () => {

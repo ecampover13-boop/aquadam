@@ -17,6 +17,7 @@ const VISTAS_INGENIERO = [
   { menu: 'Simulación de caudales', titulo: 'Simulación de caudales', req: 'RF-04' },
   { menu: 'Alertas y evacuación', titulo: 'Alertas y evacuación', req: 'RF-13' },
   { menu: 'Indicadores', titulo: 'Indicadores', req: 'RF-12' },
+  { menu: 'Seguridad de la cuenta', titulo: 'Seguridad de la cuenta', req: 'RFC-001' },
 ] as const;
 
 async function abrirCompuerta(page: Page, codigo: string) {

@@ -1,4 +1,5 @@
 import { DomainError } from '../../../shared-kernel/domain/domain-error';
+import type { Actor } from '../../../shared-kernel/domain/actor';
 import {
   AuditoriaEnMemoria,
   BusEnMemoria,
@@ -21,6 +22,7 @@ import type {
   EmergenciaRepository,
   EvacuacionStatusPort,
   FiltroManiobrasVista,
+  MfaPort,
   ManiobraRepository,
   ManiobraVista,
   SimulacionHidraulicaPort,
@@ -168,6 +170,17 @@ export class EmergenciasEnMemoria implements EmergenciaRepository, Transaccional
   }
 }
 
+/** RFC-001: por defecto el actor ya verificó su segundo factor; las pruebas de MFA lo cambian. */
+export class MfaFalso implements MfaPort {
+  verificados = new Set<string>();
+  porDefecto = true;
+  llamadas = 0;
+  async exigirVerificado(actor: Actor) {
+    this.llamadas += 1;
+    if (!this.porDefecto && !this.verificados.has(actor.id)) throw new DomainError('MFA_NO_VERIFICADA', 'sin verificación reciente');
+  }
+}
+
 export class ActuadorFalso implements CompuertaActuatorPort {
   ordenes: { maniobraId: string; aperturaPct: number }[] = [];
   falla = false;
@@ -210,6 +223,7 @@ export function escenario(aperturaInicial = 30) {
     maniobras,
     compuertas,
     emergencias,
+    mfa: new MfaFalso(),
     actuador: new ActuadorFalso(),
     evacuacion: new EvacuacionFalsa(),
     simulacion: new SimulacionFalsa(),
@@ -229,6 +243,7 @@ export function escenario(aperturaInicial = 30) {
     uow,
     actuador: deps.actuador as ActuadorFalso,
     evacuacion: deps.evacuacion as EvacuacionFalsa,
+    mfa: deps.mfa as MfaFalso,
     reloj: deps.clock as RelojFijo,
     bus: deps.bus as BusEnMemoria,
   };
