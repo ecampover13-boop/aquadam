@@ -57,7 +57,7 @@ Columna «Control implementado»: **Sí**, **Parcial** o **No**.
 | R-15 | A-10 | Saturación o denegación de servicio | Endpoints públicos (semáforo) e ingesta | Servicio no disponible durante la emergencia | 4×4 | **Crítico** | Límite de tasa global y por ruta; la IP real se toma con saltos de proxy de confianza (no se puede falsificar); caché de 3 s del estado de embalses | Parcial | TC-1059..1061, 1066..1069, 1062..1065; medición `pnpm carga`: 0 % de errores con 200 VU |
 | R-16 | A-08, A-10 | Pérdida de la base de datos o caída tras reinicio | Servicio de BD sin reinicio ni respaldo | Pérdida de datos y de servicio | 3×5 | **Crítico** | `restart: unless-stopped` en BD, API y nginx; healthcheck; nginx re-resuelve la API; respaldos `pg_dump` con restauración verificada | Sí | TC-1074..1080; `docs/respaldo-bd.md`; respaldo real restaurado: 20/20 tablas |
 | R-17 | A-11 | Servicio externo lento o caído | Dependencia de Open-Meteo | Bloqueo de la consulta | 4×2 | Medio | Timeout, circuit breaker (3 fallos → 60 s), caché con último valor marcado `CACHE` | Sí | TC-1030..1037 |
-| R-18 | A-05, A-01 | Operación crítica con credencial robada | Solo un factor de autenticación | Un robo de contraseña basta para operar | 2×5 | Alto | **MFA** para operaciones críticas (RFC-001) | No | Diferido a propósito a la línea base LB-2 (`ADR-02`) |
+| R-18 | A-05, A-01 | Operación crítica con credencial robada | Solo un factor de autenticación | Un robo de contraseña basta para operar | 2×5 | Alto | **MFA** TOTP para operaciones críticas (RFC-001): solicitar, autorizar y ejecutar maniobras y declarar emergencias exigen un código verificado en los últimos 10 min; secreto cifrado (AES-256-GCM); un código no se reutiliza; 5 fallos bloquean 15 min | Sí | TC-1168 a 1192; `05_mfa.sql`; `docs/CONTEXTO.md` |
 | R-19 | A-01, A-02 | Emergencia estructural que exige abrir más de 40 % sin evacuar | RN-02 no permite excepción | Dilema: cumplir la regla o proteger la presa | 2×5 | Alto | Apertura de emergencia al 80 % (REQ-C02): emergencia declarada por INGENIERO o ADMIN con justificación y caducidad de 60 min; tope de 80 %; se mantienen RN-05 y RN-06; la regla se verifica en solicitar, autorizar y ejecutar | Sí | TC-1142 a 1167; modelo TLA+ y análisis en `docs/05-modelo-formal/incidente-req-c02.md`; `04_emergencia.sql` |
 | R-20 | A-10, A-05 | Interceptación en tránsito | HTTP sin cifrar entre el cliente y el servidor | Robo de tokens | 3×4 | Alto | HTTPS en el túnel público; cookie `Secure` fuera de desarrollo | Parcial | Depende del túnel (Tailscale Funnel/Cloudflare). El APK de depuración permite tráfico HTTP (aviso SonarCloud `xml:S5332`) |
 
@@ -133,19 +133,19 @@ una compuerta abierta sin evacuación, no.
 | R-01 | Crítico | Medio | Depende de la confirmación humana de la evacuación |
 | R-02 | Crítico | Medio | La colusión entre dos ingenieros se audita, no se impide |
 | R-03 | Crítico | Medio | Si no hay operador de campo disponible, la compuerta queda en espera |
-| R-04 | Crítico | Medio | Un atacante con la contraseña correcta supera el bloqueo (hasta tener MFA) |
+| R-04 | Crítico | Medio | Un atacante con la contraseña correcta supera el bloqueo (la MFA protege solo las operaciones críticas) |
 | R-06 | Crítico | Bajo | Verificado en el caso de uso y en la interfaz |
 | R-08 | Crítico | Medio | La clave maestra de derivación es un secreto del servidor |
 | R-09 | Crítico | Medio | Un fallo simultáneo de varios sensores produce amarillo permanente |
 | R-15 | Crítico | Alto | Servicio en una sola PC, sin red de entrega ni balanceo |
 | R-16 | Crítico | Medio | El respaldo vive en la misma máquina |
-| R-18 | Alto | Alto | MFA no implementada |
-| R-19 | Alto | Alto | Apertura de emergencia no implementada |
+| R-18 | Alto | Medio | Quien roba la contraseña y el teléfono sigue pudiendo operar; la MFA no cubre las lecturas ni protege si el servidor está comprometido |
+| R-19 | Alto | Medio | La excepción solo se verificó con el modelo y con pruebas de dominio, no con personas |
 | R-20 | Alto | Medio | HTTPS depende del túnel; el APK de depuración acepta HTTP |
 
 ## 7. Brechas y límites declarados
 
-1. **MFA (R-18)** y **apertura de emergencia (R-19)** no están implementadas por decisión de planificación (línea base LB-1 antes del cambio).
+1. **MFA (R-18)** y **apertura de emergencia (R-19)** se implementaron después de LB-1 (RFC-001 y REQ-C02, línea base LB-2). Límites de la MFA: no hay QR (se ingresa el secreto como texto), el modo demo no tiene MFA real y no se probó con una aplicación autenticadora en un teléfono.
 2. **Prueba dinámica de seguridad (ZAP, inyección y autorización sistemáticas)** no se ejecutó; las pruebas de seguridad actuales son unitarias, de dependencias y de configuración.
 3. **Sin CSP estricta** en la web (requiere inventariar los orígenes del mapa). Cabeceras `Permissions-Policy` y `X-Frame-Options` en nginx no aplicadas.
 4. **Respaldos en la misma máquina**: no hay copia fuera del equipo.
