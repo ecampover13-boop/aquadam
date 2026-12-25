@@ -2,9 +2,9 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/INF-informe-final`).
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/INF-informe-word`).
 
-**Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia, y completar curso, docente y universidad en la portada.
+**Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso) y su versión Word `informe-final.docx` (portada, índice y tablas con el formato del informe de PlantShop, mismos integrantes y docente), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia.
 
 ## Versiones con tag (las crea solo el responsable)
 

@@ -8,8 +8,8 @@ Principio del curso: **lo que no tiene evidencia, no existe.** Cada afirmación 
 | Dato | Valor |
 |---|---|
 | Proyecto | AquaDam Control: monitoreo de represas, maniobra segura de compuertas y alerta temprana aguas abajo |
-| Equipo | 1 integrante: Erick Campoverde (todos los roles: desarrollo, seguridad, confiabilidad, configuración, pruebas) |
-| Curso, docente y universidad | [completar antes de entregar] |
+| Equipo | Campoverde Belduma Erick Joseph, Darwin Alejandro Esmeraldas Farias, José Andrés Dalgo Urdín, Campoverde Álvarez Roberto Carlos y Cárdenas Chuquimarca Kelly Samantha. El desarrollo y la evidencia técnica del repositorio están a nombre de Erick Campoverde |
+| Curso, docente y universidad | Ingeniería de Software II, 6to. semestre paralelo «B», periodo 2026 – E2; docente Ing. Jimmy Molina Ríos, Ph.D.; Universidad Técnica de Machala |
 | Versión evaluada | **`v2.0.0`** (línea base LB-2), commit `b6f05df`, 2026-12-24 |
 | Línea base anterior | `v1.0.0` (LB-1), commit `451431e` |
 | Repositorio | `github.com/ecampover13-boop/aquadam` (privado; acceso a pedido) |
