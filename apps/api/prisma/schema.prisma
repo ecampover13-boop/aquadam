@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // AquaDam Control — modelo de datos (CI-DB-01)
-// Línea base LB-1: 15 tablas. La tabla 16 (mfa_tokens) entra con RFC-001 → LB-2.
+// Línea base LB-1: 15 tablas. La tabla 16 (mfa_tokens) entró con RFC-001 → LB-2.
 // Restricciones que Prisma no expresa (CHECK, índices parciales, PostGIS) están en
 // prisma/migrations/0001_init/restricciones.sql y se aplican en la migración inicial.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -159,6 +159,9 @@ model Usuario {
 
   @@index([rolId])
   dispositivosRegistrados Dispositivo[]
+  mfa                     MfaToken?
+  emergenciasDeclaradas   EmergenciaEstructural[] @relation("emergencia_declarante")
+  emergenciasLevantadas   EmergenciaEstructural[] @relation("emergencia_levantador")
 
   @@map("usuarios")
 }
@@ -186,6 +189,7 @@ model Embalse {
   planes      PlanContingencia[]
 
   dispositivos Dispositivo[]
+  emergencias  EmergenciaEstructural[]
 
   @@map("embalses")
 }
@@ -291,6 +295,8 @@ model Maniobra {
   confirmadaManualPorId String?       @map("confirmada_manual_por") @db.Uuid
   confirmadaManualPor  Usuario?       @relation("confirmador_manual", fields: [confirmadaManualPorId], references: [id])
   motivo               String?        @db.VarChar(500)
+  emergenciaId         String?        @map("emergencia_id") @db.Uuid
+  emergencia           EmergenciaEstructural? @relation(fields: [emergenciaId], references: [id])
   version              Int            @default(0)
   creadaEn             DateTime       @default(now()) @map("creada_en")
   actualizadaEn        DateTime       @updatedAt @map("actualizada_en")
@@ -434,6 +440,45 @@ model AuditLog {
   @@index([actorId, ts])
   @@index([accion, ts])
   @@map("audit_logs")
+}
+
+// 16 ─ mfa_tokens (RFC-001): segundo factor TOTP, secreto cifrado
+model MfaToken {
+  usuarioId           String    @id @map("usuario_id") @db.Uuid
+  usuario             Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  secretoCifrado      String    @map("secreto_cifrado")
+  confirmadoEn        DateTime? @map("confirmado_en")
+  ultimoPaso          BigInt    @default(0) @map("ultimo_paso")
+  fallos              Int       @default(0)
+  bloqueadoHasta      DateTime? @map("bloqueado_hasta")
+  verificadoHasta     DateTime? @map("verificado_hasta")
+  codigosRecuperacion Json      @default("[]") @map("codigos_recuperacion")
+  version             Int       @default(0)
+  creadoEn            DateTime  @default(now()) @map("creado_en")
+
+  @@map("mfa_tokens")
+}
+
+// 17 ─ emergencia estructural (REQ-C02)
+model EmergenciaEstructural {
+  id                  String    @id @default(uuid()) @db.Uuid
+  embalseId           String    @map("embalse_id") @db.Uuid
+  embalse             Embalse   @relation(fields: [embalseId], references: [id])
+  justificacion       String    @db.VarChar(500)
+  declaradaPorId      String    @map("declarada_por") @db.Uuid
+  declaradaPor        Usuario   @relation("emergencia_declarante", fields: [declaradaPorId], references: [id])
+  declaradaEn         DateTime  @map("declarada_en")
+  caducaEn            DateTime  @map("caduca_en")
+  levantadaPorId      String?   @map("levantada_por") @db.Uuid
+  levantadaPor        Usuario?  @relation("emergencia_levantador", fields: [levantadaPorId], references: [id])
+  levantadaEn         DateTime? @map("levantada_en")
+  motivoLevantamiento String?   @map("motivo_levantamiento") @db.VarChar(500)
+  version             Int       @default(0)
+
+  maniobras Maniobra[]
+
+  @@index([embalseId, declaradaEn(sort: Desc)])
+  @@map("emergencias_estructurales")
 }
 
 // 16 ─ dispositivos de campo (RF-14). La clave no se guarda: se deriva (ver device-registry).

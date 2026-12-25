@@ -6,11 +6,13 @@
 import { DomainError } from '@kernel/domain/domain-error';
 import type { AuditTrailPort, RegistroAuditoria, UnitOfWorkPort } from '@kernel/application/ports';
 import { Maniobra, type ManiobraProps } from '@dominio/gate-control/domain/model/maniobra';
+import { EmergenciaEstructural, type EmergenciaProps } from '@dominio/gate-control/domain/model/emergencia';
 import { Compuerta, type CompuertaProps } from '@dominio/gate-control/domain/model/compuerta';
 import { ESTADOS_ACTIVOS } from '@dominio/gate-control/domain/model/maniobra-estado';
 import type {
   CompuertaRepository,
   CompuertaVista,
+  EmergenciaRepository,
   FiltroManiobrasVista,
   ManiobraRepository,
   ManiobraVista,
@@ -91,6 +93,27 @@ export class CompuertasMemoria extends TablaMemoria<CompuertaProps & { tipo: str
         aperturaPct: c.apertura.valor, estado: c.estado, anchoM: c.anchoM, alturaMaxM: c.alturaMaxM, cotaUmbralM: c.cotaUmbralM, coefDescarga: c.coefDescarga,
         maniobraActivaId: this.maniobraActiva(c.id), version: c.version,
       }));
+  }
+}
+
+/** REQ-C02: emergencias estructurales del modo demo. */
+export class EmergenciasMemoria extends TablaMemoria<{ props: EmergenciaProps; version: number }> implements EmergenciaRepository {
+  private hidratar(f: { props: EmergenciaProps; version: number }) {
+    return EmergenciaEstructural.reconstituir({ ...f.props, version: f.version });
+  }
+  async porId(id: string) {
+    const f = this.filas.get(id);
+    return f ? this.hidratar(f) : null;
+  }
+  async vigenteDelEmbalse(embalseId: string, ahora: Date) {
+    const f = [...this.filas.values()].find((x) => x.props.embalseId === embalseId && x.props.levantadaEn === null && x.props.caducaEn > ahora);
+    return f ? this.hidratar(f) : null;
+  }
+  async guardar(e: EmergenciaEstructural) {
+    const actual = this.filas.get(e.id);
+    if (actual && actual.version !== e.version) throw new DomainError('CONFLICTO_CONCURRENCIA', 'versión desactualizada');
+    this.filas.set(e.id, { props: { ...e.snapshot() }, version: (actual?.version ?? -1) + 1 });
+    if (actual) e.versionPersistida();
   }
 }
 

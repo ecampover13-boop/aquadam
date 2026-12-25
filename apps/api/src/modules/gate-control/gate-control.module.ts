@@ -11,6 +11,8 @@ import { PrismaService } from '../../platform/persistence/prisma.service';
 import { env } from '../../platform/config/env';
 import { RiskAlertingModule } from '../risk-alerting/risk-alerting.module';
 import { HydraulicSimulationModule } from '../hydraulic-simulation/hydraulic-simulation.module';
+import { IdentityAccessModule } from '../identity-access/identity-access.module';
+import { EXIGIR_MFA } from '../identity-access/application/ports/in';
 import { CONSULTAR_ESTADO_EVACUACION } from '../risk-alerting/application/ports/in';
 import { SIMULAR_DESCARGA } from '../hydraulic-simulation/application/ports/in';
 import * as IN from './application/ports/in';
@@ -25,9 +27,12 @@ import { CerrarManiobraService } from './application/use-cases/cerrar-maniobra.s
 import { VigilarManiobrasService } from './application/use-cases/vigilar-maniobras.service';
 import { ConsultarCompuertasService, ConsultarManiobrasService } from './application/use-cases/consultas.service';
 import { PrismaManiobraRepository } from './infrastructure/out/persistence/prisma-maniobra.repository';
+import { PrismaEmergenciaRepository } from './infrastructure/out/persistence/prisma-emergencia.repository';
+import { ConsultarEmergenciaService, DeclararEmergenciaService, LevantarEmergenciaService } from './application/use-cases/emergencia.services';
+import { EmergenciasController } from './infrastructure/in/http/emergencias.controller';
 import { PrismaCompuertaRepository } from './infrastructure/out/persistence/prisma-compuerta.repository';
 import { HmacCompuertaActuator } from './infrastructure/out/actuator/hmac-compuerta-actuator';
-import { EvacuacionStatusAdapter, SimulacionHidraulicaAdapter } from './infrastructure/out/cross-module/adapters';
+import { EvacuacionStatusAdapter, MfaAdapter, SimulacionHidraulicaAdapter } from './infrastructure/out/cross-module/adapters';
 import { ManiobrasController } from './infrastructure/in/http/maniobras.controller';
 import { ActuadorAckController, CompuertasController } from './infrastructure/in/http/compuertas.controller';
 import { WatchdogJob } from './infrastructure/in/jobs/watchdog.job';
@@ -39,15 +44,17 @@ const DEPS = Symbol('GateControlDeps');
  * Es el único archivo del módulo que conoce a la vez el dominio, los casos de uso y la infraestructura.
  */
 @Module({
-  imports: [ScheduleModule.forRoot(), RiskAlertingModule, HydraulicSimulationModule],
-  controllers: [ManiobrasController, CompuertasController, ActuadorAckController],
+  imports: [ScheduleModule.forRoot(), IdentityAccessModule, RiskAlertingModule, HydraulicSimulationModule],
+  controllers: [EmergenciasController, ManiobrasController, CompuertasController, ActuadorAckController],
   providers: [
     {
       provide: DEPS,
-      inject: [PrismaService, UNIT_OF_WORK, AUDIT_TRAIL, EVENT_BUS, CLOCK, ID_GENERATOR, CONSULTAR_ESTADO_EVACUACION, SIMULAR_DESCARGA],
-      useFactory: (prisma, uow, audit, bus, clock, ids, evacuacion, simulador): GateControlDeps => ({
+      inject: [PrismaService, UNIT_OF_WORK, AUDIT_TRAIL, EVENT_BUS, CLOCK, ID_GENERATOR, CONSULTAR_ESTADO_EVACUACION, SIMULAR_DESCARGA, EXIGIR_MFA],
+      useFactory: (prisma, uow, audit, bus, clock, ids, evacuacion, simulador, mfa): GateControlDeps => ({
         maniobras: new PrismaManiobraRepository(prisma),
         compuertas: new PrismaCompuertaRepository(prisma),
+        emergencias: new PrismaEmergenciaRepository(prisma),
+        mfa: new MfaAdapter(mfa),
         actuador: new HmacCompuertaActuator(env().ACTUATOR_URL, env().ACTUATOR_HMAC_SECRET),
         evacuacion: new EvacuacionStatusAdapter(evacuacion),
         simulacion: new SimulacionHidraulicaAdapter(simulador),
@@ -69,6 +76,9 @@ const DEPS = Symbol('GateControlDeps');
     { provide: IN.VIGILAR_MANIOBRAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new VigilarManiobrasService(d) },
     { provide: IN.CONSULTAR_MANIOBRAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarManiobrasService(d) },
     { provide: IN.CONSULTAR_COMPUERTAS, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarCompuertasService(d) },
+    { provide: IN.DECLARAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new DeclararEmergenciaService(d) },
+    { provide: IN.LEVANTAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new LevantarEmergenciaService(d) },
+    { provide: IN.CONSULTAR_EMERGENCIA, inject: [DEPS], useFactory: (d: GateControlDeps) => new ConsultarEmergenciaService(d) },
     WatchdogJob,
   ],
   exports: [IN.CONSULTAR_COMPUERTAS, IN.CONSULTAR_MANIOBRAS],

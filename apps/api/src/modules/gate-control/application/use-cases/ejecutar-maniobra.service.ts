@@ -2,7 +2,7 @@ import { exigirPermiso } from '../../../../shared-kernel/application/autorizacio
 import { ejecutarAuditado } from '../../../../shared-kernel/application/ejecutar-auditado';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
 import type { EjecutarManiobra } from '../ports/in';
-import { cargarCompuerta, cargarManiobra, datosAuditoria, publicar, type GateControlDeps } from './deps';
+import { cargarCompuerta, cargarManiobra, contextoSeguridad, datosAuditoria, publicar, type GateControlDeps } from './deps';
 
 /**
  * P2-4 Ejecutar: reserva la compuerta, confirma la transacción y LUEGO envía la orden al actuador.
@@ -15,13 +15,15 @@ export class EjecutarManiobraService implements EjecutarManiobra {
 
   async ejecutar(maniobraId: string, actor: Actor) {
     exigirPermiso(actor, 'MANIOBRA_EJECUTAR');
+    await this.d.mfa.exigirVerificado(actor); // RFC-001
     const ctx = { actor, accion: 'MANIOBRA_EJECUTAR', entidad: 'Maniobra', entidadId: maniobraId };
 
     const { m, compuerta } = await ejecutarAuditado(this.d, ctx, async () => {
       const m = await cargarManiobra(this.d, maniobraId);
       const compuerta = await cargarCompuerta(this.d, m.compuertaId);
-      const evacuacionConfirmada = await this.d.evacuacion.confirmadaAguasAbajo(compuerta.embalseId);
-      m.iniciarEjecucion(compuerta, { evacuacionConfirmada, ahora: this.d.clock.now() });
+      const ctxSeg = await contextoSeguridad(this.d, m, compuerta);
+      const { evacuacionConfirmada } = ctxSeg;
+      m.iniciarEjecucion(compuerta, ctxSeg);
       await this.d.compuertas.guardar(compuerta);
       await this.d.maniobras.guardar(m);
       await this.d.audit.registrar({ ...ctx, resultado: 'OK', detalle: { ...datosAuditoria(m), evacuacionConfirmada } });

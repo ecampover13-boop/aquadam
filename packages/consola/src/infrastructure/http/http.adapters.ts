@@ -33,6 +33,8 @@ import type {
   ZonaRiesgoDto,
   FiltroAuditoria,
   RolCodigo,
+  MfaEnrolamientoDto,
+  MfaEstadoDto,
 } from '@aquadam/contracts';
 import { CONFIG_CONSOLA } from '../../core/config';
 import {
@@ -46,6 +48,7 @@ import {
   ManiobrasPort,
   PublicoPort,
   UsuariosPort,
+  MfaPort,
   type FiltroManiobrasUi,
 } from '../../core/ports';
 
@@ -169,6 +172,24 @@ export class HttpAlertasAdapter extends AlertasPort {
   }
   cerrar(id: string) {
     return p(this.http.post<AlertaDto>(`${this.API}/alertas/${id}/cerrar`, {}));
+  }
+}
+
+@Injectable()
+export class HttpMfaAdapter extends MfaPort {
+  private readonly API = inject(CONFIG_CONSOLA).apiUrl;
+  private readonly http = inject(HttpClient);
+  estado() {
+    return p(this.http.get<MfaEstadoDto>(`${this.API}/auth/mfa`));
+  }
+  enrolar() {
+    return p(this.http.post<MfaEnrolamientoDto>(`${this.API}/auth/mfa/enrolar`, {}));
+  }
+  async confirmar(codigo: string) {
+    await p(this.http.post<void>(`${this.API}/auth/mfa/confirmar`, { codigo }));
+  }
+  verificar(codigo: string) {
+    return p(this.http.post<{ verificadoHasta: string }>(`${this.API}/auth/mfa/verificar`, { codigo }));
   }
 }
 

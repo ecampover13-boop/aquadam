@@ -1,0 +1,86 @@
+TLC2 Version 2026.12.24.201134 (rev: cc8aa01)
+Running breadth-first search Model-Checking with 1 worker on 16 cores with 3495MB heap and 64MB offheap memory  (Windows 11 10.0 amd64, Eclipse Adoptium 25.0.5.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file <repo>\models\gate-control\GateControl.tla
+Parsing file <tmp>\Naturals.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file <tmp>\Integers.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file <tmp>\FiniteSets.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file <tmp>\_TLCTrace.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file <tmp>\Sequences.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file <tmp>\TLC.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file <tmp>\TLCExt.tla (jar:file:/<repo>/tools/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module GateControl
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module GateControl
+Starting... (fecha)
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Finished computing initial states: 20 distinct states generated at (fecha).
+Error: Invariant NoAlcanza_AUTORIZADA is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ aut = <<NADIE, NADIE>>
+/\ evac = FALSE
+/\ sim = <<-1, -1>>
+/\ apertura = (g1 :> 0)
+/\ estadoC = (g1 :> "OPERATIVA")
+/\ ejec = <<-1, -1>>
+/\ ant = <<0, 0>>
+/\ st = <<"NINGUNA", "NINGUNA">>
+/\ gate = <<g1, g1>>
+/\ obj = <<0, 0>>
+/\ sol = <<u1, u1>>
+
+State 2: <Solicitar(1,g1,20,u1) line 100, col 5 to line 111, col 60 of module GateControl>
+/\ aut = <<NADIE, NADIE>>
+/\ evac = FALSE
+/\ sim = <<-1, -1>>
+/\ apertura = (g1 :> 0)
+/\ estadoC = (g1 :> "OPERATIVA")
+/\ ejec = <<-1, -1>>
+/\ ant = <<0, 0>>
+/\ st = <<"SOLICITADA", "NINGUNA">>
+/\ gate = <<g1, g1>>
+/\ obj = <<20, 0>>
+/\ sol = <<u1, u1>>
+
+State 3: <Simular(1) line 115, col 5 to line 118, col 76 of module GateControl>
+/\ aut = <<NADIE, NADIE>>
+/\ evac = FALSE
+/\ sim = <<0, -1>>
+/\ apertura = (g1 :> 0)
+/\ estadoC = (g1 :> "OPERATIVA")
+/\ ejec = <<-1, -1>>
+/\ ant = <<0, 0>>
+/\ st = <<"SIMULADA", "NINGUNA">>
+/\ gate = <<g1, g1>>
+/\ obj = <<20, 0>>
+/\ sol = <<u1, u1>>
+
+State 4: <Autorizar(1,u2) line 122, col 5 to line 128, col 76 of module GateControl>
+/\ aut = <<u2, NADIE>>
+/\ evac = FALSE
+/\ sim = <<0, -1>>
+/\ apertura = (g1 :> 0)
+/\ estadoC = (g1 :> "OPERATIVA")
+/\ ejec = <<-1, -1>>
+/\ ant = <<0, 0>>
+/\ st = <<"AUTORIZADA", "NINGUNA">>
+/\ gate = <<g1, g1>>
+/\ obj = <<20, 0>>
+/\ sol = <<u1, u1>>
+
+207 states generated, 113 distinct states found, 69 states left on queue.
+The depth of the complete state graph search is 4.
+Finished at (fecha)
+Trace exploration spec path: .\GateControl_TTrace_1798156436.tla

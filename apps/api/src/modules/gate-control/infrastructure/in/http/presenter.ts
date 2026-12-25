@@ -24,6 +24,7 @@ export function presentarAgregado(m: Maniobra, actor: Actor, compuertaCodigo = '
     creadaEn: s.creadaEn.toISOString(),
     actualizadaEn: s.actualizadaEn.toISOString(),
     accionesPermitidas: Maniobra.accionesPara(s.estado, s.solicitadaPor.id, actor) as AccionManiobra[],
+    esEmergencia: s.emergenciaId !== null,
     version: m.version,
   };
 }

@@ -1,0 +1,19 @@
+{
+  "comentario": "Medidas que no salen de un archivo de datos del repositorio. Cada una cita su fuente; si la fuente cambia, esta se actualiza con ella (lo comprueba TC-1131).",
+  "M-01": {
+    "valor": null,
+    "nota": "Sin 30 días de datos reales: el monitor existe (`pnpm disponibilidad`) pero la plataforma no ha operado un mes. La recuperación medida de los servicios está en M-09.",
+    "fuente": "docs/03-confiabilidad/informe-confiabilidad.md, secciones 3 y 6"
+  },
+  "M-06": {
+    "valor": null,
+    "nota": "Sin datos: no hay alertas de evacuación reales ni pruebas con usuarios. Se medirá en la prueba con personas (bloque 14) y en la comparación antes y después de RFC-001.",
+    "fuente": "docs/auditoria-cumplimiento-proyecto-final.md, sección 6"
+  },
+  "M-15": {
+    "valor": 481,
+    "detalle": { "p95Ms200Usuarios": [307, 481], "p95Ms50Usuarios": 131, "erroresPct": 0, "reqPorSegundo": [600, 1000] },
+    "nota": "Medido con el generador de carga y el servidor en la misma máquina, el 2026-12-24 (valor = peor p95 con 200 usuarios simultáneos).",
+    "fuente": "docs/evaluacion-iso25010.md, sección de eficiencia de desempeño"
+  }
+}

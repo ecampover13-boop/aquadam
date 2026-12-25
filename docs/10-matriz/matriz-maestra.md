@@ -1,0 +1,87 @@
+# Matriz maestra de evidencia (Fase 10)
+
+Elemento de configuración **CI-TRZ-01**. **Archivo generado**: no se edita a mano. Se regenera con `pnpm matriz:maestra` y `pnpm matriz:maestra:verificar` falla si quedó desactualizado.
+
+Cadena: **Requisito → Riesgo → Control → Especificación → Modelo → Prueba → Configuración → Versión → Métrica → Evidencia**. Una fila por requisito del catálogo (★ = crítico).
+
+Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se descompone (RF-06 se descompone en RN-02 a RN-06, RN-13, RN-14 y REQ-C01); `*` en métrica = métrica de un requisito hijo; «Versión» es el primer tag que ya contiene una prueba o código del requisito, y «sin tag (develop)» significa que todavía no está en ninguna línea base; «Evidencia» cuenta los documentos y artefactos de `docs/` que mencionan el requisito (sin contar el catálogo, la gestión de configuración ni esta matriz). El detalle completo está en `matriz-maestra.csv`.
+
+| Requisito | Riesgo | Control | Especificación | Modelo | Prueba | Configuración | Versión | Métrica | Evidencia |
+|---|---|---|---|---|---|---|---|---|---|
+| **RF-01** ★ Autenticación | R-04, R-05, R-18 | R-04 Sí, R-05 Sí, R-18 Sí | — | — | TC-310, TC-311, TC-313, TC-305… (17) | CI-COD-02, CI-COD-06, CI-COD-07, CI-TST-02 | v0.1.0 | — | 5 (02-seguridad, 10-movil, evidencias; 1 capturas) |
+| **RF-02** ★ Autorización | R-06, R-18 | R-06 Sí, R-18 Sí | — | — | TC-1013, TC-1023, TC-1155, TC-116… (10) | CI-COD-07, CI-TST-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, evidencias; 1 capturas) |
+| **RF-03** Usuarios | — | — | — | — | TC-304, TC-981 | CI-COD-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 3 (10-movil, evidencias; 1 capturas) |
+| **RF-04** Procesos de negocio | — | — | — | — | TC-500, TC-501, TC-502, TC-503… | CI-COD-03, CI-TST-05 | v0.1.0 | — | 4 (10-movil, evidencias; 1 capturas) |
+| **RF-05** Reglas de negocio | vía R-10, R-01, R-19, R-02 | vía hijos | — | — | TC-1038, TC-1039, TC-1040, TC-1101… · 73 vía hijos (6) | CI-COD-01, CI-COD-02, CI-COD-03, CI-COD-07 | v0.1.0 | M-03 (No cumple)*, M-06 (Sin datos)*, M-11 (Cumple)*, M-12 (Cumple)*, M-13 (Cumple)*, M-14 (No cumple)* | 17 (04-especificacion, 00-arquitectura, 02-seguridad; 1 capturas) |
+| **RF-06** ★ Proceso crítico | R-01, R-02, R-03 · vía R-19, R-10 | R-01 Sí, R-02 Sí, R-03 Sí | vía hijos | 3 propiedades | TC-100, TC-115, TC-122, TC-050… · 52 vía hijos (22) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple), M-03 (No cumple)* | 19 (02-seguridad, 04-especificacion, 05-modelo-formal; 4 capturas) |
+| **RF-07** Trazabilidad | — | — | — | — | TC-922 | CI-TST-02 | v0.1.0 | M-07 (Cumple) | 1 (GUIA-INSTALACION.md) |
+| **RF-08** Validaciones | R-10 | R-10 Sí | — | — | TC-062, TC-063, TC-064, TC-065… | CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
+| **RF-09** Errores | R-12 | R-12 Sí | — | — | TC-060, TC-061, TC-965 | CI-COD-06, CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
+| **RF-10** ★ Auditoría | R-07 | R-07 Sí | — | — | TC-200, TC-201, TC-202, TC-203… (9) | CI-COD-02, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, GUIA-INSTALACION.md, evidencias) |
+| **RF-11** Consultas | — | — | — | — | TC-130, TC-997, TC-923, TC-1001… (5) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 4 (evidencias; 3 capturas) |
+| **RF-12** Reportes | — | — | — | — | TC-998, TC-1000, TC-921, TC-1001… (5) | CI-COD-07, CI-TST-02 | v0.1.0 | — | 3 (evidencias; 2 capturas) |
+| **RF-13** Notificaciones | — | — | — | — | TC-600, TC-065, TC-982 | CI-COD-03, CI-TST-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 4 (10-movil, evidencias; 2 capturas) |
+| **RF-14** Integración | R-17 | R-17 Sí | — | — | TC-1030, TC-1031, TC-1032, TC-1033… (8) | CI-COD-03, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 03-confiabilidad, 10-movil) |
+| **RF-15** Dispositivos de campo | R-08 | R-08 Sí | — | — | TC-1013, TC-1014, TC-1015, TC-1016… (21) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | sin tag (develop) | — | 3 (02-seguridad, dispositivos.md, guia-prueba-esp32.md) |
+| **RNF-01** Seguridad | R-13, R-14, R-20 | R-13 Sí, R-14 Parcial, R-20 Parcial | — | — | TC-064, TC-979, TC-1070, TC-1071… (9) | CI-COD-06, CI-TST-04, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 10-movil, evidencias) |
+| **RNF-02** Confidencialidad | R-11 | R-11 Sí | — | — | TC-1020, TC-975, TC-978 | CI-COD-06, CI-TST-05 | v0.2.0 | — | 2 (02-seguridad, 10-movil) |
+| **RNF-03** Integridad | R-07, R-10 | R-07 Sí, R-10 Sí | — | — | TC-202 | CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
+| **RNF-04** Disponibilidad | R-15, R-16 | R-15 Parcial, R-16 Sí | — | — | TC-1049, TC-1050, TC-1051, TC-1052… (11) | CI-CNF-02 | sin tag (develop) | M-01 (Sin datos), M-05 (No cumple), M-09 (Cumple) | 6 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
+| **RNF-05** Confiabilidad | — | — | — | — | TC-1114, TC-1089, TC-1090, TC-1091… (13) | CI-SIM-01, CI-TST-04, CI-TST-05 | v0.1.0 | M-02 (No cumple), M-03 (No cumple), M-04 (No cumple), M-05 (No cumple) | 3 (00-arquitectura, 03-confiabilidad, 06-cleanroom) |
+| **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (15) | CI-CNF-02, CI-COD-03, CI-TST-05 | sin tag (develop) | M-15 (No cumple) | 2 (02-seguridad, evaluacion-iso25010.md) |
+| **RNF-07** Usabilidad | — | — | — | — | TC-913 | CI-TST-02 | sin tag (develop) | — | 0 (—) |
+| **RNF-08** Compatibilidad web | — | — | — | — | TC-982, TC-921, TC-900 | CI-TST-02, CI-TST-03 | v0.1.0 | — | 4 (10-movil, evidencias; 2 capturas) |
+| **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (16) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-05 | v0.2.0 | — | 4 (10-movil, GUIA-INSTALACION.md, evidencias) |
+| **RNF-10** Mantenibilidad | — | — | — | — | TC-992, TC-993, TC-991, TC-1085… (17) | CI-COD-06, CI-COD-07, CI-TST-04, CI-TST-05 | sin tag (develop) | M-08 (Cumple), M-10 (Cumple) | 1 (00-arquitectura) |
+| **RNF-11** Trazabilidad | — | — | — | — | TC-1103, TC-1104, TC-1057, TC-1058… (23) | CI-TST-04 | sin tag (develop) | M-07 (Cumple) | 1 (05-modelo-formal) |
+| **RNF-12** Recuperación | R-03, R-16 | R-03 Sí, R-16 Sí | — | 3 propiedades | TC-120, TC-122, TC-055, TC-033… (9) | CI-CNF-02, CI-COD-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-09 (Cumple) | 8 (02-seguridad, 03-confiabilidad, 04-especificacion) |
+| **RNF-13** Evidencia | — | — | — | — | TC-1097, TC-1053, TC-1054, TC-1055… (9) | CI-TST-04 | sin tag (develop) | — | 1 (05-modelo-formal) |
+| **RN-01** La apertura de una compuerta es un ente… | R-10 | R-10 Sí | — | — | TC-001, TC-062 | CI-COD-01, CI-TST-05 | v0.1.0 | — | 6 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-02** ★ Una apertura objetivo mayor a 40 % exig… | R-01, R-19 | R-01 Sí, R-19 Sí | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 2 propiedades | TC-1158, TC-1159, TC-1162, TC-1163… (27) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 10 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-03** ★ Solo una maniobra activa por compuerta | R-10 | R-10 Sí | OP-1; INV-02 | 1 propiedades | TC-114, TC-054 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 7 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-04** Una maniobra no puede variar la apertur… | R-02 | R-02 Sí | OP-1; INV-08 | 2 propiedades | TC-1158, TC-1167, TC-1146, TC-1149… (8) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-14 (No cumple) | 8 (00-arquitectura, 02-seguridad, 04-especificacion) |
+| **RN-05** ★ Para autorizar se requiere una simulaci… | R-02 | R-02 Sí | OP-3; INV-05 | 2 propiedades | TC-1161, TC-1151, TC-021, TC-022… (8) | CI-COD-01, CI-COD-03, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple), M-14 (No cumple) | 11 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
+| **RN-06** ★ Quien solicita una maniobra no puede au… | R-02 | R-02 Sí | OP-3, OP-8; INV-04 | 2 propiedades | TC-1160, TC-113, TC-117, TC-1188… (10) | CI-COD-01, CI-COD-07, CI-ESP-01, CI-MOD-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 13 (00-arquitectura, 02-seguridad, 04-especificacion; 1 capturas) |
+| **RN-07** Las lecturas de sensores en FALLA o MAN… | R-09 | R-09 Sí | — | — | TC-411, TC-412, TC-413 | CI-COD-03, CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
+| **RN-08** ★ Toda transición de una maniobra se audi… | R-07 | R-07 Sí | — | — | TC-1154, TC-1158, TC-100 | CI-COD-01, CI-COD-02, CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
+| **RN-09** Lectura fuera del rango físico del sens… | R-09 | R-09 Sí | — | — | TC-400, TC-999 | CI-COD-03, CI-COD-07, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 04-especificacion, guia-prueba-esp32.md) |
+| **RN-10** Una alerta de evacuación se confirma so… | — | — | — | — | TC-600, TC-601 | CI-COD-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 2 (02-seguridad, 04-especificacion) |
+| **RN-11** Cinco intentos de login fallidos bloque… | R-04 | R-04 Sí | — | — | TC-1184, TC-312, TC-1172, TC-300… (8) | CI-COD-02, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 04-especificacion, evaluacion-iso25010.md) |
+| **RN-12** Un usuario no puede cambiar su propio r… | R-06 | R-06 Sí | — | — | TC-1186, TC-303 | CI-COD-02, CI-TST-05 | v0.1.0 | — | 1 (02-seguridad) |
+| **RN-13** Una compuerta FUERA_SERVICIO no admite… | — | — | OP-1, OP-4; INV-09 | 1 propiedades | TC-016 | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-13 (Cumple) | 5 (00-arquitectura, 04-especificacion, 05-modelo-formal) |
+| **RN-14** ★ Sin ACK del actuador en N segundos la m… | R-03 | R-03 Sí | OP-5, OP-6, OP-7; INV-03, INV-06, INV-07 | 3 propiedades | TC-120, TC-121, TC-032, TC-033… (5) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 10 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
+| **REQ-C01** Límite de apertura sin evacuación | R-01, R-19 | R-01 Sí, R-19 Sí | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 5 propiedades | TC-1165, TC-110, TC-011, TC-800… (27) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 11 (02-seguridad, 04-especificacion, 05-modelo-formal) |
+| **REQ-C02** Implementado (incidente posterior a LB-… | R-19 | R-19 Sí | — | 3 propiedades | TC-1154, TC-1155, TC-1156, TC-1157… (31) | CI-COD-01, CI-MOD-01, CI-MOD-02, CI-TST-04 | sin tag (develop) | — | 7 (02-seguridad, 04-especificacion, 05-modelo-formal) |
+
+## Huecos de trazabilidad
+
+Se exigen todas las columnas a los requisitos formalizados (RF-06, RN-02, RN-03, RN-05, RN-06, RN-14, REQ-C01) y todas menos Especificación y Modelo a los demás críticos. Resultado: **0 huecos sin declarar** y **12 declarados**.
+
+| Requisito | Columna | Tipo | Razón |
+|---|---|---|---|
+| RF-01 | Métrica | Declarado | Sin métrica cuantitativa en el catálogo: la evidencia de seguridad es cualitativa (pruebas y matriz de riesgos), según el perfil de calidad de docs/09-metricas, sección 6 |
+| RF-01 | Especificación | Declarado | No formalizado: la Fase 4 pide al menos 3 requisitos críticos y se formalizaron los de la maniobra (RF-06) |
+| RF-01 | Modelo | Declarado | Idem: el modelo formal es del proceso de maniobra |
+| RF-02 | Métrica | Declarado | Sin métrica cuantitativa en el catálogo: la evidencia de seguridad es cualitativa (pruebas y matriz de riesgos), según el perfil de calidad de docs/09-metricas, sección 6 |
+| RF-02 | Especificación | Declarado | No formalizado (ver RF-01) |
+| RF-02 | Modelo | Declarado | No formalizado (ver RF-01) |
+| RF-10 | Métrica | Declarado | Sin métrica cuantitativa en el catálogo: la evidencia de seguridad es cualitativa (pruebas y matriz de riesgos), según el perfil de calidad de docs/09-metricas, sección 6 |
+| RF-10 | Especificación | Declarado | No formalizado (ver RF-01) |
+| RF-10 | Modelo | Declarado | No formalizado (ver RF-01) |
+| RN-08 | Métrica | Declarado | Sin métrica cuantitativa en el catálogo: la evidencia de seguridad es cualitativa (pruebas y matriz de riesgos), según el perfil de calidad de docs/09-metricas, sección 6 |
+| RN-08 | Especificación | Declarado | No formalizado (ver RF-01) |
+| RN-08 | Modelo | Declarado | No formalizado (ver RF-01) |
+
+## Contradicciones entre artefactos
+
+Ninguna detectada por las comprobaciones: (1) un requisito vigente sin prueba, (2) un requisito diferido con pruebas, (3) especificación sin modelo y (4) control marcado como implementado sin evidencia.
+
+Riesgos con control **No implementado** (coherentes con los requisitos diferidos): ninguno.
+
+## Resumen
+
+- Requisitos en la matriz: **44** (críticos: 10; diferidos: 0).
+- Con al menos una prueba (propia o vía hijos): **44**.
+- Con riesgo asociado: **29**; con métrica: **19**; con versión en un tag: **36**.
+- Huecos sin declarar en requisitos críticos: **0**.
+

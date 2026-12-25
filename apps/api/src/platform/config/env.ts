@@ -15,6 +15,8 @@ const EnvSchema = z.object({
     .refine((v) => origenesPermitidos(v).length > 0 && origenesPermitidos(v).every(esOrigenValida), 'WEB_ORIGIN debe ser uno o varios orígenes http(s) exactos separados por coma, p. ej. http://localhost:4200,https://localhost'),
   DATABASE_URL: z.string().startsWith('postgresql://'),
   JWT_ACCESS_SECRET: z.string().min(32, 'JWT_ACCESS_SECRET debe tener al menos 32 caracteres'),
+  /** RFC-001: clave para cifrar los secretos TOTP. Si falta se deriva de JWT_ACCESS_SECRET (rotar el JWT obligaría a re-enrolar). */
+  MFA_CLAVE_CIFRADO: z.string().min(32, 'MFA_CLAVE_CIFRADO debe tener al menos 32 caracteres').optional(),
   JWT_ACCESS_TTL_SECONDS: z.coerce.number().int().min(60).max(3600).default(900),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).max(30).default(7),
   LOGIN_MAX_INTENTOS: z.coerce.number().int().min(3).max(10).default(5),

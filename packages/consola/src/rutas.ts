@@ -25,6 +25,7 @@ export const rutasConsola: Routes = [
   { path: 'alertas', canActivate: [exigirPermiso('ALERTA_VER')], loadComponent: () => import('./features/alertas/alertas.page').then((m) => m.AlertasPage), title: 'Alertas · AquaDam' },
   { path: 'indicadores', canActivate: [exigirPermiso('INDICADORES_VER')], loadComponent: () => import('./features/indicadores/indicadores.page').then((m) => m.IndicadoresPage), title: 'Indicadores · AquaDam' },
   { path: 'usuarios', canActivate: [exigirPermiso('USUARIOS_GESTIONAR')], loadComponent: () => import('./features/usuarios/usuarios.page').then((m) => m.UsuariosPage), title: 'Usuarios · AquaDam' },
+  { path: 'seguridad', canActivate: [exigirPermiso('TABLERO_VER')], loadComponent: () => import('./features/seguridad/seguridad.page').then((m) => m.SeguridadPage), title: 'Seguridad · AquaDam' },
   { path: 'auditoria', canActivate: [exigirPermiso('AUDITORIA_VER')], loadComponent: () => import('./features/auditoria/auditoria.page').then((m) => m.AuditoriaPage), title: 'Auditoría · AquaDam' },
   { path: 'sin-permiso', loadComponent: () => import('./features/sin-permiso.page').then((m) => m.SinPermisoPage), title: 'Sin permiso · AquaDam' },
 ];
@@ -58,5 +59,6 @@ export const MENU_CONSOLA: readonly EntradaMenu[] = [
   { ruta: '/consola/alertas', texto: 'Alertas y evacuación', icono: 'alerta', permiso: 'ALERTA_VER', req: 'RF-13' },
   { ruta: '/consola/indicadores', texto: 'Indicadores', icono: 'indicadores', permiso: 'INDICADORES_VER', req: 'RF-12' },
   { ruta: '/consola/usuarios', texto: 'Usuarios', icono: 'usuarios', permiso: 'USUARIOS_GESTIONAR', req: 'RF-03' },
+  { ruta: '/consola/seguridad', texto: 'Seguridad de la cuenta', icono: 'usuarios', permiso: 'TABLERO_VER', req: 'RFC-001' },
   { ruta: '/consola/auditoria', texto: 'Auditoría', icono: 'auditoria', permiso: 'AUDITORIA_VER', req: 'RF-10' },
 ];

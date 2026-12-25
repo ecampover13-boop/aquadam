@@ -8,13 +8,14 @@ import { cargarCompuerta, datosAuditoria, publicar, type GateControlDeps } from 
 
 /**
  * P2-1 Solicitar maniobra.
- * @req RF-06 @req RN-02 @req RN-03 @req RN-04 @req RN-08 @req RN-13
+ * @req RF-06 @req RN-02 @req RN-03 @req RN-04 @req RN-08 @req RN-13 @req REQ-C02
  */
 export class SolicitarManiobraService implements SolicitarManiobra {
   constructor(private readonly d: GateControlDeps) {}
 
   async ejecutar(cmd: SolicitarManiobraCmd, actor: Actor): Promise<Maniobra> {
     exigirPermiso(actor, 'MANIOBRA_SOLICITAR');
+    await this.d.mfa.exigirVerificado(actor); // RFC-001
 
     // Idempotencia: un reintento de red con la misma clave devuelve la misma maniobra, no crea otra.
     const previa = await this.d.maniobras.porIdempotencyKey(cmd.idempotencyKey);
@@ -30,6 +31,12 @@ export class SolicitarManiobraService implements SolicitarManiobra {
       }
 
       const evacuacionConfirmada = await this.d.evacuacion.confirmadaAguasAbajo(compuerta.embalseId);
+      // REQ-C02: una maniobra de emergencia exige una emergencia vigente en el embalse de la compuerta.
+      const ahora = this.d.clock.now();
+      const emergencia = cmd.emergencia ? await this.d.emergencias.vigenteDelEmbalse(compuerta.embalseId, ahora) : null;
+      if (cmd.emergencia && !emergencia) {
+        throw new DomainError('EMERGENCIA_NO_VIGENTE', 'No hay una emergencia vigente en el embalse de la compuerta', { embalseId: compuerta.embalseId });
+      }
       const m = Maniobra.solicitar({
         id: this.d.ids.uuid(),
         compuerta,
@@ -37,7 +44,8 @@ export class SolicitarManiobraService implements SolicitarManiobra {
         justificacion: cmd.justificacion,
         idempotencyKey: cmd.idempotencyKey,
         solicitante: actor,
-        contexto: { evacuacionConfirmada, ahora: this.d.clock.now() },
+        contexto: { evacuacionConfirmada, emergenciaVigente: !!emergencia, ahora },
+        emergencia: emergencia ? { id: emergencia.id } : null,
       });
 
       await this.d.maniobras.guardar(m);
@@ -46,7 +54,7 @@ export class SolicitarManiobraService implements SolicitarManiobra {
         entidad: 'Maniobra',
         entidadId: m.id,
         resultado: 'OK',
-        detalle: { ...datosAuditoria(m), evacuacionConfirmada, justificacion: cmd.justificacion },
+        detalle: { ...datosAuditoria(m), evacuacionConfirmada, emergencia: !!emergencia, justificacion: cmd.justificacion },
       });
       return m;
     });

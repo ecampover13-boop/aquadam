@@ -16,6 +16,16 @@ export const LoginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof LoginSchema>;
 
+/** RFC-001: código TOTP de 6 dígitos o código de recuperación (XXXX-XXXX). */
+export const CodigoMfaSchema = z.object({
+  codigo: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^(\d{6}|[0-9A-F]{4}-[0-9A-F]{4})$/, 'Ingrese los 6 dígitos de su aplicación o un código de recuperación'),
+});
+export type CodigoMfaInput = z.infer<typeof CodigoMfaSchema>;
+
 /** Política de contraseñas: mínimo 12, mayúscula, minúscula, dígito. */
 export const PasswordSchema = z
   .string()
@@ -50,8 +60,14 @@ export const SolicitarManiobraSchema = z.object({
   aperturaObjetivoPct: AperturaSchema,
   justificacion: texto(10, 500),
   idempotencyKey: z.string().uuid(),
+  /** REQ-C02: maniobra de emergencia (exige una emergencia vigente en el embalse y una apertura mayor a 40 %). */
+  emergencia: z.boolean().optional(),
 });
 export type SolicitarManiobraInput = z.infer<typeof SolicitarManiobraSchema>;
+
+// REQ-C02 (D-2): quién declara y cómo
+export const DeclararEmergenciaSchema = z.object({ embalseId: uuid, justificacion: texto(20, 500) });
+export type DeclararEmergenciaInput = z.infer<typeof DeclararEmergenciaSchema>;
 
 export const MotivoSchema = z.object({ motivo: texto(10, 500) });
 export type MotivoInput = z.infer<typeof MotivoSchema>;

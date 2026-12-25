@@ -30,12 +30,37 @@ export const MENSAJES_ERROR = {
   EMAIL_YA_REGISTRADO: { http: 409, mensaje: 'Ya existe un usuario con ese correo.' },
   AUTOGESTION_NO_PERMITIDA: { http: 403, mensaje: 'No puede cambiar su propio rol ni su propio estado.' },
 
+  // MFA (RFC-001)
+  MFA_REQUERIDO: {
+    http: 403,
+    mensaje: 'Esta operación crítica exige verificación en dos pasos y su cuenta aún no la tiene activa. Actívela en Seguridad de la cuenta.',
+  },
+  MFA_NO_VERIFICADA: {
+    http: 403,
+    mensaje: 'Esta operación crítica exige un código de verificación reciente. Ingrese el código de su aplicación autenticadora.',
+  },
+  MFA_CODIGO_INVALIDO: { http: 422, mensaje: 'El código de verificación no es válido o ya se usó. Espere al código siguiente.' },
+  MFA_BLOQUEADO: { http: 429, mensaje: 'Demasiados códigos incorrectos. La verificación en dos pasos está bloqueada unos minutos.' },
+  MFA_YA_ACTIVO: { http: 409, mensaje: 'La verificación en dos pasos ya está activa en esta cuenta.' },
+
   // Compuertas y maniobras (RF-06, RN-01..RN-06, RN-13, RN-14)
   APERTURA_FUERA_DE_RANGO: { http: 422, mensaje: 'La apertura debe ser un número entero entre 0 y 100 %.' },
   APERTURA_EXCEDE_LIMITE_SIN_EVACUACION: {
     http: 422,
     mensaje:
       'No se puede superar el 40 % de apertura sin una evacuación confirmada aguas abajo. Confirme la evacuación o reduzca la apertura.',
+  },
+  EMERGENCIA_NO_VIGENTE: {
+    http: 409,
+    mensaje: 'La emergencia no está declarada, fue levantada o ya caducó. Una maniobra de emergencia necesita una emergencia vigente.',
+  },
+  APERTURA_EXCEDE_TOPE_EMERGENCIA: {
+    http: 422,
+    mensaje: 'Aun en una emergencia declarada no se puede superar el 80 % de apertura sin una evacuación confirmada.',
+  },
+  EMERGENCIA_YA_ACTIVA: {
+    http: 409,
+    mensaje: 'Ese embalse ya tiene una emergencia vigente. Levántela antes de declarar otra.',
   },
   PASO_MAXIMO_EXCEDIDO: {
     http: 422,

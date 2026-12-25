@@ -35,6 +35,8 @@ import type {
   SemaforoPublicoDto,
   SensorDto,
   SerieDto,
+  MfaEnrolamientoDto,
+  MfaEstadoDto,
   SesionDto,
   SimulacionDto,
   SolicitarManiobraInput,
@@ -48,6 +50,14 @@ export abstract class AuthPort {
   /** Renueva la sesión con el refresh token (cookie httpOnly que el cliente no puede leer). */
   abstract refrescar(): Promise<SesionDto>;
   abstract logout(): Promise<void>;
+}
+
+/** Verificación en dos pasos de la cuenta (RFC-001). */
+export abstract class MfaPort {
+  abstract estado(): Promise<MfaEstadoDto>;
+  abstract enrolar(): Promise<MfaEnrolamientoDto>;
+  abstract confirmar(codigo: string): Promise<void>;
+  abstract verificar(codigo: string): Promise<{ verificadoHasta: string }>;
 }
 
 export abstract class PublicoPort {

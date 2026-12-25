@@ -4,6 +4,7 @@
  */
 import type { Actor } from '../../../../shared-kernel/domain/actor';
 import type { Maniobra } from '../../domain/model/maniobra';
+import type { EmergenciaEstructural } from '../../domain/model/emergencia';
 import type { CompuertaVista, FiltroManiobrasVista, ManiobraVista, ResultadoSimulacion } from './out';
 
 export interface SolicitarManiobraCmd {
@@ -11,6 +12,8 @@ export interface SolicitarManiobraCmd {
   aperturaObjetivoPct: number;
   justificacion: string;
   idempotencyKey: string;
+  /** REQ-C02 */
+  emergencia?: boolean;
 }
 
 export interface ConfirmarEjecucionCmd {
@@ -47,6 +50,16 @@ export interface ConfirmarAperturaManual {
 export interface CerrarManiobra {
   ejecutar(maniobraId: string, accion: 'RECHAZAR' | 'CANCELAR', motivo: string, actor: Actor): Promise<Maniobra>;
 }
+/** REQ-C02 */
+export interface DeclararEmergencia {
+  ejecutar(cmd: { embalseId: string; justificacion: string }, actor: Actor): Promise<EmergenciaEstructural>;
+}
+export interface LevantarEmergencia {
+  ejecutar(emergenciaId: string, motivo: string, actor: Actor): Promise<EmergenciaEstructural>;
+}
+export interface ConsultarEmergencia {
+  vigenteDelEmbalse(embalseId: string, actor: Actor): Promise<EmergenciaEstructural | null>;
+}
 export interface VigilarManiobras {
   ejecutar(): Promise<{ revisadas: number; pasadasAManual: string[] }>;
 }
@@ -67,6 +80,9 @@ export const EJECUTAR_MANIOBRA = Symbol('EjecutarManiobra');
 export const CONFIRMAR_EJECUCION = Symbol('ConfirmarEjecucion');
 export const CONFIRMAR_APERTURA_MANUAL = Symbol('ConfirmarAperturaManual');
 export const CERRAR_MANIOBRA = Symbol('CerrarManiobra');
+export const DECLARAR_EMERGENCIA = Symbol('DeclararEmergencia');
+export const LEVANTAR_EMERGENCIA = Symbol('LevantarEmergencia');
+export const CONSULTAR_EMERGENCIA = Symbol('ConsultarEmergencia');
 export const VIGILAR_MANIOBRAS = Symbol('VigilarManiobras');
 export const CONSULTAR_MANIOBRAS = Symbol('ConsultarManiobras');
 export const CONSULTAR_COMPUERTAS = Symbol('ConsultarCompuertas');
