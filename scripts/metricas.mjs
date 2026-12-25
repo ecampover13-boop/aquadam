@@ -23,21 +23,21 @@ const json = (r) => JSON.parse(leer(r));
  * `noDegradar`: el RFC-001 (MFA) no puede empeorarla.
  */
 export const CATALOGO = [
-  { id: 'M-01', nombre: 'Disponibilidad de la API crítica', unidad: '%', sentido: 'max', umbral: 99.5, naturaleza: 'real', tolerancia: 0.1, noDegradar: true },
-  { id: 'M-02', nombre: 'MTTF observado de sensores (el menor)', unidad: 'h', sentido: 'max', umbral: 48, naturaleza: 'simulada', tolerancia: 0, noDegradar: false },
-  { id: 'M-03', nombre: 'Tasa de apertura manual del canal remoto', unidad: '%', sentido: 'min', umbral: 10, naturaleza: 'simulada', tolerancia: 1, noDegradar: true },
-  { id: 'M-04', nombre: 'MTTR observado de sensores (el mayor)', unidad: 'min', sentido: 'min', umbral: 60, naturaleza: 'simulada', tolerancia: 0, noDegradar: false },
-  { id: 'M-05', nombre: 'Disponibilidad de la función de nivel (peor embalse, media de 30 réplicas)', unidad: '%', sentido: 'max', umbral: 99.5, naturaleza: 'simulada', tolerancia: 0.05, noDegradar: false },
-  { id: 'M-06', nombre: 'Tiempo hasta confirmar una evacuación (percentil 95)', unidad: 'min', sentido: 'min', umbral: 45, naturaleza: 'real', tolerancia: 2, noDegradar: true },
-  { id: 'M-07', nombre: 'Requisitos críticos con prueba (TRAZADO)', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
-  { id: 'M-08', nombre: 'Violaciones de la arquitectura hexagonal', unidad: 'n.º', sentido: 'min', umbral: 0, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
-  { id: 'M-09', nombre: 'MTTR de los servicios tras un reinicio (la peor media)', unidad: 's', sentido: 'min', umbral: 30, naturaleza: 'real', tolerancia: 2, noDegradar: true },
-  { id: 'M-10', nombre: 'Cobertura de dominio y aplicación (la menor de líneas, ramas y funciones)', unidad: '%', sentido: 'max', umbral: 85, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: false },
-  { id: 'M-11', nombre: 'Defectos inyectados que las pruebas detectan', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
-  { id: 'M-12', nombre: 'Confiabilidad certificada por corrida de uso (95 % de confianza)', unidad: 'prob.', sentido: 'max', umbral: 0.9999, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
-  { id: 'M-13', nombre: 'Verificaciones del modelo formal con el resultado esperado', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
-  { id: 'M-14', nombre: 'Hallazgos de especificación sin decisión', unidad: 'n.º', sentido: 'min', umbral: 0, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: false },
-  { id: 'M-15', nombre: 'Latencia p95 del semáforo público con 200 usuarios simultáneos', unidad: 'ms', sentido: 'min', umbral: 300, naturaleza: 'real', tolerancia: 50, noDegradar: false },
+  { id: 'M-01', requisitos: ['RNF-04'], nombre: 'Disponibilidad de la API crítica', unidad: '%', sentido: 'max', umbral: 99.5, naturaleza: 'real', tolerancia: 0.1, noDegradar: true },
+  { id: 'M-02', requisitos: ['RNF-05'], nombre: 'MTTF observado de sensores (el menor)', unidad: 'h', sentido: 'max', umbral: 48, naturaleza: 'simulada', tolerancia: 0, noDegradar: false },
+  { id: 'M-03', requisitos: ['RN-14', 'RNF-12', 'RNF-05'], nombre: 'Tasa de apertura manual del canal remoto', unidad: '%', sentido: 'min', umbral: 10, naturaleza: 'simulada', tolerancia: 1, noDegradar: true },
+  { id: 'M-04', requisitos: ['RNF-05'], nombre: 'MTTR observado de sensores (el mayor)', unidad: 'min', sentido: 'min', umbral: 60, naturaleza: 'simulada', tolerancia: 0, noDegradar: false },
+  { id: 'M-05', requisitos: ['RNF-04', 'RNF-05'], nombre: 'Disponibilidad de la función de nivel (peor embalse, media de 30 réplicas)', unidad: '%', sentido: 'max', umbral: 99.5, naturaleza: 'simulada', tolerancia: 0.05, noDegradar: false },
+  { id: 'M-06', requisitos: ['RN-10', 'RF-13'], nombre: 'Tiempo hasta confirmar una evacuación (percentil 95)', unidad: 'min', sentido: 'min', umbral: 45, naturaleza: 'real', tolerancia: 2, noDegradar: true },
+  { id: 'M-07', requisitos: ['RNF-11', 'RF-07'], nombre: 'Requisitos críticos con prueba (TRAZADO)', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
+  { id: 'M-08', requisitos: ['RNF-10'], nombre: 'Violaciones de la arquitectura hexagonal', unidad: 'n.º', sentido: 'min', umbral: 0, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
+  { id: 'M-09', requisitos: ['RNF-12', 'RNF-04'], nombre: 'MTTR de los servicios tras un reinicio (la peor media)', unidad: 's', sentido: 'min', umbral: 30, naturaleza: 'real', tolerancia: 2, noDegradar: true },
+  { id: 'M-10', requisitos: ['RNF-10'], nombre: 'Cobertura de dominio y aplicación (la menor de líneas, ramas y funciones)', unidad: '%', sentido: 'max', umbral: 85, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: false },
+  { id: 'M-11', requisitos: ['RF-06', 'RN-02', 'RN-04', 'RN-05', 'RN-06', 'RN-14'], nombre: 'Defectos inyectados que las pruebas detectan', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
+  { id: 'M-12', requisitos: ['RF-06', 'RN-02', 'RN-04', 'RN-05', 'RN-06', 'RN-14'], nombre: 'Confiabilidad certificada por corrida de uso (95 % de confianza)', unidad: 'prob.', sentido: 'max', umbral: 0.9999, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
+  { id: 'M-13', requisitos: ['RF-06', 'RN-02', 'RN-03', 'RN-05', 'RN-06', 'RN-13', 'RN-14'], nombre: 'Verificaciones del modelo formal con el resultado esperado', unidad: '%', sentido: 'max', umbral: 100, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: true },
+  { id: 'M-14', requisitos: ['RF-06', 'RN-04', 'RN-05'], nombre: 'Hallazgos de especificación sin decisión', unidad: 'n.º', sentido: 'min', umbral: 0, naturaleza: 'derivada del repositorio', tolerancia: 0, noDegradar: false },
+  { id: 'M-15', requisitos: ['RNF-06'], nombre: 'Latencia p95 del semáforo público con 200 usuarios simultáneos', unidad: 'ms', sentido: 'min', umbral: 300, naturaleza: 'real', tolerancia: 50, noDegradar: false },
 ];
 
 export function estadoDe(m, valor) {

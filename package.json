@@ -38,6 +38,8 @@
     "cleanroom:certificar": "pnpm --filter @aquadam/api cleanroom:certificar",
     "metricas:calcular": "node scripts/metricas.mjs calcular",
     "metricas:comparar": "node scripts/metricas.mjs comparar",
+    "matriz:maestra": "node scripts/matriz-maestra.mjs",
+    "matriz:maestra:verificar": "node scripts/matriz-maestra.mjs --verificar",
     "scm:auditar": "node scripts/scm.mjs auditar",
     "scm:manifiesto": "node scripts/scm.mjs manifiesto",
     "scm:escenario": "node scripts/escenario-integracion.mjs --salida docs/07-scm/evidencias/escenario-integracion.txt",

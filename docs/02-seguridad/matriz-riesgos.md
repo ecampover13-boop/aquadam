@@ -61,6 +61,33 @@ Columna «Control implementado»: **Sí**, **Parcial** o **No**.
 | R-19 | A-01, A-02 | Emergencia estructural que exige abrir más de 40 % sin evacuar | RN-02 no permite excepción | Dilema: cumplir la regla o proteger la presa | 2×5 | Alto | Apertura de emergencia al 80 % (REQ-C02) con modelo que muestre qué invariantes cambian | No | Diferido: es el incidente obligatorio posterior a LB-1 |
 | R-20 | A-10, A-05 | Interceptación en tránsito | HTTP sin cifrar entre el cliente y el servidor | Robo de tokens | 3×4 | Alto | HTTPS en el túnel público; cookie `Secure` fuera de desarrollo | Parcial | Depende del túnel (Tailscale Funnel/Cloudflare). El APK de depuración permite tráfico HTTP (aviso SonarCloud `xml:S5332`) |
 
+### 3.1 Vínculo riesgo → requisitos
+
+Para que la matriz maestra (`docs/10-matriz/`) enlace cada requisito con sus riesgos sin adivinar por texto, cada riesgo declara aquí los requisitos que protege o que lo controlan. Un requisito puede estar en varios riesgos.
+
+| Riesgo | Requisitos relacionados |
+|---|---|
+| R-01 | REQ-C01, RN-02, RF-06 |
+| R-02 | RN-04, RN-05, RN-06, RF-06 |
+| R-03 | RN-14, RNF-12, RF-06 |
+| R-04 | RF-01, RN-11 |
+| R-05 | RF-01 |
+| R-06 | RF-02, RN-12 |
+| R-07 | RF-10, RN-08, RNF-03 |
+| R-08 | RF-15 |
+| R-09 | RN-07, RN-09 |
+| R-10 | RN-01, RN-03, RNF-03, RF-08 |
+| R-11 | RNF-02 |
+| R-12 | RF-09 |
+| R-13 | RNF-01 |
+| R-14 | RNF-01 |
+| R-15 | RNF-06, RNF-04 |
+| R-16 | RNF-04, RNF-12 |
+| R-17 | RF-14 |
+| R-18 | RF-01, RF-02 |
+| R-19 | REQ-C02, RN-02 |
+| R-20 | RNF-01 |
+
 ## 4. Prioridad y suficiencia (justificación técnica)
 
 **Por qué estos riesgos van primero.** El criterio es la seguridad de las personas: los riesgos con impacto 5 sobre A-01/A-02/A-03
