@@ -11,12 +11,14 @@ import {
 import { PERMISOS_POR_ROL } from '../../../../../../packages/contracts/src/permisos';
 import { AperturaPct } from '../domain/model/apertura-pct';
 import { Compuerta, type CompuertaProps } from '../domain/model/compuerta';
+import { EmergenciaEstructural, type EmergenciaProps } from '../domain/model/emergencia';
 import { Maniobra, type ManiobraProps } from '../domain/model/maniobra';
 import { ESTADOS_ACTIVOS } from '../domain/model/maniobra-estado';
 import type {
   CompuertaActuatorPort,
   CompuertaRepository,
   CompuertaVista,
+  EmergenciaRepository,
   EvacuacionStatusPort,
   FiltroManiobrasVista,
   ManiobraRepository,
@@ -137,6 +139,35 @@ export class CompuertasEnMemoria implements CompuertaRepository, Transaccional {
   }
 }
 
+/** REQ-C02: emergencias en memoria (guarda snapshots, con bloqueo optimista como el real). */
+export class EmergenciasEnMemoria implements EmergenciaRepository, Transaccional {
+  filas = new Map<string, { props: EmergenciaProps; version: number }>();
+
+  private hidratar(f: { props: EmergenciaProps; version: number }) {
+    return EmergenciaEstructural.reconstituir({ ...f.props, version: f.version });
+  }
+  async porId(id: string) {
+    const f = this.filas.get(id);
+    return f ? this.hidratar(f) : null;
+  }
+  async vigenteDelEmbalse(embalseId: string, ahora: Date) {
+    const f = [...this.filas.values()].find((x) => x.props.embalseId === embalseId && x.props.levantadaEn === null && x.props.caducaEn > ahora);
+    return f ? this.hidratar(f) : null;
+  }
+  async guardar(e: EmergenciaEstructural) {
+    const actual = this.filas.get(e.id);
+    if (actual && actual.version !== e.version) throw new DomainError('CONFLICTO_CONCURRENCIA', 'versión desactualizada');
+    this.filas.set(e.id, { props: { ...e.snapshot() }, version: (actual?.version ?? -1) + 1 });
+    if (actual) e.versionPersistida();
+  }
+  tomarFoto() {
+    return new Map([...this.filas].map(([k, v]) => [k, { props: { ...v.props }, version: v.version }]));
+  }
+  restaurar(foto: unknown) {
+    this.filas = foto as typeof this.filas;
+  }
+}
+
 export class ActuadorFalso implements CompuertaActuatorPort {
   ordenes: { maniobraId: string; aperturaPct: number }[] = [];
   falla = false;
@@ -170,13 +201,15 @@ export const ACTUADOR = actor('dispositivo', 'SISTEMA', ['MANIOBRA_ACK']);
 export function escenario(aperturaInicial = 30) {
   const maniobras = new ManiobrasEnMemoria();
   const compuertas = new CompuertasEnMemoria();
+  const emergencias = new EmergenciasEnMemoria();
   const audit = new AuditoriaEnMemoria();
   const uow = new UoWEnMemoria();
-  uow.registrar(maniobras, compuertas, audit);
+  uow.registrar(maniobras, compuertas, emergencias, audit);
   compuertas.agregar({ id: 'cmp-1', aperturaPct: aperturaInicial });
   const deps: GateControlDeps = {
     maniobras,
     compuertas,
+    emergencias,
     actuador: new ActuadorFalso(),
     evacuacion: new EvacuacionFalsa(),
     simulacion: new SimulacionFalsa(),
@@ -191,6 +224,7 @@ export function escenario(aperturaInicial = 30) {
     deps,
     maniobras,
     compuertas,
+    emergencias,
     audit,
     uow,
     actuador: deps.actuador as ActuadorFalso,
