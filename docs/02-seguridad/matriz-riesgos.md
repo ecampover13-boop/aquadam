@@ -84,7 +84,7 @@ Para que la matriz maestra (`docs/10-matriz/`) enlace cada requisito con sus rie
 | R-15 | RNF-06, RNF-04 |
 | R-16 | RNF-04, RNF-12 |
 | R-17 | RF-14 |
-| R-18 | RF-01, RF-02 |
+| R-18 | RF-01, RF-02, RFC-001 |
 | R-19 | REQ-C02, RN-02 |
 | R-20 | RNF-01 |
 
