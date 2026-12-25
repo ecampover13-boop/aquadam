@@ -2,7 +2,7 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-13 (`feature/RNF-10-servidor-configurable`).
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/LB1-cierre-evidencia`).
 
 ## Versiones con tag (las crea solo el responsable)
 
@@ -34,6 +34,8 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-13 (`feature/
 | Mediciones RNF | RNF-04 monitor de disponibilidad (`pnpm disponibilidad`), RNF-05 MTTF/MTTR/MTBF (`pnpm confiabilidad`), RNF-06 carga (`pnpm carga`), RNF-07 maniobra de 4 pasos < 90 s (TC-913). **RNF-06 medido en laptop (generador y servidor en la misma máquina, Docker Desktop)**: semáforo público con 200 VU, 0 % de errores, p95 entre 330 y 480 ms (50 VU: 131 ms) → **no cumple 300 ms de forma estable**; hay que repetirlo con el generador en otra máquina o en el servidor definitivo. Se corrigió lo que lo impedía: límites de tasa por ruta (`RATE_LIMIT_POR_MIN`), caché de 3 s del estado de embalses y `TRUST_PROXY_SALTOS`. Probado y descartado: no registrar en el log cada visita al semáforo (p95 307–475 ms, mejora pequeña e inestable). La ingesta (p95 < 200 ms) no se midió. **Pendiente de medir**: 30 días de disponibilidad y SUS ≥ 70 con personas | scripts en `infra/` |
 
 **Calidad ISO 25010 (2026-12-24):** informe y plan en `docs/evaluacion-iso25010.md`. Aplicado: auditoría de dependencias en CI, reinicio automático de BD, healthcheck de la API, respaldos verificables (`pnpm respaldo`, `docs/respaldo-bd.md`), contenedores sin root, `--ignore-scripts`, ESLint en la API (`pnpm lint`) y cobertura con umbral 85 % (`pnpm cobertura`), ambos dentro de `pnpm verificar` y del CI. Pendiente: cabeceras de seguridad y gzip en nginx, pruebas de accesibilidad (axe), hallazgos menores de SonarCloud (Android cleartext/backup, regex, `Number.NaN`).
+
+**Expediente de evidencia de la línea base LB-1 (2026-12-24, en `develop`):** matriz de riesgos (`docs/02-seguridad`), informe de confiabilidad (`03`), especificación formal (`04`), modelo TLA+ con TLC (`05`, `pnpm modelo:verificar`), Cleanroom (`06`), gestión de configuración y escenario de integración (`07`, `pnpm scm:auditar`), métricas (`09`, `pnpm metricas:calcular`) y matriz maestra de 10 columnas (`10-matriz`, `pnpm matriz:maestra:verificar`). `pnpm verificar` completo: 14 de 14 suites en verde (dominio 124, herramientas 72, web 26, móvil 15, e2e web 35, e2e móvil 4; cobertura 92.59 % líneas). **Falta para cerrar LB-1** (lo hace el responsable): fusionar `develop` a `main` y crear el tag `v1.0.0`. Decisiones abiertas: H-05 (idempotencia, M-14) y la meta de M-03 (SC-012).
 
 Fuera de alcance hasta después de LB-1: MFA (RFC-001) y apertura de emergencia al 80 % (REQ-C02).
 

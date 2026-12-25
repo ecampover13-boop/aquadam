@@ -33,7 +33,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RNF-08** Compatibilidad web | — | — | — | — | TC-982, TC-921, TC-900 | CI-TST-02, CI-TST-03 | v0.1.0 | — | 4 (10-movil, evidencias; 2 capturas) |
 | **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (16) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-05 | v0.2.0 | — | 4 (10-movil, GUIA-INSTALACION.md, evidencias) |
 | **RNF-10** Mantenibilidad | — | — | — | — | TC-992, TC-993, TC-991, TC-1085… (17) | CI-COD-06, CI-COD-07, CI-TST-04, CI-TST-05 | sin tag (develop) | M-08 (Cumple), M-10 (Cumple) | 1 (00-arquitectura) |
-| **RNF-11** Trazabilidad | — | — | — | — | TC-1133, TC-1134, TC-1135, TC-1136… (23) | CI-TST-04 | sin tag (develop) | M-07 (Cumple) | 1 (05-modelo-formal) |
+| **RNF-11** Trazabilidad | — | — | — | — | TC-1103, TC-1104, TC-1057, TC-1058… (23) | CI-TST-04 | sin tag (develop) | M-07 (Cumple) | 1 (05-modelo-formal) |
 | **RNF-12** Recuperación | R-03, R-16 | R-03 Sí, R-16 Sí | — | 3 propiedades | TC-120, TC-122, TC-055, TC-033… (9) | CI-CNF-02, CI-COD-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-09 (Cumple) | 8 (02-seguridad, 03-confiabilidad, 04-especificacion) |
 | **RNF-13** Evidencia | — | — | — | — | TC-1097, TC-1053, TC-1054, TC-1055… (9) | CI-TST-04 | sin tag (develop) | — | 1 (05-modelo-formal) |
 | **RN-01** La apertura de una compuerta es un ente… | R-10 | R-10 Sí | — | — | TC-001, TC-062 | CI-COD-01, CI-TST-05 | v0.1.0 | — | 6 (00-arquitectura, 02-seguridad, 04-especificacion) |

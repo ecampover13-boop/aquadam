@@ -90,7 +90,7 @@ export function recoger() {
   }
 
   // 5. Pruebas (por requisito) y código con @req
-  const archivos = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').stdout.split('\0').filter(Boolean);
+  const archivos = git('ls-files', '-z', '--cached', '--others', '--exclude-standard').stdout.split('\0').filter(Boolean).sort();
   const pruebas = {};
   const archivosPorReq = {};
   const esPrueba = (f) => /\.(ts|mjs|js)$/.test(f) && (/__tests__|\.test\.|\.spec\./.test(f) || f.startsWith('tests/'));
