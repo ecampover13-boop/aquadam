@@ -111,20 +111,35 @@ export class PrismaManiobraRepository implements ManiobraRepository {
     const db = this.prisma.db();
     const existe = await db.maniobra.findUnique({ where: { id: s.id }, select: { id: true } });
     if (!existe) {
-      await db.maniobra.create({
-        data: {
-          id: s.id,
-          compuertaId: s.compuertaId,
-          aperturaAnteriorPct: s.aperturaAnterior.valor,
-          aperturaObjetivoPct: s.aperturaObjetivo.valor,
-          justificacion: s.justificacion,
-          idempotencyKey: s.idempotencyKey,
-          emergenciaId: s.emergenciaId,
-          solicitadaPorId: s.solicitadaPor.id,
-          creadaEn: s.creadaEn,
-          ...datos,
-        },
-      });
+      try {
+        await db.maniobra.create({
+          data: {
+            id: s.id,
+            compuertaId: s.compuertaId,
+            aperturaAnteriorPct: s.aperturaAnterior.valor,
+            aperturaObjetivoPct: s.aperturaObjetivo.valor,
+            justificacion: s.justificacion,
+            idempotencyKey: s.idempotencyKey,
+            emergenciaId: s.emergenciaId,
+            solicitadaPorId: s.solicitadaPor.id,
+            creadaEn: s.creadaEn,
+            ...datos,
+          },
+        });
+      } catch (e) {
+        // @req RN-03 Dos solicitudes simultáneas pasan la verificación del caso de uso; el índice único parcial
+        // uq_maniobra_activa_por_compuerta deja pasar solo una y la otra se traduce al error del catálogo.
+        if (
+          e instanceof Prisma.PrismaClientKnownRequestError &&
+          e.code === 'P2002' &&
+          JSON.stringify(e.meta ?? {}).includes('compuerta_id')
+        ) {
+          throw new DomainError('MANIOBRA_ACTIVA_EXISTENTE', 'Compuerta ocupada (índice único RN-03)', {
+            compuertaId: s.compuertaId,
+          });
+        }
+        throw e;
+      }
       return;
     }
     const r = await db.maniobra.updateMany({
