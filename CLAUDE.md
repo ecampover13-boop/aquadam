@@ -24,7 +24,7 @@ Principio del curso: «lo que no tiene evidencia, no existe». Todo cambio debe 
 3. Las reglas de negocio (RN-xx) viven en el dominio; la web nunca las replica: muestra `accionesPermitidas` y los errores del catálogo.
 4. Todo código de error nuevo se agrega a `packages/contracts/src/errores.ts` (hay un test que lo verifica).
 5. Nunca secretos en el repo; `.env` está en `.gitignore` y `.claude/settings.json` prohíbe leerlo.
-6. MFA (tabla `mfa_tokens`) NO se implementa todavía: es el RFC-001 posterior a la línea base LB-1.
+6. La MFA (RFC-001, TOTP, tabla `mfa_tokens`, `05_mfa.sql`) ya está implementada y es obligatoria en solicitar, autorizar y ejecutar maniobras y declarar emergencias: `ExigirMfa.exigirVerificado` justo después de `exigirPermiso`. No se quita de una operación crítica sin RFC. El modo demo no tiene MFA real.
 7. La apertura de emergencia al 80 % (REQ-C02) ya está implementada (incidente posterior a LB-1): `exigirAperturaSegura`, `EmergenciaEstructural`, `04_emergencia.sql`. No se debilita sin RFC; las decisiones D-1 a D-4 están en `docs/05-modelo-formal/incidente-req-c02.md`.
 
 ## Convenciones de trazabilidad

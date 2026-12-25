@@ -15,6 +15,7 @@ export class SolicitarManiobraService implements SolicitarManiobra {
 
   async ejecutar(cmd: SolicitarManiobraCmd, actor: Actor): Promise<Maniobra> {
     exigirPermiso(actor, 'MANIOBRA_SOLICITAR');
+    await this.d.mfa.exigirVerificado(actor); // RFC-001
 
     // Idempotencia: un reintento de red con la misma clave devuelve la misma maniobra, no crea otra.
     const previa = await this.d.maniobras.porIdempotencyKey(cmd.idempotencyKey);

@@ -34,6 +34,7 @@ import type {
   UsuarioDto,
   VerificacionCadenaDto,
   ZonaRiesgoDto,
+  MfaEnrolamientoDto,
 } from '@aquadam/contracts';
 import { CONFIG_DISPOSITIVO_DEFECTO, ESTADOS_MANIOBRA, MENSAJES_ERROR } from '@aquadam/contracts';
 import { DomainError } from '@kernel/domain/domain-error';
@@ -59,6 +60,7 @@ import {
   PublicoPort,
   TiempoRealPort,
   UsuariosPort,
+  MfaPort,
   type EstadoConexion,
   type FiltroManiobrasUi,
 } from '../../core/ports';
@@ -286,6 +288,24 @@ export class MockAlertasAdapter extends ConActor implements AlertasPort {
       const a = await this.mundo.alertasSvc.cerrar(id, this.actor());
       return alertaDto(a, this.nombreZona(a.zonaId));
     });
+  }
+}
+
+/**
+ * Modo demo SIN verificación en dos pasos real: no hay sesiones de servidor ni secretos. Siempre figura activa y
+ * verificada para no bloquear la demostración; la API real sí la exige (RFC-001). Se declara así en la pantalla.
+ */
+@Injectable()
+export class MockMfaAdapter extends MfaPort {
+  async estado() {
+    return { activo: true, pendiente: false, verificadoHasta: new Date(Date.now() + 10 * 60_000).toISOString(), codigosRecuperacionRestantes: 8 };
+  }
+  async enrolar(): Promise<MfaEnrolamientoDto> {
+    return { secreto: 'DEMOSINMFAREAL', uriOtpauth: 'otpauth://totp/AquaDam?secret=DEMOSINMFAREAL', codigosRecuperacion: [] };
+  }
+  async confirmar() {}
+  async verificar() {
+    return { verificadoHasta: new Date(Date.now() + 10 * 60_000).toISOString() };
   }
 }
 

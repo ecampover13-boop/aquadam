@@ -8,7 +8,7 @@ Elemento de configuración **CI-SCM-03**. Evidencia: `docs/07-scm/evidencias/esc
 |---|---|
 | ¿Dónde ocurre? | En un repositorio **temporal** que el script crea con `git init` en la carpeta temporal del sistema y borra al terminar. **No toca** el repositorio del proyecto, su historial ni sus ramas |
 | ¿Es un conflicto real de Git? | Sí. Lo produce Git al integrar dos ramas que cambian la misma zona del mismo archivo; no está escrito a mano |
-| ¿Es historia real del proyecto? | **No.** Es un escenario controlado y reproducible. Parte del archivo real `reglas.ts`. La rama B replica el cambio real `a76b166` (frontera de RN-05). La rama A es **ilustrativa** del incidente REQ-C02; esa apertura de emergencia **no está implementada** |
+| ¿Es historia real del proyecto? | **No.** Es un escenario controlado y reproducible. Parte del archivo real `reglas.ts` tal como estaba en la línea base LB-1 (fixture `scripts/fixtures/reglas-lb1.ts.txt`, extraído de `v1.0.0`, porque el archivo vivo ya cambió con REQ-C02). La rama B replica el cambio real `a76b166` (frontera de RN-05). La rama A es **ilustrativa** del incidente REQ-C02; en el escenario esa apertura de emergencia **no está implementada** (solo se usa un parámetro); el código real se hizo después de LB-1 |
 | ¿Por qué un repositorio aparte? | El conflicto exige hacer commits y fusiones; hacerlos en el repositorio del proyecto contaminaría su historial. Los commits del proyecto los hace el responsable |
 | ¿Es repetible? | Sí. Identidad y fechas fijas: con el mismo `reglas.ts` produce los mismos identificadores de commit |
 

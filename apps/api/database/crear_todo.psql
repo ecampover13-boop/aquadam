@@ -15,3 +15,5 @@
 \i 03_dispositivos.sql
 \echo '== 5/5 emergencia estructural (REQ-C02) =='
 \i 04_emergencia.sql
+\echo '== 6/6 verificación en dos pasos (RFC-001) =='
+\i 05_mfa.sql

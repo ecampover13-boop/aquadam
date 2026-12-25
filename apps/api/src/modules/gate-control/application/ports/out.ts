@@ -2,6 +2,7 @@
  * Puertos de SALIDA de gate-control: lo que el módulo necesita del mundo exterior.
  * Cada interfaz tiene un adaptador real en infrastructure/out y un doble en __tests__/fakes.
  */
+import type { Actor } from '../../../../shared-kernel/domain/actor';
 import type { Maniobra } from '../../domain/model/maniobra';
 import type { Compuerta } from '../../domain/model/compuerta';
 import type { EmergenciaEstructural } from '../../domain/model/emergencia';
@@ -70,6 +71,11 @@ export interface CompuertaVista {
   coefDescarga: number;
   maniobraActivaId: string | null;
   version: number;
+}
+
+/** ← identity-access (RFC-001). Exige que quien opera tenga la verificación en dos pasos activa y reciente. */
+export interface MfaPort {
+  exigirVerificado(actor: Actor): Promise<void>;
 }
 
 /** REQ-C02: emergencias estructurales declaradas. */

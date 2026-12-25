@@ -267,7 +267,7 @@ export function aMarkdown({ filas, huecos, contradicciones }, resMetricas) {
   if (contradicciones.inconsistencias.length === 0) out.push('Ninguna detectada por las comprobaciones: (1) un requisito vigente sin prueba, (2) un requisito diferido con pruebas, (3) especificación sin modelo y (4) control marcado como implementado sin evidencia.');
   else { out.push('| Elemento | Contradicción |'); out.push('|---|---|'); for (const c of contradicciones.inconsistencias) out.push(`| ${c.req} | ${c.texto} |`); }
   out.push('');
-  out.push(`Riesgos con control **No implementado** (coherentes con los requisitos diferidos REQ-C02 y RFC-001): ${contradicciones.riesgosSinControl.join(', ') || 'ninguno'}.`);
+  out.push(`Riesgos con control **No implementado** (coherentes con los requisitos diferidos): ${contradicciones.riesgosSinControl.join(', ') || 'ninguno'}.`);
   out.push('');
   const n = (p) => filas.filter(p).length;
   out.push('## Resumen');

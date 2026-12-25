@@ -3,10 +3,12 @@ import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
 import type { PoliticaLogin, Usuario } from '../../domain/usuario';
 import type { GestionSesion, ResultadoSesion } from '../ports/in';
-import type { PasswordHasher, RolesRepository, SecretosPort, TokenEmisor, UsuarioRepository } from '../ports/out';
+import type { FactorMfaRepository, PasswordHasher, RolesRepository, SecretosPort, TokenEmisor, UsuarioRepository } from '../ports/out';
 
 export interface SesionDeps {
   usuarios: UsuarioRepository;
+  /** RFC-001: al abrir o cerrar sesión se pierde la verificación en dos pasos. */
+  factores?: FactorMfaRepository;
   roles: RolesRepository;
   hasher: PasswordHasher;
   tokens: TokenEmisor;
@@ -65,6 +67,7 @@ export class SesionService implements GestionSesion {
     return this.d.uow.run(async () => {
       const sesion = await this.emitir(usuario, ahora);
       await this.d.usuarios.guardar(usuario);
+      await this.invalidarMfa(usuario.id);
       await this.d.audit.registrar({
         actor: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol, permisos: new Set(), ...ctx },
         accion: 'LOGIN', entidad: 'Usuario', entidadId: usuario.id, resultado: 'OK',
@@ -97,8 +100,18 @@ export class SesionService implements GestionSesion {
       if (!u) return;
       u.cerrarSesion();
       await this.d.usuarios.guardar(u);
+      await this.invalidarMfa(u.id);
       await this.d.audit.registrar({ actor, accion: 'LOGOUT', entidad: 'Usuario', entidadId: u.id, resultado: 'OK' });
     });
+  }
+
+  /** @req RFC-001: la verificación pertenece a la sesión. */
+  private async invalidarMfa(usuarioId: string): Promise<void> {
+    const f = await this.d.factores?.porUsuario(usuarioId);
+    if (f?.verificadoHasta) {
+      f.invalidarVerificacion();
+      await this.d.factores!.guardar(f);
+    }
   }
 
   private async emitir(u: Usuario, ahora: Date): Promise<ResultadoSesion> {

@@ -90,4 +90,4 @@ matriz de trazabilidad a partir de esas marcas.
 | ID | Estado | Nota |
 |---|---|---|
 | REQ-C02 | Implementado (incidente posterior a LB-1; va en la línea base LB-2) | Apertura de emergencia al 80 % por riesgo de colapso estructural. Análisis y decisiones D-1 a D-4 en `docs/05-modelo-formal/incidente-req-c02.md` |
-| RFC-001 | Pendiente (cambio de emergencia) | MFA para operaciones críticas. Agrega la tabla `mfa_tokens` → LB-2 |
+| RFC-001 | Implementado (cambio de emergencia; va en la línea base LB-2) | MFA (TOTP, RFC 6238) obligatoria para solicitar, autorizar y ejecutar maniobras y declarar emergencias; códigos de recuperación; ventana de verificación de 10 min; bloqueo tras 5 fallos; restablecimiento solo por ADMIN. Agrega la tabla `mfa_tokens` (`05_mfa.sql`) → LB-2 |

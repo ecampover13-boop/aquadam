@@ -172,6 +172,24 @@ export interface ManiobraDto {
   version: number;
 }
 
+/** RFC-001: estado de la verificación en dos pasos de la cuenta. */
+export interface MfaEstadoDto {
+  /** Activa = enrolada y confirmada. */
+  activo: boolean;
+  /** Hay un enrolamiento iniciado que falta confirmar. */
+  pendiente: boolean;
+  /** Hasta cuándo vale la última verificación (null = no verificada). */
+  verificadoHasta: string | null;
+  codigosRecuperacionRestantes: number;
+}
+
+/** RFC-001: se entrega UNA sola vez al iniciar el enrolamiento. */
+export interface MfaEnrolamientoDto {
+  secreto: string;
+  uriOtpauth: string;
+  codigosRecuperacion: string[];
+}
+
 /** REQ-C02: emergencia estructural declarada sobre un embalse. */
 export interface EmergenciaDto {
   id: string;

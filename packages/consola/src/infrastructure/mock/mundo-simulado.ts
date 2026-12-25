@@ -251,6 +251,8 @@ export class MundoSimulado {
         },
       },
       evacuacion: { confirmadaAguasAbajo: (id) => this.alertasSvc.evacuacionConfirmadaAguasAbajo(id) },
+      // RFC-001: el modo demo no tiene sesiones reales ni segundo factor; la API real sí lo exige (ver docs/11-mfa).
+      mfa: { exigirVerificado: async () => undefined },
       simulacion: {
         simular: (c, pct) => this.simulador.ejecutar({ compuertaId: c.id, embalseId: c.embalseId, geometria: c.geometria, aperturaPct: pct }) as any,
       },
