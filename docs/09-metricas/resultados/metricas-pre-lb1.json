@@ -1,0 +1,257 @@
+{
+  "etiqueta": "pre-lb1",
+  "commitBase": "3956077",
+  "metricas": [
+    {
+      "id": "M-01",
+      "nombre": "Disponibilidad de la API crítica",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 99.5,
+      "naturaleza": "real",
+      "valor": null,
+      "estado": "Sin datos",
+      "detalle": null,
+      "nota": "Sin 30 días de datos reales: el monitor existe (`pnpm disponibilidad`) pero la plataforma no ha operado un mes. La recuperación medida de los servicios está en M-09."
+    },
+    {
+      "id": "M-02",
+      "nombre": "MTTF observado de sensores (el menor)",
+      "unidad": "h",
+      "sentido": "max",
+      "umbral": 48,
+      "naturaleza": "simulada",
+      "valor": 38.736,
+      "estado": "No cumple",
+      "detalle": {
+        "RC-NIV-01": 102.1,
+        "RC-NIV-02": 46.5,
+        "RC-QIN-01": 38.7,
+        "RC-PLU-01": 179.4,
+        "RC-PZM-01": 142.1,
+        "LJ-NIV-01": 102.3,
+        "LJ-QIN-01": 89.4,
+        "LJ-PLU-01": 179.6
+      },
+      "nota": "Con 4 a 18 fallos por sensor el error de un MTTF es de 24 % a 50 %: se informa con ese ruido, no como valor exacto"
+    },
+    {
+      "id": "M-03",
+      "nombre": "Tasa de apertura manual del canal remoto",
+      "unidad": "%",
+      "sentido": "min",
+      "umbral": 10,
+      "naturaleza": "simulada",
+      "valor": 10.8,
+      "estado": "No cumple",
+      "detalle": {
+        "ic95": [
+          9,
+          12.9
+        ],
+        "esperado": 11.68,
+        "ordenes": 1000
+      },
+      "nota": null
+    },
+    {
+      "id": "M-04",
+      "nombre": "MTTR observado de sensores (el mayor)",
+      "unidad": "min",
+      "sentido": "min",
+      "umbral": 60,
+      "naturaleza": "simulada",
+      "valor": 114.6,
+      "estado": "No cumple",
+      "detalle": {
+        "RC-NIV-01": 47.7,
+        "RC-NIV-02": 90.4,
+        "RC-QIN-01": 75.8,
+        "RC-PLU-01": 38.3,
+        "RC-PZM-01": 114.6,
+        "LJ-NIV-01": 32.3,
+        "LJ-QIN-01": 36.8,
+        "LJ-PLU-01": 23.3
+      },
+      "nota": null
+    },
+    {
+      "id": "M-05",
+      "nombre": "Disponibilidad de la función de nivel (peor embalse, media de 30 réplicas)",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 99.5,
+      "naturaleza": "simulada",
+      "valor": 99.291,
+      "estado": "No cumple",
+      "detalle": {
+        "peorEmbalse": "EMB-LJ",
+        "minimo": 98.59,
+        "replicas": 30
+      },
+      "nota": null
+    },
+    {
+      "id": "M-06",
+      "nombre": "Tiempo hasta confirmar una evacuación (percentil 95)",
+      "unidad": "min",
+      "sentido": "min",
+      "umbral": 45,
+      "naturaleza": "real",
+      "valor": null,
+      "estado": "Sin datos",
+      "detalle": null,
+      "nota": "Sin datos: no hay alertas de evacuación reales ni pruebas con usuarios. Se medirá en la prueba con personas (bloque 14) y en la comparación antes y después de RFC-001."
+    },
+    {
+      "id": "M-07",
+      "nombre": "Requisitos críticos con prueba (TRAZADO)",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 100,
+      "naturaleza": "derivada del repositorio",
+      "valor": 100,
+      "estado": "Cumple",
+      "detalle": {
+        "criticos": 10,
+        "requisitos": 44,
+        "trazados": 43,
+        "diferidos": [
+          "REQ-C02"
+        ]
+      },
+      "nota": null
+    },
+    {
+      "id": "M-08",
+      "nombre": "Violaciones de la arquitectura hexagonal",
+      "unidad": "n.º",
+      "sentido": "min",
+      "umbral": 0,
+      "naturaleza": "derivada del repositorio",
+      "valor": 0,
+      "estado": "Cumple",
+      "detalle": null,
+      "nota": null
+    },
+    {
+      "id": "M-09",
+      "nombre": "MTTR de los servicios tras un reinicio (la peor media)",
+      "unidad": "s",
+      "sentido": "min",
+      "umbral": 30,
+      "naturaleza": "real",
+      "valor": 2.795,
+      "estado": "Cumple",
+      "detalle": {
+        "apiMediaS": 1.54,
+        "bdMediaS": 2.79
+      },
+      "nota": null
+    },
+    {
+      "id": "M-10",
+      "nombre": "Cobertura de dominio y aplicación (la menor de líneas, ramas y funciones)",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 85,
+      "naturaleza": "derivada del repositorio",
+      "valor": 91.44,
+      "estado": "Cumple",
+      "detalle": {
+        "lineas": 92.59,
+        "ramas": 91.44,
+        "funciones": 93.66
+      },
+      "nota": null
+    },
+    {
+      "id": "M-11",
+      "nombre": "Defectos inyectados que las pruebas detectan",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 100,
+      "naturaleza": "derivada del repositorio",
+      "valor": 100,
+      "estado": "Cumple",
+      "detalle": {
+        "detectados": 8,
+        "inyectados": 8,
+        "cleanroom": 5,
+        "modeloFormal": 3
+      },
+      "nota": null
+    },
+    {
+      "id": "M-12",
+      "nombre": "Confiabilidad certificada por corrida de uso (95 % de confianza)",
+      "unidad": "prob.",
+      "sentido": "max",
+      "umbral": 0.9999,
+      "naturaleza": "derivada del repositorio",
+      "valor": 0.99997,
+      "estado": "Cumple",
+      "detalle": {
+        "corridas": 100000,
+        "operaciones": 1308826,
+        "fallos": 0
+      },
+      "nota": null
+    },
+    {
+      "id": "M-13",
+      "nombre": "Verificaciones del modelo formal con el resultado esperado",
+      "unidad": "%",
+      "sentido": "max",
+      "umbral": 100,
+      "naturaleza": "derivada del repositorio",
+      "valor": 100,
+      "estado": "Cumple",
+      "detalle": {
+        "verificaciones": 19,
+        "estadosMaximos": 24475156
+      },
+      "nota": null
+    },
+    {
+      "id": "M-14",
+      "nombre": "Hallazgos de especificación sin decisión",
+      "unidad": "n.º",
+      "sentido": "min",
+      "umbral": 0,
+      "naturaleza": "derivada del repositorio",
+      "valor": 1,
+      "estado": "No cumple",
+      "detalle": {
+        "pendientes": [
+          "H-05"
+        ],
+        "total": 6
+      },
+      "nota": null
+    },
+    {
+      "id": "M-15",
+      "nombre": "Latencia p95 del semáforo público con 200 usuarios simultáneos",
+      "unidad": "ms",
+      "sentido": "min",
+      "umbral": 300,
+      "naturaleza": "real",
+      "valor": 481,
+      "estado": "No cumple",
+      "detalle": {
+        "p95Ms200Usuarios": [
+          307,
+          481
+        ],
+        "p95Ms50Usuarios": 131,
+        "erroresPct": 0,
+        "reqPorSegundo": [
+          600,
+          1000
+        ]
+      },
+      "nota": "Medido con el generador de carga y el servidor en la misma máquina, el 2026-12-24 (valor = peor p95 con 200 usuarios simultáneos)."
+    }
+  ]
+}

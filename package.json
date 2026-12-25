@@ -36,6 +36,8 @@
     "arch:check": "depcruise apps/api/src --config .dependency-cruiser.cjs && depcruise packages/consola/src --config .dependency-cruiser.cjs && depcruise apps/web/src --config .dependency-cruiser.cjs && depcruise apps/mobile/src --config .dependency-cruiser.cjs",
     "trace:matrix": "tsx scripts/trace-matrix.ts",
     "cleanroom:certificar": "pnpm --filter @aquadam/api cleanroom:certificar",
+    "metricas:calcular": "node scripts/metricas.mjs calcular",
+    "metricas:comparar": "node scripts/metricas.mjs comparar",
     "scm:auditar": "node scripts/scm.mjs auditar",
     "scm:manifiesto": "node scripts/scm.mjs manifiesto",
     "scm:escenario": "node scripts/escenario-integracion.mjs --salida docs/07-scm/evidencias/escenario-integracion.txt",

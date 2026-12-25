@@ -37,6 +37,7 @@ Es la lista oficial de lo que se controla en este proyecto. Está **validada por
 | CI-SCM-03 | Plan de gestión de configuración, inventario, registro de cambios y herramienta de auditoría | `docs/07-scm/`, `scripts/scm.mjs`, `scripts/escenario-integracion.mjs` | Responsable SCM | CI-REQ-01 | En revisión |
 | CI-TRZ-01 | Generador de la matriz de trazabilidad | `scripts/trace-matrix.ts` | QA | CI-REQ-01 | En revisión |
 | CI-MOD-03 | Instalador y ejecutor del modelo formal | `scripts/instalar-tla.mjs`, `scripts/modelo-verificar.mjs` | QA | CI-MOD-01 | En revisión |
+| CI-MET-01 | Catálogo de métricas, calculadora de métricas y resultados | `docs/09-metricas/`, `scripts/metricas.mjs` | QA | CI-REQ-01, CI-CNF-01, CI-MOD-02, CI-CLN-01 | En revisión |
 | CI-HER-01 | Herramientas de operación (servidor, reportero de pruebas, verificación total, dispositivo de prueba) | `scripts/` | Responsable SCM | — | En revisión |
 | CI-CNF-02 | Medición de disponibilidad, carga y respaldo | `infra/monitor/`, `infra/carga/`, `infra/respaldo/` | Responsable de confiabilidad | CI-COD-04 | En revisión |
 | CI-CFG-02 | Ambientes y contenedores | `infra/` | Responsable SCM | CI-CFG-01 | En revisión |
@@ -48,7 +49,6 @@ Es la lista oficial de lo que se controla en este proyecto. Está **validada por
 | CI-MOD-01 | Modelo formal TLA+ y sus configuraciones | `models/` | QA | CI-ESP-01 | En revisión |
 | CI-MOD-02 | Expediente de verificación y salidas de TLC | `docs/05-modelo-formal/` | QA | CI-MOD-01 | En revisión |
 | CI-CLN-01 | Expediente Cleanroom y datos de certificación | `docs/06-cleanroom/` | QA | CI-ESP-01, CI-CLN-02 | En revisión |
-| CI-MET-01 | Catálogo de métricas | `docs/09-metricas/` | QA | CI-REQ-01 | Borrador |
 | CI-EVD-01 | Evidencias congeladas de versiones (capturas, huella del APK, prueba del sistema) | `docs/evidencias/` | Responsable SCM | CI-COD-06 | Aprobado |
 | CI-CUM-01 | Auditoría de cumplimiento del proyecto final | `docs/auditoria-cumplimiento-proyecto-final.md` | Líder de requisitos | CI-REQ-01 | En revisión |
 | CI-DOC-02 | Plan y documentación de la app móvil | `docs/10-movil/` | Desarrollador frontend | CI-COD-06 | En revisión |
