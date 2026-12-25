@@ -3,7 +3,7 @@
  * Fase 7 — Escenario de integración controlada con un conflicto real de Git.
  *
  * Todo ocurre en un repositorio TEMPORAL creado con `git init` en la carpeta del sistema; NO toca el repositorio del
- * proyecto, su historial ni sus ramas. Se parte del archivo real `reglas.ts` (parámetros de RN-02, RN-04 y RN-05).
+ * proyecto, su historial ni sus ramas. Se parte del archivo real `reglas.ts` tal como estaba en LB-1 (`scripts/fixtures/reglas-lb1.ts.txt`: parámetros de RN-02, RN-04 y RN-05).
  * Dos líneas de trabajo cambian la misma zona del archivo:
  *   - rama A (ilustrativa del incidente REQ-C02): agrega un parámetro nuevo después de la vigencia de la simulación;
  *   - rama B (réplica del cambio real a76b166, RN-05): deja explícita la frontera estricta de la vigencia.
@@ -67,7 +67,8 @@ try {
   decir('');
 
   // ── 1. Línea base de partida ──
-  const base = spawnSync('git', ['show', `HEAD:${REGLAS}`], { cwd: RAIZ, encoding: 'utf8' }).stdout.replace(/\r\n/g, '\n');
+  // Se parte de `reglas.ts` tal como estaba en la línea base LB-1 (v1.0.0), guardado como fixture: el archivo vivo ya cambió (REQ-C02) y el escenario debe seguir siendo repetible.
+  const base = readFileSync(join(RAIZ, 'scripts', 'fixtures', 'reglas-lb1.ts.txt'), 'utf8').replace(/\r\n/g, '\n');
   decir('── 1. Punto de partida (se toma el archivo real del proyecto) ──');
   git(['init', '--quiet']);
   mkdirSync(dirname(join(tmp, REGLAS)), { recursive: true });
