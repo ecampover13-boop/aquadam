@@ -4,7 +4,8 @@ import type { Actor } from '../../../../shared-kernel/domain/actor';
 import { AperturaPct } from './apertura-pct';
 import type { Compuerta } from './compuerta';
 import { type EstadoManiobra, ESTADOS_ACTIVOS, puedeTransitar } from './maniobra-estado';
-import { exigirEvacuacionSiSuperaLimite } from '../policies/limite-apertura.policy';
+import { exigirAperturaSegura } from '../policies/limite-apertura.policy';
+import { REGLAS_MANIOBRA } from './reglas';
 import { exigirPasoMaximo } from '../policies/paso-maximo.policy';
 import { exigirSimulacionVigente } from '../policies/simulacion-vigente.policy';
 import { exigirSegregacion } from '../policies/segregacion.policy';
@@ -26,6 +27,8 @@ export interface ManiobraProps {
   modo: ModoManiobra;
   justificacion: string;
   idempotencyKey: string;
+  /** REQ-C02: emergencia a la que pertenece (null = maniobra ordinaria). */
+  emergenciaId: string | null;
   solicitadaPor: Persona;
   autorizadaPor: Persona | null;
   autorizadaEn: Date | null;
@@ -43,6 +46,8 @@ export interface ManiobraProps {
 /** Contexto que la capa de aplicación obtiene de otros módulos y entrega al dominio. */
 export interface ContextoSeguridad {
   evacuacionConfirmada: boolean;
+  /** REQ-C02: la emergencia de la maniobra sigue vigente (la aplicación la consulta en cada verificación). */
+  emergenciaVigente?: boolean;
   ahora: Date;
 }
 
@@ -65,7 +70,7 @@ export class Maniobra extends AggregateRoot {
 
   /**
    * P2 paso 1 — Solicitud.
-   * @req RF-06 @req RN-01 @req RN-02 @req RN-04 @req RN-13
+   * @req RF-06 @req RN-01 @req RN-02 @req RN-04 @req RN-13 @req REQ-C02
    */
   static solicitar(input: {
     id: string;
@@ -75,12 +80,22 @@ export class Maniobra extends AggregateRoot {
     idempotencyKey: string;
     solicitante: Actor;
     contexto: ContextoSeguridad;
+    /** REQ-C02: solicitud de maniobra de emergencia (la aplicación ya verificó que la emergencia está vigente). */
+    emergencia?: { id: string } | null;
   }): Maniobra {
     const { compuerta, contexto } = input;
     compuerta.exigirDisponibleParaManiobra();
     const objetivo = AperturaPct.de(input.aperturaObjetivoPct);
-    exigirPasoMaximo(compuerta.apertura, objetivo);
-    exigirEvacuacionSiSuperaLimite(objetivo, contexto.evacuacionConfirmada);
+    const esEmergencia = !!input.emergencia;
+    if (esEmergencia && !objetivo.supera(REGLAS_MANIOBRA.LIMITE_APERTURA_SIN_EVACUACION_PCT)) {
+      throw new DomainError('VALIDACION', 'Una maniobra de emergencia solo aplica a una apertura mayor a 40 %', { campo: 'emergencia' });
+    }
+    exigirPasoMaximo(compuerta.apertura, objetivo, esEmergencia);
+    exigirAperturaSegura(objetivo, {
+      evacuacionConfirmada: contexto.evacuacionConfirmada,
+      esEmergencia,
+      emergenciaVigente: contexto.emergenciaVigente ?? false,
+    });
 
     const m = new Maniobra({
       id: input.id,
@@ -91,6 +106,7 @@ export class Maniobra extends AggregateRoot {
       modo: 'REMOTO',
       justificacion: input.justificacion,
       idempotencyKey: input.idempotencyKey,
+      emergenciaId: input.emergencia?.id ?? null,
       solicitadaPor: { id: input.solicitante.id, nombre: input.solicitante.nombre },
       autorizadaPor: null,
       autorizadaEn: null,
@@ -116,6 +132,8 @@ export class Maniobra extends AggregateRoot {
   get aperturaAnterior() { return this.props.aperturaAnterior; }
   get solicitadaPor() { return this.props.solicitadaPor; }
   get idempotencyKey() { return this.props.idempotencyKey; }
+  get emergenciaId() { return this.props.emergenciaId; }
+  get esEmergencia(): boolean { return this.props.emergenciaId !== null; }
   get ejecucionIniciadaEn() { return this.props.ejecucionIniciadaEn; }
   get estaActiva(): boolean { return ESTADOS_ACTIVOS.includes(this.props.estado); }
 
@@ -134,13 +152,13 @@ export class Maniobra extends AggregateRoot {
 
   /**
    * P2 paso 3 — Autorización por un segundo ingeniero.
-   * @req RN-02 @req RN-05 @req RN-06
+   * @req RN-02 @req RN-05 @req RN-06 @req REQ-C02
    */
   autorizar(autorizador: Actor, ctx: ContextoSeguridad): void {
     this.exigirEstado('SIMULADA');
     exigirSegregacion(this.props.solicitadaPor.id, autorizador.id);
     exigirSimulacionVigente(this.props.simuladaEn, ctx.ahora);
-    exigirEvacuacionSiSuperaLimite(this.props.aperturaObjetivo, ctx.evacuacionConfirmada);
+    this.exigirApertura(ctx);
     this.transitar('AUTORIZADA', ctx.ahora);
     this.props.autorizadaPor = { id: autorizador.id, nombre: autorizador.nombre };
     this.props.autorizadaEn = ctx.ahora;
@@ -153,7 +171,7 @@ export class Maniobra extends AggregateRoot {
   iniciarEjecucion(compuerta: Compuerta, ctx: ContextoSeguridad): void {
     this.exigirEstado('AUTORIZADA');
     this.exigirMismaCompuerta(compuerta);
-    exigirEvacuacionSiSuperaLimite(this.props.aperturaObjetivo, ctx.evacuacionConfirmada);
+    this.exigirApertura(ctx);
     compuerta.reservarParaManiobra(ctx.ahora);
     this.transitar('EN_EJECUCION', ctx.ahora);
     this.props.ejecucionIniciadaEn = ctx.ahora;
@@ -273,6 +291,14 @@ export class Maniobra extends AggregateRoot {
         actual: this.props.estado,
       });
     }
+  }
+
+  private exigirApertura(ctx: ContextoSeguridad): void {
+    exigirAperturaSegura(this.props.aperturaObjetivo, {
+      evacuacionConfirmada: ctx.evacuacionConfirmada,
+      esEmergencia: this.esEmergencia,
+      emergenciaVigente: ctx.emergenciaVigente ?? false,
+    });
   }
 
   private exigirMismaCompuerta(c: Compuerta): void {

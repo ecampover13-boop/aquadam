@@ -2,7 +2,7 @@ import { exigirPermiso } from '../../../../shared-kernel/application/autorizacio
 import { ejecutarAuditado } from '../../../../shared-kernel/application/ejecutar-auditado';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
 import type { AutorizarManiobra } from '../ports/in';
-import { cargarCompuerta, cargarManiobra, datosAuditoria, publicar, type GateControlDeps } from './deps';
+import { cargarCompuerta, cargarManiobra, contextoSeguridad, datosAuditoria, publicar, type GateControlDeps } from './deps';
 
 /**
  * P2-3 Autorizar (segundo ingeniero).
@@ -18,8 +18,9 @@ export class AutorizarManiobraService implements AutorizarManiobra {
     const maniobra = await ejecutarAuditado(this.d, ctx, async () => {
       const m = await cargarManiobra(this.d, maniobraId);
       const compuerta = await cargarCompuerta(this.d, m.compuertaId);
-      const evacuacionConfirmada = await this.d.evacuacion.confirmadaAguasAbajo(compuerta.embalseId);
-      m.autorizar(actor, { evacuacionConfirmada, ahora: this.d.clock.now() });
+      const ctxSeg = await contextoSeguridad(this.d, m, compuerta);
+      const { evacuacionConfirmada } = ctxSeg;
+      m.autorizar(actor, ctxSeg);
       await this.d.maniobras.guardar(m);
       await this.d.audit.registrar({ ...ctx, resultado: 'OK', detalle: { ...datosAuditoria(m), evacuacionConfirmada } });
       return m;

@@ -16,6 +16,7 @@ services:
       - ../apps/api/database/01_estructura.sql:/docker-entrypoint-initdb.d/01_estructura.sql:ro
       - ../apps/api/database/02_datos_referencia.sql:/docker-entrypoint-initdb.d/02_datos_referencia.sql:ro
       - ../apps/api/database/03_dispositivos.sql:/docker-entrypoint-initdb.d/03_dispositivos.sql:ro
+      - ../apps/api/database/04_emergencia.sql:/docker-entrypoint-initdb.d/04_emergencia.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U aquadam -d aquadam"]  # por TCP: durante la inicialización solo escucha el socket local
       interval: 5s

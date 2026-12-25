@@ -4,6 +4,7 @@
  */
 import type { Maniobra } from '../../domain/model/maniobra';
 import type { Compuerta } from '../../domain/model/compuerta';
+import type { EmergenciaEstructural } from '../../domain/model/emergencia';
 import type { EstadoManiobra } from '../../domain/model/maniobra-estado';
 
 export interface ManiobraRepository {
@@ -71,6 +72,14 @@ export interface CompuertaVista {
   version: number;
 }
 
+/** REQ-C02: emergencias estructurales declaradas. */
+export interface EmergenciaRepository {
+  porId(id: string): Promise<EmergenciaEstructural | null>;
+  /** La emergencia vigente (no levantada y sin caducar) del embalse, si existe. */
+  vigenteDelEmbalse(embalseId: string, ahora: Date): Promise<EmergenciaEstructural | null>;
+  guardar(e: EmergenciaEstructural): Promise<void>;
+}
+
 /** Canal de mando hacia la compuerta física (o el simulador). El ACK llega luego por otro adaptador de entrada. */
 export interface CompuertaActuatorPort {
   enviarOrden(orden: { maniobraId: string; compuertaId: string; compuertaCodigo: string; aperturaPct: number }): Promise<void>;
@@ -95,4 +104,5 @@ export const MANIOBRA_REPOSITORY = Symbol('ManiobraRepository');
 export const COMPUERTA_REPOSITORY = Symbol('CompuertaRepository');
 export const COMPUERTA_ACTUATOR = Symbol('CompuertaActuatorPort');
 export const EVACUACION_STATUS = Symbol('EvacuacionStatusPort');
+export const EMERGENCIA_REPOSITORY = Symbol('EmergenciaRepository');
 export const SIMULACION_HIDRAULICA = Symbol('SimulacionHidraulicaPort');

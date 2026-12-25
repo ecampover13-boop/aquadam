@@ -37,6 +37,18 @@ export const MENSAJES_ERROR = {
     mensaje:
       'No se puede superar el 40 % de apertura sin una evacuación confirmada aguas abajo. Confirme la evacuación o reduzca la apertura.',
   },
+  EMERGENCIA_NO_VIGENTE: {
+    http: 409,
+    mensaje: 'La emergencia no está declarada, fue levantada o ya caducó. Una maniobra de emergencia necesita una emergencia vigente.',
+  },
+  APERTURA_EXCEDE_TOPE_EMERGENCIA: {
+    http: 422,
+    mensaje: 'Aun en una emergencia declarada no se puede superar el 80 % de apertura sin una evacuación confirmada.',
+  },
+  EMERGENCIA_YA_ACTIVA: {
+    http: 409,
+    mensaje: 'Ese embalse ya tiene una emergencia vigente. Levántela antes de declarar otra.',
+  },
   PASO_MAXIMO_EXCEDIDO: {
     http: 422,
     mensaje: 'Una maniobra no puede variar la apertura más de 20 puntos. Divida la maniobra en pasos.',
