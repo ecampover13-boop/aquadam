@@ -63,8 +63,8 @@ Es la lista oficial de lo que se controla en este proyecto. Está **validada por
 |---|---|---|---|---|---|
 | LB-0 | `v0.1.0` | 2026-12-06 | Estructura, contratos, núcleo crítico y consola web; documentación inicial | `pnpm test:domain` y `pnpm arch:check` en verde | **Creada** (commit `01964b8`) |
 | LB-0.2 | `v0.2.0` | 2026-12-06 | App móvil Android en modo demo; evidencias e2e móviles y huella del APK | Pruebas e2e en Pixel 7 y huella SHA-256 del APK | **Creada** (commit `2aa97dd`) |
-| **LB-1** | **`v1.0.0`** | pendiente | Web, móvil y API completas, 15 tablas, sin MFA; expediente de ingeniería de las fases 1 a 7 | Todos los requisitos críticos `TRAZADO`; `pnpm verificar` en verde; auditoría de configuración sin hallazgos; manifiesto de la línea base guardado | Pendiente (la crea el responsable del proyecto) |
-| LB-1.1 | `v1.1.0` | pendiente | Incidente REQ-C02: apertura de emergencia al 80 % | Modelo formal actualizado y regresión de RN-02 | Planificada |
-| **LB-2** | **`v2.0.0`** | pendiente | RFC-001: MFA en operaciones críticas, tabla 16 `mfa_tokens` | Regresión completa y comparación de métricas antes y después | Planificada |
+| **LB-1** | **`v1.0.0`** | 2026-12-24 | Web, móvil y API completas, 15 tablas, sin MFA; expediente de ingeniería de las fases 1 a 7 | Todos los requisitos críticos `TRAZADO`; `pnpm verificar` en verde; auditoría de configuración sin hallazgos; manifiesto de la línea base guardado | **Creada** (commit `451431e`; manifiesto `v1.0.0.manifiesto.json`) |
+| LB-1.1 | `v1.1.0` | no se creó | Incidente REQ-C02: apertura de emergencia al 80 % | Modelo formal actualizado y regresión de RN-02 | **Descartada como línea base propia**: REQ-C02 se incorporó a LB-2 junto con RFC-001 (SC-018) |
+| **LB-2** | **`v2.0.0`** | 2026-12-24 | REQ-C02 (apertura de emergencia) y RFC-001 (MFA en operaciones críticas, tabla 16 `mfa_tokens`) | Regresión completa y comparación de métricas antes y después | **Creada** (commit `b6f05df`; el tag se movió una vez desde `9a627e5`, ver SC-020; manifiesto `v2.0.0.manifiesto.json`) |
 
 Cada línea base creada o por crear tiene un **manifiesto** (`docs/07-scm/lineas-base/<tag>.manifiesto.json`) con la huella SHA-256 de cada elemento de configuración en ese tag.

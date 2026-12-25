@@ -2,7 +2,9 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/LB1-cierre-evidencia`).
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/INF-informe-final`).
+
+**Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia, y completar curso, docente y universidad en la portada.
 
 ## Versiones con tag (las crea solo el responsable)
 
@@ -10,7 +12,8 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/
 |---|---|---|---|
 | v0.1.0 | 01964b8 | LB-0 | Estructura, contratos, núcleo crítico de la API y web; sistema completo 10/10 con PostgreSQL real |
 | v0.2.0 | 2aa97dd | Beta | Consola compartida (ADR-09), app móvil M1 en Ionic y APK de depuración 0.2.0 (modo demo) |
-| v1.0.0 | — | LB-1 | Web + móvil + API completas, todos los requisitos críticos `TRAZADO` (plan en `docs/07-scm/inventario-ci.md`) |
+| v1.0.0 | 451431e | LB-1 | Web + móvil + API completas, todos los requisitos críticos `TRAZADO`, expediente de las fases 1 a 10 |
+| v2.0.0 | b6f05df | LB-2 | REQ-C02 (apertura de emergencia) y RFC-001 (MFA). El tag se movió una vez desde 9a627e5 (SC-020) |
 
 ## Estado por bloque
 
