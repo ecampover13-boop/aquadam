@@ -22,6 +22,7 @@
     "test:domain:breve": "pnpm -s --filter @aquadam/api test:domain:breve",
     "test:herramientas:breve": "node --test --test-reporter=./scripts/reporter-breve.mjs --test-reporter-destination=stdout \"infra/**/*.test.mjs\"",
     "carga": "node infra/carga/carga.mjs",
+    "informe:word": "node scripts/informe-word.mjs",
     "disponibilidad": "node infra/monitor/disponibilidad.mjs",
     "confiabilidad": "node apps/simulator/src/confiabilidad.mjs",
     "confiabilidad:campana": "node apps/simulator/src/campana.mjs --horas 720 --salida docs/03-confiabilidad/datos",
