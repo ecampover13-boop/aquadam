@@ -14,7 +14,7 @@ Principio del curso: **lo que no tiene evidencia, no existe.** Cada afirmación 
 | Curso, docente y universidad | Ingeniería de Software II, 6to. semestre paralelo «B», periodo 2026 – E2; docente Ing. Jimmy Molina Ríos, Ph.D.; Universidad Técnica de Machala |
 | Producto evaluado | **`v2.0.0`** (línea base LB-2), commit `b6f05df`, 2026-12-24. Los cambios posteriores están en la sección 18.4 |
 | Línea base anterior | `v1.0.0` (LB-1), commit `451431e` |
-| Repositorio | `github.com/ecampover13-boop/aquadam` (privado). **Pendiente del responsable:** dar acceso de lectura al docente antes de la defensa (GitHub, Settings, Collaborators) |
+| Repositorio | `https://github.com/ecampover13-boop/aquadam` (público desde el 2026-12-26; el docente lo ve sin invitación). Lo publicado es lo que se subió con `git push`: la evidencia posterior debe estar subida antes de la defensa |
 | Versión de este informe | Es el elemento de configuración `CI-DOC-01` y se controla en la rama `develop`. No puede nombrar su propio commit: la versión exacta es la que muestra `git log -1 -- docs/11-informe-final/informe-final.md`. `b6f05df` identifica el producto, no el informe. Entrará a una línea base cuando el responsable cree el siguiente tag |
 | Fecha del informe | 2026-12-26 |
 
