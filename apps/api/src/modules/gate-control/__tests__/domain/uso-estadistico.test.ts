@@ -55,4 +55,17 @@ describe('Cleanroom: prueba estadística de uso del agregado Maniobra', () => {
     assert.ok(Math.abs(cotaSuperiorFallo(1, 100) - 0.0466) < 0.0005);
     assert.ok(cotaSuperiorFallo(0, 5000) < cotaSuperiorFallo(0, 500), 'más muestra, cota más estrecha');
   });
+
+  it('[TC-1195][REQ-C02][RN-02] 2000 usos con emergencias declaradas o caducadas: el dominio coincide con el oráculo (0 fallos)', () => {
+    const r = ejecutarUsoEstadistico({ semilla: 20261226, corridas: 2000, conEmergencias: true });
+    assert.equal(r.fallos, 0, JSON.stringify(r.primerosFallos, null, 1));
+    assert.ok(r.operaciones > 10_000 && r.aceptadas > 1000 && r.rechazadas > 1000);
+  });
+
+  for (const m of ['sin-tope-emergencia', 'sin-vigencia-emergencia'] as const) {
+    it(`[TC-1196][REQ-C02] el motor detecta el defecto inyectado en el oráculo de emergencia: ${m}`, () => {
+      const r = ejecutarUsoEstadistico({ semilla: 20261226, corridas: 2000, conEmergencias: true, mutante: m });
+      assert.ok(r.fallos > 0, `el mutante ${m} no fue detectado`);
+    });
+  }
 });

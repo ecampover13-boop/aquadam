@@ -1,0 +1,74 @@
+{
+  "generadoPor": "pnpm cleanroom:certificar",
+  "alcance": "Agregado Maniobra con las emergencias de REQ-C02 (declaradas o caducadas, tope de 80 %, paso de emergencia de 80 puntos). No incluye la MFA, la base de datos ni el actuador.",
+  "semilla": 20261226,
+  "segundos": 25.5,
+  "muestra": {
+    "corridas": 100000,
+    "operaciones": 1287803,
+    "aceptadas": 541903,
+    "rechazadas": 724812,
+    "porOperacion": {
+      "solicitar": 682211,
+      "simular": 142287,
+      "cancelar": 50343,
+      "vigilar": 23702,
+      "rechazar": 45560,
+      "autorizar": 165751,
+      "iniciar": 71800,
+      "fallo-envio": 19558,
+      "confirmarManual": 29999,
+      "confirmarEjecucion": 56592
+    }
+  },
+  "cobertura": {
+    "estadosVisitados": [
+      "AUTORIZADA",
+      "CANCELADA",
+      "CONFIRMADA_MANUAL",
+      "EJECUTADA",
+      "EN_EJECUCION",
+      "RECHAZADA",
+      "REQUIERE_MANUAL",
+      "SIMULADA",
+      "SOLICITADA"
+    ],
+    "transicionesCubiertas": 12,
+    "transicionesPosibles": 12
+  },
+  "fallos": 0,
+  "corridasConFallo": 0,
+  "primerosFallos": [],
+  "certificacion": {
+    "porOperacion": {
+      "confianza95": {
+        "confiabilidadMinima": 0.9999976737678129,
+        "fallosMaximosPorMillon": 2.326232187044308
+      },
+      "confianza99": {
+        "confiabilidadMinima": 0.999996424016754,
+        "fallosMaximosPorMillon": 3.5759832459070218
+      }
+    },
+    "porCorrida": {
+      "confianza95": {
+        "confiabilidadMinima": 0.9999700431259805
+      },
+      "confianza99": {
+        "confiabilidadMinima": 0.9999539493585035
+      }
+    }
+  },
+  "deteccionDeDefectos": [
+    {
+      "mutante": "sin-tope-emergencia",
+      "corridasHastaDetectar": 10,
+      "fallosEn2000Corridas": 128
+    },
+    {
+      "mutante": "sin-vigencia-emergencia",
+      "corridasHastaDetectar": 2,
+      "fallosEn2000Corridas": 1168
+    }
+  ]
+}
