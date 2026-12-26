@@ -7,5 +7,7 @@ module.exports = {
   testRegex: '__tests__/infrastructure/.*\\.int-spec\\.ts$',
   transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: { experimentalDecorators: true, emitDecoratorMetadata: true } }] },
   testEnvironment: 'node',
+  // Las suites comparten una sola base y la misma compuerta de referencia: se ejecutan una tras otra.
+  maxWorkers: 1,
   reporters: ['default', ['jest-junit', { outputDirectory: 'reports', outputName: 'junit-integracion.xml' }]],
 };
