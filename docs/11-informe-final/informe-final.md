@@ -16,7 +16,7 @@ Principio del curso: **lo que no tiene evidencia, no existe.** Cada afirmación 
 | Línea base anterior | `v1.0.0` (LB-1), commit `451431e` |
 | Repositorio | `github.com/ecampover13-boop/aquadam` (privado). **Pendiente del responsable:** dar acceso de lectura al docente antes de la defensa (GitHub, Settings, Collaborators) |
 | Versión de este informe | Es el elemento de configuración `CI-DOC-01` y se controla en la rama `develop`. No puede nombrar su propio commit: la versión exacta es la que muestra `git log -1 -- docs/11-informe-final/informe-final.md`. `b6f05df` identifica el producto, no el informe. Entrará a una línea base cuando el responsable cree el siguiente tag |
-| Fecha del informe | 2026-12-24 |
+| Fecha del informe | 2026-12-26 |
 
 Cómo reconstruir el estado exacto de cada línea base: `git checkout v1.0.0` o `git checkout v2.0.0`, y comparar con los manifiestos `docs/07-scm/lineas-base/<tag>.manifiesto.json` (huella SHA-256 de cada elemento de configuración). Comando: `pnpm scm:manifiesto <tag>`.
 
@@ -27,8 +27,8 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 **Qué se demuestra con evidencia**
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
-- Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador, emergencias ni MFA.
-- Pruebas ejecutadas el 2026-12-24 en `develop`: 176 de dominio y aplicación, 76 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 304 unitarias aprobadas y 0 fallidas, más 2 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
+- Pruebas ejecutadas el 2026-12-26 en `develop`: 179 de dominio y aplicación, 78 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 309 unitarias aprobadas y 0 fallidas, más 10 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
@@ -36,7 +36,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - Disponibilidad de 30 días, usabilidad (SUS) y pruebas en Android real: no hay datos.
 - Pruebas de seguridad dinámicas (ZAP) ni pruebas de integración de la API más allá de la regla RN-03.
 - Comportamiento de sensores y actuador reales: todo es simulado, y 6 de las 15 métricas no cumplen su umbral (sección 13).
-- La vivacidad de RN-14 con las emergencias de REQ-C02 y un modelo propio de la MFA (sección 9).
+- Un modelo propio de la MFA (sección 9).
 
 **Dictamen:** certificado **con reservas** para las reglas de seguridad de la maniobra; **no certificado** para disponibilidad, rendimiento y operación en campo; **no demostrado** para usabilidad y Android (sección 16).
 
@@ -152,8 +152,8 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 - **El motor sí detecta defectos:** de 5 defectos inyectados (entre ellos el real H-01), los 5 se encuentran, el más difícil en 100 corridas.
 - **Qué reveló:** RN-03 (una maniobra activa por compuerta) no pertenece al agregado sino al caso de uso y al índice único de la base de datos.
 - **Comparación con detectar y corregir:** los defectos de reglas de negocio (H-01, H-03) se encontraron tarde, por la formalización y no por las pruebas; Cleanroom los habría anticipado al escribir la especificación.
-- **Límite:** certifica el dominio de `v1.0.0` con un modelo de uso supuesto (cada operación tiene una probabilidad que fijamos nosotros), no la base de datos, la red ni el actuador. **No se volvió a certificar con las emergencias de REQ-C02 ni con la MFA**; para esas partes valen las pruebas unitarias y el modelo con `--c02`, no la cifra de 0.99997.
-- **Evidencia:** `docs/06-cleanroom/expediente-cleanroom.md`, `docs/06-cleanroom/datos/certificacion.json`. Repetir: `pnpm cleanroom:certificar`.
+- **Límite:** certifica el dominio de `v1.0.0` con un modelo de uso supuesto (cada operación tiene una probabilidad que fijamos nosotros), no la base de datos, la red ni el actuador. Una **segunda campaña** de 100 000 corridas incluye las emergencias de REQ-C02 (0 fallos en 1 287 803 operaciones; dos defectos inyectados se detectan en 2 y 10 corridas). **La MFA sigue sin certificarse con este método**; la cubren las pruebas unitarias y las de la base real.
+- **Evidencia:** `docs/06-cleanroom/expediente-cleanroom.md`, `docs/06-cleanroom/datos/certificacion.json` y `certificacion-c02.json`. Repetir: `pnpm cleanroom:certificar`.
 
 ## 8. Especificación funcional y formal (fase 4)
 
@@ -165,10 +165,10 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 ## 9. Modelado y verificación (fase 5)
 
 - **Qué se hizo:** modelo TLA+ de la maniobra (`models/gate-control/`), verificado con TLC 1.8.0. 19 ejecuciones en LB-1 y 6 más para el incidente, todas con el resultado esperado.
-- **Resultados:** invariantes de seguridad se cumplen en 3 configuraciones (hasta 24 475 156 estados); los 9 estados son alcanzables; la vivacidad de RN-14 se cumple con el vigilante y **se viola sin él** (la maniobra queda en ejecución para siempre).
+- **Resultados:** invariantes de seguridad se cumplen en 3 configuraciones (hasta 24 475 156 estados); los 9 estados son alcanzables; la vivacidad de RN-14 se cumple con el vigilante y **se viola sin él** (la maniobra queda en ejecución para siempre). **Con las emergencias de REQ-C02 la vivacidad de RN-14 también se cumple** (1 976 848 estados distintos, equidad débil de las acciones del sistema, 2026-12-26).
 - **Los mutantes prueban las propiedades:** quitar la última verificación, RN-06 o RN-05 produce contraejemplos de 6, 4 y 6 pasos.
 - **Comportamientos no previstos (contraejemplos):** L-1 (la evacuación se revoca después de la última verificación), H-04 y la ausencia del vigilante. Están explicados, no ocultos.
-- **Límite:** la verificación es **acotada** (1 a 2 compuertas, 2 a 3 maniobras, 2 usuarios, 5 aperturas); no cubre base de datos, permisos ni concurrencia real. **La vivacidad de RN-14 no se volvió a verificar sobre el modelo extendido de REQ-C02**, y la MFA no tiene modelo propio.
+- **Límite:** la verificación es **acotada** (1 a 2 compuertas, 2 a 3 maniobras, 2 usuarios, 5 aperturas); no cubre base de datos, permisos ni concurrencia real. La MFA no tiene modelo propio.
 - **Qué cubre RN-04 y RN-13:** el modelo las verifica (invariantes INV-08 e INV-09) aunque la especificación formal no las incluye; por eso hay dos conjuntos distintos y se listan por separado en la sección 2.
 - **MFA sin modelo propio:** la MFA es una condición que se evalúa **antes** de las reglas del dominio y no cambia la máquina de estados de la maniobra, por eso no se agregó al modelo. Lo que la cubre son 25 pruebas (TC-1168 a TC-1192): una por cada operación crítica (solicitar, autorizar, ejecutar y declarar emergencia: 4 de 4 exigen la verificación), el rechazo de un código repetido, el bloqueo tras 5 fallos y la caducidad de la ventana de 10 minutos. Es una enumeración de 4 casos, no una verificación exhaustiva de estados; modelarla en TLA+ queda como mejora.
 - **Evidencia:** `docs/05-modelo-formal/expediente-verificacion.md` y `docs/05-modelo-formal/resultados/`. Repetir: `pnpm modelo:verificar`.
@@ -257,17 +257,17 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
-| Dominio y aplicación | 176 | 176 | 0 | 2026-12-24, `develop` |
-| Herramientas de medición | 76 | 76 | 0 | 2026-12-24, `develop` |
+| Dominio y aplicación | 179 | 179 | 0 | 2026-12-26, `develop` |
+| Herramientas de medición | 78 | 78 | 0 | 2026-12-26, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
 | Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
-| Integración con PostgreSQL real | 2 | 2 | 0 | 2026-12-24, `develop` |
+| Integración con PostgreSQL real | 10 | 10 | 0 | 2026-12-26, `develop` |
 | e2e web (3 navegadores) | 35 | 35 | 0 | verificación completa de RFC-001, antes de `v2.0.0` |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **345** | **345** | **0** | |
+| **Total** | **358** | **358** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 345 pruebas ni con las 176 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 358 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -284,7 +284,7 @@ Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **3
 | Requisito original y nuevo | REQ-C01/RN-02 (más de 40 % exige evacuación) contra REQ-C02 (hasta 80 % por emergencia) | catálogo, sección 4 |
 | Propiedades afectadas | P-01 (seguro al avanzar) y RN-04 (paso de 20 puntos) | `incidente-req-c02.md`, sección 4 |
 | Estado imposible | Con la emergencia declarada se llega a una solicitud de 60 % sin evacuación (3 estados); llegar a 80 % desde cerrada en una sola maniobra es inalcanzable con paso de 20 | `resultados/c02-contradiccion.txt`, `c02-meta-paso-actual.txt` |
-| Verificación | 6 ejecuciones de TLC, todas con el resultado esperado; la regla revisada se cumple en 1 976 848 estados | `resultados/resumen-c02.json` |
+| Verificación | 7 ejecuciones de TLC (incluye la vivacidad de RN-14), todas con el resultado esperado; la regla revisada se cumple en 1 976 848 estados | `resultados/resumen-c02.json` |
 | Decisión técnica | D-1 tope 80 %; D-2 declara INGENIERO o ADMIN con justificación y caducidad de 60 min; D-3 paso de emergencia hasta 80 puntos; D-4 se mantienen RN-03, RN-05, RN-06, RN-13 y RN-14. Aprobadas el 2026-12-24 | `incidente-req-c02.md`, secciones 5 y 7 |
 | Implementación | 26 pruebas (TC-1142 a TC-1167), SC-018, riesgo R-19 | matriz maestra, fila REQ-C02 |
 
@@ -300,7 +300,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 
 | Área | Dictamen | Fundamento |
 |---|---|---|
-| Reglas de seguridad de la maniobra (RN-02 a RN-06, RN-13, RN-14, REQ-C01, REQ-C02) | **Certificado con reservas** | Especificación, modelo verificado, mutantes, certificación estadística y 176 pruebas coinciden entre sí (0 contradicciones) |
+| Reglas de seguridad de la maniobra (RN-02 a RN-06, RN-13, RN-14, REQ-C01, REQ-C02) | **Certificado con reservas** | Especificación, modelo verificado, mutantes, certificación estadística y 179 pruebas coinciden entre sí (0 contradicciones) |
 | Trazabilidad | **Certificado** | 45 filas, 12 huecos declarados, 0 contradicciones, generada y verificada por la integración continua |
 | Control de configuración y cambios | **Certificado con una irregularidad declarada** | Líneas base reconstruibles con SHA-256; el tag `v2.0.0` se movió una vez (SC-020) |
 | Seguridad | **Certificado con reservas** | 17 de 20 riesgos con control; sin pruebas dinámicas; MFA sin probar en teléfono real |
@@ -313,12 +313,12 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 
 | N.º | Reserva | Efecto |
 |---|---|---|
-| 1 | La verificación del modelo es **acotada** y la vivacidad de RN-14 no se repitió con las emergencias | Las propiedades valen para las cotas probadas |
-| 2 | La certificación Cleanroom no incluye emergencias ni MFA | M-12 vale para el dominio de LB-1 con un uso supuesto |
+| 1 | La verificación del modelo es **acotada** (la vivacidad de RN-14 sí se repitió con las emergencias) | Las propiedades valen para las cotas probadas |
+| 2 | La certificación Cleanroom incluye las emergencias (segunda campaña) pero no la MFA | Las cifras valen para el dominio con un uso supuesto |
 | 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9) ni prueba con una aplicación autenticadora real | R-18 baja a Medio, no a Bajo |
 | 4 | RF-01, RF-02, RF-10 y RN-08 son críticos pero no están formalizados | Se apoyan solo en pruebas |
 | 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5) y H-05 está aplazada | M-14 no cumple |
-| 6 | Pruebas de integración de la API contra PostgreSQL: solo 2 casos (RN-03); el resto del paso de la integración continua corre sin casos | Solo se valida el SQL y el sistema completo manual de `v0.1.0` |
+| 6 | Pruebas de integración de la API contra PostgreSQL: 10 casos (RN-03, MFA y emergencias); no cubren inicio de sesión, alertas ni lecturas | Lo no cubierto se apoya en el SQL y en el sistema completo manual de `v0.1.0` |
 | 7 | Todo dato de sensores y actuador es simulado; el ESP32 real no se probó | Ninguna afirmación sobre equipos reales |
 
 ### 16.3 Incumplimientos del documento del curso
@@ -328,14 +328,14 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 | Exigencia | Estado | Qué falta | Plan propuesto |
 |---|---|---|---|
 | Web y móvil comparten servicios y datos (14.1, 14.5) | Cumplido en código, **no demostrado en el APK entregable** | Compilar el APK contra la API real, probarlo en emulador y mostrar que una maniobra creada en el móvil aparece en la web | `pnpm mobile:apk:api`, emulador Pixel 7, 2026-12-27 |
-| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Dejar corriendo `pnpm disponibilidad` desde 2026-12-25 y reportar una medición corta, declarada como parcial |
-| Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Cuestionario a 5 personas o más, hasta 2026-12-27 |
+| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Monitor iniciado el 2026-12-26 a las 19:24 UTC contra `localhost:8080` durante 4 horas como máximo (`reports/disponibilidad-corta.jsonl`); se reporta como medición parcial |
+| Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Protocolo, cuestionario y calculadora listos (`docs/12-usabilidad/`; el puntaje se calcula con `node scripts/sus.mjs`). Falta aplicarlo a 5 personas o más, hasta 2026-12-27 |
 | Pruebas móviles en dispositivos declarados (RNF-09) | Incumplido | Android real o emulador | Junto con la primera fila |
 | Rendimiento (RNF-06) | Incumplido | p95 de 481 ms contra 300 ms | Mejorar o justificar la meta; medir con servidor y generador separados |
-| Pruebas de integración (15.7) | **Parcial** | Solo RN-03 tiene pruebas con la base real (TC-1193, TC-1194) | Agregar MFA y emergencias contra la base real |
+| Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real: 10 de 10. Faltan inicio de sesión, alertas y lecturas | Ejecutadas; el resto queda declarado |
 | Pruebas de seguridad dinámicas (15.7) | Parcial | ZAP, inyección y autorización sistemática | ZAP en modo baseline contra el entorno de pruebas (requiere descargar su imagen de Docker, con permiso del responsable) |
-| Certificación Cleanroom con REQ-C02 | Parcial | Repetir las corridas con emergencias | Extender el modelo de uso del dominio |
-| Vivacidad de RN-14 en el modelo extendido | Parcial | Repetir TLC con la propiedad de vivacidad y `--c02` | Una ejecución adicional de `pnpm modelo:verificar` |
+| Certificación Cleanroom con REQ-C02 | **Hecho el 2026-12-26** | 0 fallos en 1 287 803 operaciones; defectos inyectados detectados en 2 y 10 corridas (`certificacion-c02.json`). La MFA sigue fuera | — |
+| Vivacidad de RN-14 en el modelo extendido | **Hecho el 2026-12-26** | Se cumple en 1 976 848 estados distintos (`resultados/c02-vivacidad.txt`) | — |
 
 ### 16.4 Riesgos residuales
 
@@ -355,12 +355,12 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 
 | Evidencia | Se obtuvo sobre | Vale para `v2.0.0` |
 |---|---|---|
-| Modelo TLA+ y 19 ejecuciones | `v1.0.0` (LB-1) | Sí para RN-02 a RN-06, RN-13 y RN-14; con emergencias solo las 6 ejecuciones `--c02` de invariantes; la vivacidad de RN-14 no se repitió |
-| Certificación Cleanroom (0.99997) | `v1.0.0` | Solo parcial: no incluye REQ-C02 ni MFA |
+| Modelo TLA+ y 19 ejecuciones | `v1.0.0` (LB-1) | Sí para RN-02 a RN-06, RN-13 y RN-14; con emergencias, las 7 ejecuciones `--c02` (invariantes y vivacidad de RN-14, 2026-12-26) |
+| Certificación Cleanroom (0.99997) | `v1.0.0`; segunda campaña con REQ-C02 el 2026-12-26 en `develop` | Parcial: la segunda campaña es posterior a `v2.0.0`; no incluye la MFA |
 | Datos de confiabilidad (720 h) | Escenario simulado, no depende de la versión | No describe equipos reales |
 | M-09 y M-15 (recuperación, latencia) | `v1.0.0` | No se repitieron tras RFC-001 (`rfc-001-mfa.md`, sección 9) |
 | Pruebas unitarias, e2e y matriz | `develop` posterior a `v2.0.0` y verificación completa de RFC-001 | Sí |
-| Prueba con PostgreSQL real (TC-1193) | `develop`, 2026-12-24 | No: es posterior a `v2.0.0` |
+| Pruebas con PostgreSQL real (TC-1193, TC-1194, TC-1197 a TC-1204) | `develop`, 2026-12-24 y 2026-12-26 | No: son posteriores a `v2.0.0` |
 
 ## 17. Conclusiones
 
@@ -407,7 +407,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 
 ### 18.3 Cambios posteriores a v2.0.0
 
-Están en `develop` y no pertenecen todavía a ninguna línea base: SC-022 (la solicitud rechazada por RN-03 sale con el código `MANIOBRA_ACTIVA_EXISTENTE`; pruebas TC-1193 y TC-1194), este informe y sus cuatro figuras (`docs/11-informe-final/figuras/`), y la versión en Word.
+Están en `develop` y no pertenecen todavía a ninguna línea base: SC-022 (la solicitud rechazada por RN-03 sale con el código `MANIOBRA_ACTIVA_EXISTENTE`; pruebas TC-1193 y TC-1194), SC-023 (vivacidad de RN-14 con emergencias, Cleanroom con REQ-C02, pruebas con la base real de MFA y emergencias, protocolo SUS), este informe y sus cuatro figuras (`docs/11-informe-final/figuras/`), y la versión en Word.
 
 ### 18.4 Documentos de apoyo
 

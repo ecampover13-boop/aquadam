@@ -1,7 +1,7 @@
 {
   "generadoPor": "pnpm cleanroom:certificar",
   "semilla": 20261224,
-  "segundos": 25.8,
+  "segundos": 26.3,
   "muestra": {
     "corridas": 100000,
     "operaciones": 1308826,

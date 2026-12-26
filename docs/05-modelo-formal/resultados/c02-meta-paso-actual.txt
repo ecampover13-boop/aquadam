@@ -29,12 +29,12 @@ Computed 4 initial states...
 Computed 8 initial states...
 Computed 16 initial states...
 Finished computing initial states: 24 distinct states generated at (fecha).
-Progress(13) at (fecha): 1.193.291 states generated (1.193.291 s/min), 377.404 distinct states found (377.404 ds/min), 139.661 states left on queue.
+Progress(13) at (fecha): 1.272.527 states generated (1.272.527 s/min), 398.070 distinct states found (398.070 ds/min), 143.363 states left on queue.
 Model checking completed. No error has been found.
   Estimates of the probability that TLC did not check all reachable states
   because two distinct states had the same fingerprint:
   calculated (optimistic):  val = 7.2E-7
-  based on the actual fingerprints:  val = 8.6E-6
+  based on the actual fingerprints:  val = 4.5E-8
 8736504 states generated, 1976848 distinct states found, 0 states left on queue.
 The depth of the complete state graph search is 23.
 The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 8 and the 95th percentile is 6).

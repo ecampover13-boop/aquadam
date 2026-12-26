@@ -79,4 +79,4 @@ State 3: <SolicitarE(1,g1,60,u1) line 45, col 5 to line 59, col 67 of module Gat
 268 states generated, 135 distinct states found, 87 states left on queue.
 The depth of the complete state graph search is 3.
 Finished at (fecha)
-Trace exploration spec path: .\GateControlEmergencia_TTrace_1798158746.tla
+Trace exploration spec path: .\GateControlEmergencia_TTrace_1798312666.tla

@@ -129,6 +129,22 @@ Una certificación con 0 fallos solo vale si el motor detecta fallos cuando exis
 
 El defecto H-01 es el más difícil de ver porque exige una simulación con edad exacta de 15:00. Aun así el motor lo encuentra en 100 corridas. TC-1113 repite estas 5 comprobaciones en cada `pnpm test`.
 
+### 6.4 Segunda campaña: con las emergencias de REQ-C02 (2026-12-26)
+
+El motor acepta la opción `conEmergencias`: en cada paso la emergencia se declara o deja de estar vigente al azar, el 40 % de las solicitudes son de emergencia y el oráculo aplica el tope de 80 % y la vigencia (D-1 a D-3). Sin la opción el generador consume los mismos números que en `v1.0.0`, así que la muestra de la sección 6.2 no cambia.
+
+| Dato | Valor |
+|---|---|
+| Semilla | 20261226 |
+| Corridas / operaciones | 100 000 / 1 287 803 (541 903 aceptadas, 724 812 rechazadas) |
+| **Fallos** | **0** |
+| Confiabilidad por corrida, 95 % de confianza | **al menos 0.99997** |
+| Confiabilidad por operación, 95 % | al menos 0.9999977 |
+| Defecto inyectado `sin-vigencia-emergencia` (emergencia caducada aceptada) | detectado en 2 corridas |
+| Defecto inyectado `sin-tope-emergencia` (apertura sobre 80 % aceptada) | detectado en 10 corridas |
+
+Datos: `docs/06-cleanroom/datos/certificacion-c02.json`. Pruebas en cada `pnpm test`: TC-1195 (0 fallos en 2 000 corridas) y TC-1196 (los dos defectos se detectan). **Sigue sin incluir** la MFA, la base de datos ni el actuador.
+
 ## 7. Qué reveló la aplicación de Cleanroom
 
 1. **Cero fallos** del dominio frente al oráculo, con fronteras cargadas. El dominio ya cumple la especificación.
@@ -163,7 +179,7 @@ El defecto H-01 es el más difícil de ver porque exige una simulación con edad
 
 1. **No hay equipo independiente.** Cleanroom separa a quien especifica y diseña de quien certifica. Aquí el mismo autor escribió el código, el oráculo y la revisión. El oráculo se escribió desde la especificación y no desde el código, pero el sesgo del autor puede repetirse en los dos.
 2. **El modelo de uso es una suposición.** No hay uso real medido: la plataforma no ha operado. Los pesos del modelo son razonables, no observados. Con otro perfil de uso la cifra cambia.
-3. **Solo se certifica el dominio.** No cubre HTTP, la base de datos, el actuador real ni RN-03 (ver 7.2). Esas capas se cubren con pruebas de integración (todavía pendientes en CI, bloque 14) y con el modelo formal.
+3. **Solo se certifica el dominio.** No cubre HTTP, la base de datos, el actuador real ni RN-03 (ver 7.2). Esas capas se cubren con pruebas de integración (hay 10 casos con PostgreSQL real, ver 6.4 y el informe final) y con el modelo formal.
 4. **Dependencia de orden en V-8 y V-11.** `iniciarEjecucion` y `confirmarManual` modifican la compuerta antes de `transitar`. Es correcto hoy porque `exigirEstado` va primero, pero un cambio de orden rompería la atomicidad. La certificación lo detectaría (comprobación de rechazos sin cambios), no una revisión informal.
 5. **El oráculo y el dominio comparten constantes** (40, 20, 15 min, 30 s) copiadas de la especificación. Si el catálogo cambiara, las dos cosas deben cambiar a la vez (TC-1106 y TC-1101 comparan esos valores).
 6. El resultado vale **para la versión del código en que se corrió**. Cualquier cambio de dominio exige repetir `pnpm cleanroom:certificar`; la muestra chica corre en cada `pnpm test`.

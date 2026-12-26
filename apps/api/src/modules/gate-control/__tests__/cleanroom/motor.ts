@@ -25,6 +25,9 @@ const LIM = 40;
 const PASO = 20;
 const VIG_MS = 15 * 60_000;
 const ACK_MS = 30_000;
+// REQ-C02 (decisiones D-1 a D-3): tope y paso de emergencia
+const TOPE_EMERG = 80;
+const PASO_EMERG = 80;
 
 /** Tabla de transiciones TRANSCRITA de la especificación (no importada del dominio). */
 const TABLA: Record<string, string[]> = {
@@ -38,13 +41,17 @@ const TABLA: Record<string, string[]> = {
 const TERMINALES = Object.keys(TABLA).filter((e) => TABLA[e].length === 0);
 
 /** Defectos que se inyectan en el ORÁCULO para comprobar que el motor los detecta (equivale a probar un código defectuoso). */
-export type Mutante = 'vigencia-inclusiva' | 'paso-cero' | 'limite-inclusivo' | 'sin-segregacion' | 'ack-sin-comparar';
+export type Mutante = 'vigencia-inclusiva' | 'paso-cero' | 'limite-inclusivo' | 'sin-segregacion' | 'ack-sin-comparar'
+  // REQ-C02: defectos inyectados en el oráculo de emergencia
+  | 'sin-tope-emergencia' | 'sin-vigencia-emergencia';
 
 export interface Opciones {
   semilla: number;
   corridas: number;
   pasosMaxPorCorrida?: number;
   mutante?: Mutante;
+  /** REQ-C02: incluye declarar/levantar emergencias y solicitar maniobras de emergencia. Sin esto el consumo del generador no cambia (reproduce la muestra de LB-1). */
+  conEmergencias?: boolean;
   /** Si se da, recibe una línea por operación (para reproducir y entender un fallo). */
   traza?: (linea: string) => void;
 }
@@ -128,7 +135,16 @@ class Oraculo {
   }
 
   private supera(o: number): boolean { return this.mutante === 'limite-inclusivo' ? o >= LIM : o > LIM; }
-  private seguro(o: number, evac: boolean): boolean { return !this.supera(o) || evac; }
+  esEmerg = false;
+  private seguro(o: number, evac: boolean): boolean { return this.codigoSeguridad(o, evac, false) === null; }
+  /** Código que debe lanzar la regla de apertura (RN-02 y su excepción REQ-C02), o null si la apertura es segura. */
+  private codigoSeguridad(o: number, evac: boolean, emV: boolean, esEm = this.esEmerg): string | null {
+    if (!this.supera(o) || evac) return null;
+    if (!esEm) return 'APERTURA_EXCEDE_LIMITE_SIN_EVACUACION';
+    if (!emV && this.mutante !== 'sin-vigencia-emergencia') return 'EMERGENCIA_NO_VIGENTE';
+    if (o > TOPE_EMERG && this.mutante !== 'sin-tope-emergencia') return 'APERTURA_EXCEDE_TOPE_EMERGENCIA';
+    return null;
+  }
   private vigente(ahora: number): boolean {
     if (this.simuladaMs === null) return false;
     const edad = ahora - this.simuladaMs;
@@ -137,18 +153,21 @@ class Oraculo {
   private transicion(destino: string): boolean { return this.estado !== null && TABLA[this.estado].includes(destino); }
   private invalida(destino: string): Rechazo | null { return this.transicion(destino) ? null : { ok: false, codigos: ['TRANSICION_INVALIDA'] }; }
 
-  solicitar(objetivo: number, evac: boolean): Esperado | Rechazo {
+  solicitar(objetivo: number, evac: boolean, esEm = false, emV = false): Esperado | Rechazo {
     const codigos: string[] = [];
     if (this.estadoC === 'FUERA_SERVICIO') codigos.push('COMPUERTA_FUERA_DE_SERVICIO');
     if (!Number.isInteger(objetivo) || objetivo < 0 || objetivo > 100) codigos.push('APERTURA_FUERA_DE_RANGO');
     else {
       if (objetivo === this.apertura && this.mutante !== 'paso-cero') codigos.push('SIN_CAMBIO_DE_APERTURA');
-      if (Math.abs(objetivo - this.apertura) > PASO) codigos.push('PASO_MAXIMO_EXCEDIDO');
-      if (!this.seguro(objetivo, evac)) codigos.push('APERTURA_EXCEDE_LIMITE_SIN_EVACUACION');
+      if (esEm && objetivo <= LIM) codigos.push('VALIDACION');
+      if (Math.abs(objetivo - this.apertura) > (esEm ? PASO_EMERG : PASO)) codigos.push('PASO_MAXIMO_EXCEDIDO');
+      const cs = this.codigoSeguridad(objetivo, evac, emV, esEm);
+      if (cs) codigos.push(cs);
     }
     return codigos.length ? { ok: false, codigos } : { ok: true };
   }
-  aplicarSolicitar(objetivo: number, usuario: string): void {
+  aplicarSolicitar(objetivo: number, usuario: string, esEm = false): void {
+    this.esEmerg = esEm;
     this.estado = 'SOLICITADA'; this.objetivo = objetivo; this.anterior = this.apertura;
     this.solicitante = usuario; this.autorizador = null; this.simuladaMs = null; this.ejecucionMs = null;
   }
@@ -156,22 +175,24 @@ class Oraculo {
   simular(): Esperado | Rechazo { return this.invalida('SIMULADA') ?? { ok: true }; }
   aplicarSimular(ahora: number): void { this.estado = 'SIMULADA'; this.simuladaMs = ahora; }
 
-  autorizar(usuario: string, ahora: number, evac: boolean): Esperado | Rechazo {
+  autorizar(usuario: string, ahora: number, evac: boolean, emV = false): Esperado | Rechazo {
     const inv = this.invalida('AUTORIZADA');
     if (inv) return inv;
     const codigos: string[] = [];
     if (usuario === this.solicitante && this.mutante !== 'sin-segregacion') codigos.push('SEGREGACION_FUNCIONES');
     if (!this.vigente(ahora)) codigos.push('SIMULACION_REQUERIDA');
-    if (!this.seguro(this.objetivo, evac)) codigos.push('APERTURA_EXCEDE_LIMITE_SIN_EVACUACION');
+    const cs = this.codigoSeguridad(this.objetivo, evac, emV);
+    if (cs) codigos.push(cs);
     return codigos.length ? { ok: false, codigos } : { ok: true };
   }
   aplicarAutorizar(usuario: string): void { this.estado = 'AUTORIZADA'; this.autorizador = usuario; }
 
-  iniciar(evac: boolean): Esperado | Rechazo {
+  iniciar(evac: boolean, emV = false): Esperado | Rechazo {
     const inv = this.invalida('EN_EJECUCION');
     if (inv) return inv;
     const codigos: string[] = [];
-    if (!this.seguro(this.objetivo, evac)) codigos.push('APERTURA_EXCEDE_LIMITE_SIN_EVACUACION');
+    const cs = this.codigoSeguridad(this.objetivo, evac, emV);
+    if (cs) codigos.push(cs);
     if (this.estadoC === 'FUERA_SERVICIO') codigos.push('COMPUERTA_FUERA_DE_SERVICIO');
     return codigos.length ? { ok: false, codigos } : { ok: true };
   }
@@ -240,6 +261,7 @@ export function ejecutarUsoEstadistico(op: Opciones): Resultado {
     });
     const orac = new Oraculo(aperturaInicial, estadoC, op.mutante);
     let evac = r() < 0.5;
+    let emV = false; // REQ-C02: emergencia declarada y vigente
     let ahora = T0;
     let man: Maniobra | null = null;
     let maniobrasCreadas = 0;
@@ -251,7 +273,8 @@ export function ejecutarUsoEstadistico(op: Opciones): Resultado {
 
     for (let paso = 0; paso < pasosMax; paso++) {
       if (r() < 0.08) evac = !evac; // el entorno cambia la evacuación en cualquier momento
-      const ctx = () => ({ evacuacionConfirmada: evac, ahora: new Date(ahora) });
+      if (op.conEmergencias && r() < 0.1) emV = !emV; // se declara o caduca/levanta una emergencia
+      const ctx = () => ({ evacuacionConfirmada: evac, emergenciaVigente: emV, ahora: new Date(ahora) });
 
       // Elección de la operación según el modelo de uso (80 %) o ruido uniforme (20 %: uso erróneo)
       let operacion: Op | 'tiempo';
@@ -275,18 +298,19 @@ export function ejecutarUsoEstadistico(op: Opciones): Resultado {
       switch (operacion) {
         case 'solicitar': {
           const raro = r() < 0.04;
+          const esEm = !!op.conEmergencias && r() < 0.4;
           const obj = raro
             ? OBJETIVOS_RAROS[Math.floor(r() * OBJETIVOS_RAROS.length)]
             : r() < 0.5
               ? Math.max(0, Math.min(100, orac.apertura + [-20, -19, -1, 1, 19, 20, 21, 25, 0][Math.floor(r() * 9)]))
               : [30, 40, 41, 60, 80, 100][Math.floor(r() * 6)];
           const u = usuarioAleatorio();
-          esperado = orac.solicitar(obj, evac);
+          esperado = orac.solicitar(obj, evac, esEm, emV);
           let creada: Maniobra | null = null;
           real = codigoDe(() => {
-            creada = Maniobra.solicitar({ id: `man-${corrida}-${maniobrasCreadas}`, compuerta, aperturaObjetivoPct: obj, justificacion: 'uso estadístico', idempotencyKey: `k-${corrida}-${maniobrasCreadas}`, solicitante: u, contexto: ctx() });
+            creada = Maniobra.solicitar({ id: `man-${corrida}-${maniobrasCreadas}`, compuerta, aperturaObjetivoPct: obj, justificacion: 'uso estadístico', idempotencyKey: `k-${corrida}-${maniobrasCreadas}`, solicitante: u, contexto: ctx(), emergencia: esEm ? { id: 'em-1' } : null });
           });
-          aplicar = () => { man = creada; maniobrasCreadas += 1; orac.aplicarSolicitar(obj, u.id); };
+          aplicar = () => { man = creada; maniobrasCreadas += 1; orac.aplicarSolicitar(obj, u.id, esEm); };
           break;
         }
         case 'simular':
@@ -296,13 +320,13 @@ export function ejecutarUsoEstadistico(op: Opciones): Resultado {
           break;
         case 'autorizar': {
           const u = r() < 0.3 && orac.solicitante ? (USUARIOS.find((x) => x.id === orac.solicitante) ?? ING_A) : (USUARIOS.find((x) => x.id !== orac.solicitante) ?? ING_B);
-          esperado = orac.autorizar(u.id, ahora, evac);
+          esperado = orac.autorizar(u.id, ahora, evac, emV);
           real = man ? codigoDe(() => man!.autorizar(u, ctx())) : 'SIN_MANIOBRA';
           aplicar = () => orac.aplicarAutorizar(u.id);
           break;
         }
         case 'iniciar':
-          esperado = orac.iniciar(evac);
+          esperado = orac.iniciar(evac, emV);
           real = man ? codigoDe(() => man!.iniciarEjecucion(compuerta, ctx())) : 'SIN_MANIOBRA';
           aplicar = () => orac.aplicarIniciar(ahora);
           break;
@@ -376,8 +400,8 @@ export function ejecutarUsoEstadistico(op: Opciones): Resultado {
         const enMan = man.estado === 'EN_EJECUCION' || man.estado === 'REQUIERE_MANUAL';
         if ((compuerta.estado === 'EN_MANIOBRA') !== enMan) fallar(paso, operacion, 'INV-06: estado de compuerta incoherente con la maniobra');
         if (s.autorizadaPor && s.autorizadaPor.id === s.solicitadaPor.id) fallar(paso, operacion, 'INV-04: autorizó quien solicitó');
-        if (Math.abs(s.aperturaObjetivo.valor - s.aperturaAnterior.valor) > PASO || s.aperturaObjetivo.valor === s.aperturaAnterior.valor) fallar(paso, operacion, 'INV-08: paso fuera de regla');
-        if (estadoAntes !== 'EN_EJECUCION' && man.estado === 'EN_EJECUCION' && s.aperturaObjetivo.valor > LIM && !evac) fallar(paso, operacion, 'P-01: inició sobre 40 % sin evacuación');
+        if (Math.abs(s.aperturaObjetivo.valor - s.aperturaAnterior.valor) > (man.esEmergencia ? PASO_EMERG : PASO) || s.aperturaObjetivo.valor === s.aperturaAnterior.valor) fallar(paso, operacion, 'INV-08: paso fuera de regla');
+        if (estadoAntes !== 'EN_EJECUCION' && man.estado === 'EN_EJECUCION' && s.aperturaObjetivo.valor > LIM && !evac && !(man.esEmergencia && emV && s.aperturaObjetivo.valor <= TOPE_EMERG)) fallar(paso, operacion, 'P-01: inició sobre 40 % sin evacuación ni emergencia vigente dentro del tope');
         visitados.add(man.estado);
       }
     }

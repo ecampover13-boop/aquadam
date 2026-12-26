@@ -38,6 +38,7 @@ export const EJECUCIONES_C02 = [
   { nombre: 'c02-seguridad', modulo: 'GateControlEmergencia', esperado: 'ok', que: 'Con la regla revisada (excepción acotada a 80 % y solo en emergencia declarada) se cumplen la regla revisada, el tope, la segregación, la vigencia y el resto de invariantes' },
   { nombre: 'c02-mutante-sin-tope', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Mutante: sin el tope de 80 %, la propiedad del tope lo detecta' },
   { nombre: 'c02-mutante-sin-declaracion', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Mutante: si no se vuelve a comprobar que la emergencia siga declarada, la regla revisada lo detecta' },
+  { nombre: 'c02-vivacidad', modulo: 'GateControlEmergencia', esperado: 'ok', que: 'P-08 sobre el modelo extendido: con las emergencias de REQ-C02, toda ejecución sigue terminando (vivacidad de RN-14 con equidad del vigilante, el operador y el actuador)' },
   { nombre: 'c02-meta-paso-actual', modulo: 'GateControlEmergencia', esperado: 'ok', que: 'Con RN-04 (paso de 20 puntos) la meta de REQ-C02 (cerrada a 80 % en una maniobra) es inalcanzable: segunda contradicción' },
   { nombre: 'c02-meta-paso-relajado', modulo: 'GateControlEmergencia', esperado: 'violacion', que: 'Con el paso de emergencia relajado a 80 puntos la meta sí es alcanzable (el contraejemplo es el camino)' },
 ];

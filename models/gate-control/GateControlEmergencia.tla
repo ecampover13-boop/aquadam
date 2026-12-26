@@ -116,4 +116,13 @@ NoMeta80EnUnaManiobra == \A i \in Ids : ~(st[i] = "EJECUTADA" /\ ant[i] = 0 /\ o
 
 \* Existe una maniobra por encima de LIM sin evacuación (solo posible con la excepción).
 NoSobreLimSinEvac == \A i \in Ids : ~(st[i] \in {"AUTORIZADA", "EN_EJECUCION", "EJECUTADA"} /\ Supera(obj[i]) /\ ~evac)
+\* Vivacidad P-08 sobre la especificación EXTENDIDA con emergencias (la equidad es la de LB-1: el tiempo avanza, el
+\* vigilante actúa, el operador confirma y el actuador responde). Declarar o levantar una emergencia no es una acción justa.
+EquidadE ==
+    /\ WF_varsE(Tick /\ UNCHANGED <<emerg, emI>>)
+    /\ \A i \in Ids : WF_varsE(Vigilante(i) /\ UNCHANGED <<emerg, emI>>)
+    /\ \A i \in Ids : WF_varsE((\E v \in Ap : ConfirmarManual(i, v)) /\ UNCHANGED <<emerg, emI>>)
+    /\ \A i \in Ids : WF_varsE((AckCoincide(i) \/ (\E r \in Ap : AckDiscrepa(i, r)) \/ FalloEnvio(i)) /\ UNCHANGED <<emerg, emI>>)
+SpecEConEquidad == SpecE /\ EquidadE
+
 ================================================================================
