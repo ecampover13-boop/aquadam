@@ -15,3 +15,21 @@
 | Informativo | Aplicación moderna; contenido almacenable | Sin acción |
 
 **Límites:** es la parte pasiva; no se hizo escaneo activo, ni autenticado, ni con las rutas protegidas. No sustituye una prueba de penetración. Los hallazgos **no están corregidos**: se declaran en el informe (sección 16.3).
+
+## Corrección y nueva medición (2026-12-26)
+
+Se corrigieron las cabeceras en `infra/docker/nginx.servidor.conf` mediante `infra/docker/cabeceras-seguridad.conf` (SC-024): `X-Frame-Options`, `Permissions-Policy`, COOP, CORP, Content-Security-Policy y `server_tokens off`. El escaneo se repitió contra una copia temporal de nginx con la misma configuración, en el puerto 8081, para no tocar tus contenedores; informe en `despues/`. La web se abrió con la política activa: hojas de estilo aplicadas, mapa con sus teselas y datos en vivo, sin violaciones en la consola.
+
+| Antes | Después |
+|---|---|
+| 0 fallos, 10 advertencias, 12 alertas | 0 fallos, 6 advertencias, 6 alertas |
+
+| Alerta que queda | Decisión |
+|---|---|
+| CSP `style-src 'unsafe-inline'` (media) | Aceptada: Angular y Leaflet usan estilos en línea. Quitarla exige reescribir la web con nonces |
+| COEP (baja) | Aceptada: activarla bloquearía las teselas de OpenStreetMap, que no envían CORP |
+| IP privada y marca de tiempo Unix en JS (baja) | Falsos positivos probables de código de librerías |
+| Aplicación moderna; contenido almacenable (informativas) | Sin acción |
+| nginx 1.27.5 con vulnerabilidades conocidas (alta) | **No se pudo medir aquí**: la copia usó la misma imagen. Pendiente: actualizar la imagen base (descarga) |
+
+Para que tu servidor use las cabeceras hay que recrear el contenedor de nginx: `pnpm servidor` (el compose ya monta el archivo nuevo).
