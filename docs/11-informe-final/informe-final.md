@@ -333,7 +333,7 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 | Pruebas móviles en dispositivos declarados (RNF-09) | Incumplido | Android real o emulador | Junto con la primera fila |
 | Rendimiento (RNF-06) | Incumplido | p95 de 481 ms contra 300 ms | Mejorar o justificar la meta; medir con servidor y generador separados |
 | Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real: 10 de 10. Faltan inicio de sesión, alertas y lecturas | Ejecutadas; el resto queda declarado |
-| Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo) ejecutado: 0 fallos, 12 alertas de cabeceras y versión de nginx, sin corregir (`docs/02-seguridad/zap/resultado-zap-baseline.md`). Falta el escaneo activo y autenticado | Corregir las cabeceras en `nginx.servidor.conf` y repetir |
+| Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo): 12 alertas de cabeceras y versión de nginx; tras corregir las cabeceras (SC-024) quedan 6, las aceptadas se justifican en `docs/02-seguridad/zap/resultado-zap-baseline.md`. Falta actualizar la imagen de nginx (alerta alta) y el escaneo activo y autenticado | Actualizar la imagen y repetir |
 | Certificación Cleanroom con REQ-C02 | **Hecho el 2026-12-26** | 0 fallos en 1 287 803 operaciones; defectos inyectados detectados en 2 y 10 corridas (`certificacion-c02.json`). La MFA sigue fuera | — |
 | Vivacidad de RN-14 en el modelo extendido | **Hecho el 2026-12-26** | Se cumple en 1 976 848 estados distintos (`resultados/c02-vivacidad.txt`) | — |
 
