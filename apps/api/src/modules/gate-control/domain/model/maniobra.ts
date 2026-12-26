@@ -1,3 +1,4 @@
+import { type MotivoAperturaFisica } from '../policies/apertura-fisica.policy';
 import { AggregateRoot } from '../../../../shared-kernel/domain/aggregate-root';
 import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
@@ -230,6 +231,19 @@ export class Maniobra extends AggregateRoot {
       ? ''
       : ` · DISCREPANCIA: verificada ${verificada.valor}% vs objetivo ${this.props.aperturaObjetivo.valor}%`;
     this.props.motivo = `${this.props.motivo ?? ''} · Operador: ${observaciones}${discrepancia}`.replace(/^ · /, '');
+  }
+
+  /**
+   * H-04: deja constancia (evento) de que la apertura física confirmada violó RN-02 o RN-04.
+   * @req H-04 @req RN-08
+   */
+  registrarAperturaFisicaFueraDeRegla(motivos: MotivoAperturaFisica[], aperturaPct: number, ahora: Date): void {
+    this.registrar({
+      tipo: 'AperturaFisicaFueraDeRegla',
+      agregadoId: this.id,
+      ocurridoEn: ahora,
+      datos: { compuertaId: this.props.compuertaId, aperturaPct, motivos },
+    });
   }
 
   rechazar(motivo: string, ahora: Date): void {
