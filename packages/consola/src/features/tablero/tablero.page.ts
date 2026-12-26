@@ -224,6 +224,7 @@ export class TableroPage {
       case 'COMPUERTA': return `${cod(e.compuertaId)}: apertura ${e.aperturaPct} %`;
       case 'SEMAFORO': return `Semáforo de ${this.consola.embalses().find((x) => x.embalse.id === e.embalseId)?.embalse.nombre}: ${e.anterior} → ${e.actual}`;
       case 'ALERTA': return `Alerta de evacuación: ${e.estado.toLowerCase()}`;
+      case 'APERTURA_FUERA_DE_REGLA': return `${cod(e.compuertaId)}: ALERTA, apertura física ${e.aperturaPct} % fuera de regla (${e.motivos.map((m) => (m === 'SOBRE_LIMITE_SIN_EVACUACION' ? 'sobre 40 % sin evacuación' : 'paso mayor al máximo')).join(' y ')})`;
       case 'SENSOR': return `Sensor cambió a ${e.estado.toLowerCase()}`;
       default: return '';
     }

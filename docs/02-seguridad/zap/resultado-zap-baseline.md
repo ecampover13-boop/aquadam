@@ -30,6 +30,6 @@ Se corrigieron las cabeceras en `infra/docker/nginx.servidor.conf` mediante `inf
 | COEP (baja) | Aceptada: activarla bloquearía las teselas de OpenStreetMap, que no envían CORP |
 | IP privada y marca de tiempo Unix en JS (baja) | Falsos positivos probables de código de librerías |
 | Aplicación moderna; contenido almacenable (informativas) | Sin acción |
-| nginx 1.27.5 con vulnerabilidades conocidas (alta) | **No se pudo medir aquí**: la copia usó la misma imagen. Pendiente: actualizar la imagen base (descarga) |
+| nginx 1.27.5 con vulnerabilidades conocidas (alta) | **Resuelta el 2026-12-26** (SC-025): `infra/compose.servidor.yml` usa `nginx:1.28-alpine` (1.28.3); el informe repetido está en `nginx-1.28/` y ya no la muestra. La imagen web de producción (`web.Dockerfile`, `nginx-unprivileged:1.27-alpine`) sigue en 1.27 |
 
 Para que tu servidor use las cabeceras hay que recrear el contenedor de nginx: `pnpm servidor` (el compose ya monta el archivo nuevo).

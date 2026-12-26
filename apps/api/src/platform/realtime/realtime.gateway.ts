@@ -54,6 +54,8 @@ export class RealtimeGateway implements OnGatewayConnection, OnModuleInit {
         return { tipo: 'SEMAFORO', embalseId: e.agregadoId, anterior: d.anterior, actual: d.actual, ts };
       case 'ManiobraCambioEstado':
         return { tipo: 'MANIOBRA', maniobraId: e.agregadoId, compuertaId: d.compuertaId, estado: d.estado, ts };
+      case 'AperturaFisicaFueraDeRegla':
+        return { tipo: 'APERTURA_FUERA_DE_REGLA', maniobraId: e.agregadoId, compuertaId: d.compuertaId, aperturaPct: d.aperturaPct, motivos: d.motivos, ts };
       case 'CompuertaActualizada':
         return { tipo: 'COMPUERTA', compuertaId: e.agregadoId, aperturaPct: d.aperturaPct, estado: d.estado, ts };
       case 'AlertaCambioEstado':
