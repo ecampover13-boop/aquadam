@@ -139,4 +139,4 @@ State 7: <NextE line 82, col 9 to line 82, col 40 of module GateControlEmergenci
 22249 states generated, 11348 distinct states found, 7765 states left on queue.
 The depth of the complete state graph search is 7.
 Finished at (fecha)
-Trace exploration spec path: .\GateControlEmergencia_TTrace_1798158792.tla
+Trace exploration spec path: .\GateControlEmergencia_TTrace_1798312814.tla
