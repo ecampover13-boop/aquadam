@@ -166,7 +166,13 @@ Get-Content apps/api/database/04_emergencia.sql | docker exec -i aquadam-servido
 Get-Content apps/api/database/05_mfa.sql | docker exec -i aquadam-servidor-db-1 psql -U aquadam -d aquadam -v ON_ERROR_STOP=1 -q
 ```
 
-Sin ellos la verificación en dos pasos y las emergencias fallan (hallazgo de la prueba en teléfono real, `docs/10-movil/prueba-telefono-real.md`).
+Para el segundo sensor de nivel de Las Juntas (`LJ-NIV-02`, SC-029) **no** vuelva a ejecutar todo el script de datos de referencia (duplicaría las zonas). Inserte solo ese sensor y reconstruya el simulador; sin esa fila la API rechaza sus lecturas:
+
+```powershell
+docker exec aquadam-servidor-db-1 psql -U aquadam -d aquadam -c "INSERT INTO sensores_nivel (codigo, embalse_id, tipo, unidad, rango_min, rango_max, salto_maximo) SELECT 'LJ-NIV-02', id, 'NIVEL', 'm', 40, 66, 0.4 FROM embalses WHERE codigo = 'EMB-LJ' ON CONFLICT (codigo) DO NOTHING"
+```
+
+Sin los dos primeros la verificación en dos pasos y las emergencias fallan (hallazgo de la prueba en teléfono real, `docs/10-movil/prueba-telefono-real.md`).
 
 ## 2.5 Registrar un dispositivo (ESP32) y verlo en vivo
 
@@ -190,7 +196,7 @@ Los scripts están en `apps/api/database/`.
    Si el usuario `aquadam` ya existía, el script **no** le cambia la clave (ver «Problemas frecuentes»).
 2. Clic derecho en **Databases** → *Refresh*. Debe aparecer `aquadam`.
 3. **`01_estructura.sql`** — clic derecho en **aquadam** → *Query Tool* → abrir → **F5**. Crea las 15 tablas, restricciones, índices y el disparador de auditoría.
-4. **`02_datos_referencia.sql`** — en el mismo Query Tool de `aquadam` → abrir → **F5**. La tabla final debe mostrar: 15 tablas, 5 roles, 2 embalses, 8 umbrales, 5 compuertas, 8 sensores, 5 zonas.
+4. **`02_datos_referencia.sql`** — en el mismo Query Tool de `aquadam` → abrir → **F5**. La tabla final debe mostrar: 15 tablas, 5 roles, 2 embalses, 8 umbrales, 5 compuertas, 9 sensores, 5 zonas.
 
 Alternativa con psql (los tres pasos de una vez). `psql` busca los archivos en la carpeta actual, así que primero entre en `apps\api\database`. En Windows `psql` no suele estar en el PATH: use la ruta completa.
 

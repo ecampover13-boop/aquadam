@@ -93,7 +93,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 | LB-n | Línea base de configuración (LB-1 = `v1.0.0`, LB-2 = `v2.0.0`) |
 | `CI-xxx-nn` | Elemento de configuración (no confundir con integración continua, que aquí se escribe completa) |
 | OP-n, INV-n, P-nn | Operación, invariante de la especificación y propiedad del modelo |
-| EMB-RC, EMB-LJ | Embalses del escenario; EMB-LJ tiene un único sensor de nivel |
+| EMB-RC, EMB-LJ | Embalses del escenario; los dos tienen 2 sensores de nivel desde SC-029 (EMB-LJ tenía uno) |
 | ACK | Confirmación del actuador |
 | TOCTOU | Cambio del dato entre que se verifica y se usa; por eso RN-02 se verifica tres veces |
 | TLA+, TLC | Lenguaje de especificación formal y su verificador de modelos |
@@ -131,17 +131,17 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 
 - **Qué se hizo:** matriz Fallo → Frecuencia → Impacto → Recuperación → Indicador, con 720 horas simuladas (semilla 20261206) y recuperación **real** de los servicios reiniciando contenedores (API 1.54 s, base de datos 2.79 s).
 - **Fórmulas:** MTTR = duración de fallos reparados ÷ n.º de fallos; MTTF = tiempo en servicio ÷ n.º de fallos; **MTBF = MTTF + MTTR**; disponibilidad = tiempo en servicio ÷ ventana (o MTTF ÷ MTTF + MTTR). El MTBF de cada sensor está en la tabla 2.1 del informe de confiabilidad (de 40.0 h a 180.0 h).
-- **Cada cifra es de un componente distinto.** No se pueden combinar: el MTTF de 38.7 h es del sensor de caudal RC-QIN-01 (18 fallos), el MTTR de 114.6 min es del piezómetro RC-PZM-01 y la disponibilidad de 99.291 % es de la **función de nivel de EMB-LJ** (promedio de 30 réplicas). Con el MTTF de un componente y el MTTR de otro se obtendría 95.3 %, que no describe a ninguno.
+- **Cada cifra es de un componente distinto.** No se pueden combinar: el MTTF de 38.7 h es del sensor de caudal RC-QIN-01 (18 fallos), el MTTR de 114.6 min es del piezómetro RC-PZM-01 y la disponibilidad de la función de nivel es de un **embalse** (promedio de 30 réplicas): 99.291 % en EMB-LJ con el sensor único y 99.996 % con el segundo sensor (SC-029). Con el MTTF de un componente y el MTTR de otro se obtendría 95.3 %, que no describe a ninguno.
 
 | Indicador (umbral) | Resultado | Componente | ¿Cumple? | Acción |
 |---|---|---|---|---|
 | M-01 disponibilidad de la API (99.5 % mensual) | Sin 30 días de datos | API | No demostrado | Dejar corriendo `pnpm disponibilidad` y reportar la medición corta como parcial |
 | M-02 MTTF (48 h o más) | 38.7 h | RC-QIN-01, entrada 60 h, 18 fallos | **No cumple**, dentro del ruido estadístico (24 %) | Repetir con réplicas; no cambiar el umbral |
 | M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | Decisión pendiente del responsable: bajar la pérdida de ACK (8 %) o justificar otro umbral |
-| M-04 MTTR (60 min o menos) | 114.6 min (también 90 y 76) | RC-PZM-01, RC-NIV-02 y RC-QIN-01: 3 de 8 sensores | **No cumple** | Repuestos y plan de mantenimiento |
-| M-05 disponibilidad de la función de nivel (99.5 %) | 99.291 % | EMB-LJ, un solo sensor | **No cumple** | Segundo sensor: 99.995 %, pero solo si fallan de forma independiente. No cubre causas comunes (corte eléctrico, tormenta, red) |
+| M-04 MTTR (60 min o menos) | 114.6 min (también 90 y 76) | RC-PZM-01, RC-NIV-02 y RC-QIN-01: 3 de 9 sensores | **No cumple** | Repuestos y plan de mantenimiento |
+| M-05 disponibilidad de la función de nivel (99.5 %) | 99.953 % (EMB-RC, el peor) | EMB-LJ pasó de 99.291 % a 99.996 % con el segundo sensor (SC-029) | **Cumple** desde 2026-12-26 (simulado). En `v2.0.0` era 99.291 %, No cumple | Falta comprobar la independencia de los dos sensores en equipo real: no cubre causas comunes (corte eléctrico, tormenta, red) |
 
-- **Diagnóstico:** el mayor riesgo es el equipo único que aloja el servicio (impacto total, no medible); luego el sensor de nivel único de EMB-LJ y el canal remoto del actuador.
+- **Diagnóstico:** el mayor riesgo es el equipo único que aloja el servicio (impacto total, no medible); luego el canal remoto del actuador. El sensor de nivel único de EMB-LJ ya no es un punto único de falla (SC-029).
 - **Límite:** los datos de sensores y actuador son **simulados**; sirven para diagnosticar, no para afirmar el comportamiento de equipos reales.
 - **Evidencia:** `docs/03-confiabilidad/informe-confiabilidad.md`, secciones 1 a 6, datos en `docs/03-confiabilidad/datos/`. Repetir: `pnpm confiabilidad:campana`.
 
@@ -208,8 +208,8 @@ Catálogo de 15 métricas con fórmula, unidad, fuente, umbral, naturaleza del d
 
 | Resultado en `v2.0.0` | Métricas |
 |---|---|
-| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 %. **Desde 2026-12-26 también M-15** (p95 66.8 ms con 200 usuarios, SC-027): 8 cumplen en `develop` |
-| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %); M-14 hallazgo H-05 sin decisión; M-15 latencia p95 481 ms con 200 usuarios (meta 300) en `v2.0.0`, corregida en `develop` |
+| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 %. **Desde 2026-12-26 también M-15** (p95 66.8 ms con 200 usuarios, SC-027) **y M-05** (99.953 %, SC-029): 9 cumplen en `develop` |
+| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %, corregida en `develop`); M-14 hallazgo H-05 sin decisión; M-15 latencia p95 481 ms con 200 usuarios (meta 300) en `v2.0.0`, corregida en `develop` |
 | **Sin datos (2)** | M-01 disponibilidad de 30 días; M-06 tiempo de evacuación |
 
 **Cómo leerlo:** lo que depende de código verificable cumple; lo que depende de la operación real o de datos simulados no cumple o no tiene datos. M-02 a M-05 son simuladas; M-15 se midió con generador y servidor en el mismo PC. **No se ocultó ningún incumplimiento ni se cambiaron umbrales para aprobar.** Antes y después del cambio de emergencia: `docs/08-cambio-emergencia/rfc-001-mfa.md`, sección 9.

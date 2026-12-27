@@ -19,18 +19,23 @@ export const CABECERA_FALLOS = 'componente,tipo_componente,evento,modo_falla,t_s
 /** Historial de fallos de todos los sensores del escenario durante `horas` horas simuladas. */
 export function simularFallos({ horas = 720, semilla = escenario.semilla, pasoS = 60 } = {}) {
   const aleatorio = rng(semilla);
+  const hashCodigo = (c) => [...c].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7);
   const sensores = escenario.embalses.flatMap((e) =>
-    e.sensores.map((s) => ({
+    e.sensores.map((s) => {
+      const alea = s.flujoPropio ? rng(semilla ^ hashCodigo(s.codigo)) : aleatorio;
+      return {
+      alea,
       codigo: s.codigo, tipo: s.tipo, embalse: e.codigo, estado: 'OK', modoFalla: null, inicioFallaS: 0,
       mttfS: s.mttfH * 3600, mttrS: s.mttrMin * 60,
-      proximoCambioS: -Math.log(1 - aleatorio()) * s.mttfH * 3600,
-    })),
+      proximoCambioS: -Math.log(1 - alea()) * s.mttfH * 3600,
+    };
+    }),
   );
   const filas = [];
   const ventanaS = horas * 3600;
   for (let t = pasoS; t <= ventanaS; t += pasoS) {
     for (const s of sensores) {
-      for (const ev of pasoFallos(s, t, aleatorio)) {
+      for (const ev of pasoFallos(s, t, s.alea)) {
         filas.push({ componente: s.codigo, tipo: s.tipo, embalse: s.embalse, evento: ev.tipo, modo: ev.modo, tSimS: t, duracionS: ev.duracionS ? Math.round(ev.duracionS) : null });
       }
     }

@@ -92,6 +92,20 @@
       "disponibilidadTeorica": 0.9926470588235293
     },
     {
+      "codigo": "LJ-NIV-02",
+      "tipo": "NIVEL",
+      "embalse": "EMB-LJ",
+      "mttfH": 90,
+      "mttrMin": 40,
+      "fallos": 11,
+      "reparados": 11,
+      "mttfObsH": 64.71515151515152,
+      "mttrObsMin": 44.36363636363637,
+      "mtbfObsH": 65.45454545454545,
+      "disponibilidadObs": 0.9887037037037038,
+      "disponibilidadTeorica": 0.9926470588235293
+    },
+    {
       "codigo": "LJ-QIN-01",
       "tipo": "CAUDAL",
       "embalse": "EMB-LJ",
@@ -132,9 +146,10 @@
     {
       "embalse": "EMB-LJ",
       "sensoresNivel": [
-        "LJ-NIV-01"
+        "LJ-NIV-01",
+        "LJ-NIV-02"
       ],
-      "disponibilidadObs": 0.9947685185185186
+      "disponibilidadObs": 1
     }
   ],
   "replicas": [
@@ -148,9 +163,9 @@
     {
       "embalse": "EMB-LJ",
       "replicas": 30,
-      "media": 0.9929097222222221,
-      "min": 0.9859490740740741,
-      "max": 0.9990046296296297
+      "media": 0.9999575617283951,
+      "min": 0.9992361111111111,
+      "max": 1
     }
   ],
   "actuador": {

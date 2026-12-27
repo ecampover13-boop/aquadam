@@ -43,6 +43,7 @@ MTTF y MTTR de entrada = valores del escenario. «Obs.» = calculado desde el hi
 | RC-PLU-01 | PRECIPITACION | 120 / 30 | 4 | 179,4 | 38,3 | 180,0 | 99,585 | 99,646 |
 | RC-PZM-01 | PIEZOMETRO | 200 / 120 | 5 | 142,1 | 114,6 | 144,0 | 99,010 | 98,674 |
 | LJ-NIV-01 | NIVEL | 90 / 40 | 7 | 102,3 | 32,3 | 102,9 | 99,265 | 99,477 |
+| LJ-NIV-02 | NIVEL | 90 / 40 | 11 | 64,7 | 44,4 | 65,5 | 99,265 | 98,870 |
 | LJ-QIN-01 | CAUDAL | 80 / 50 | 8 | 89,4 | 36,8 | 90,0 | 98,969 | 99,319 |
 | LJ-PLU-01 | PRECIPITACION | 150 / 30 | 4 | 179,6 | 23,3 | 180,0 | 99,668 | 99,785 |
 
@@ -57,9 +58,11 @@ La función de nivel falla solo si todos sus sensores de nivel están caídos a 
 | Embalse | Sensores de nivel | Disp. con la semilla del escenario (%) | Media de 30 réplicas (%) | Mínimo (%) | Máximo (%) | Objetivo mensual 99,5 % |
 |---|---|---|---|---|---|---|
 | EMB-RC | RC-NIV-01, RC-NIV-02 (redundantes) | 100,000 | 99,953 | 99,532 | 100,000 | Cumple en las 30 réplicas |
-| EMB-LJ | LJ-NIV-01 (único) | 99,477 | 99,291 | 98,595 | 99,900 | **No cumple de forma estable**: la media está bajo 99,5 % |
+| EMB-LJ | LJ-NIV-01, LJ-NIV-02 (redundantes desde SC-029) | 100,000 | 99,996 | 99,924 | 100,000 | Cumple en las 30 réplicas |
 
-Cálculo teórico con dos sensores en LJ: disponibilidad por sensor = 90 ÷ (90 + 40/60) = 0,99265; indisponibilidad de la función = (1 − 0,99265)² = 0,000054 → **99,995 %**.
+**Antes y después (SC-029).** Con el sensor único de EMB-LJ la media de las 30 réplicas era 99,291 % (mínimo 98,595 %) y no cumplía; con el segundo sensor es 99,996 % (mínimo 99,924 %). Los datos de los demás componentes no cambian: LJ-NIV-02 usa un generador aleatorio propio (`flujoPropio`) y los otros nueve salen idénticos a la campaña anterior. La observación y la medición son simuladas.
+
+Cálculo teórico con dos sensores en LJ (coincide con la medición de arriba): disponibilidad por sensor = 90 ÷ (90 + 40/60) = 0,99265; indisponibilidad de la función = (1 − 0,99265)² = 0,000054 → **99,995 %**.
 
 Qué ocurre cuando falla el nivel: sin lectura válida de nivel el semáforo nunca se muestra verde (ADR-05, TC-413). La falla degrada el servicio (amarillo) pero no lo vuelve peligroso.
 
@@ -101,7 +104,7 @@ No se registró cuánto duró cada caída, así que **no se usa como dato cuanti
 | Fallo | Frecuencia | Impacto | Recuperación | Indicador y fuente |
 |---|---|---|---|---|
 | Sensor de nivel de EMB-RC (hay 2) | 7 y 15 fallos en 30 días (simulado) | Bajo: el otro sensor cubre; función 99,95 % de media | Reparación del sensor, MTTR 48 a 90 min | Disponibilidad de la función; M-02, M-04 |
-| Sensor de nivel de EMB-LJ (único) | 7 fallos en 30 días (simulado) | **Alto**: sin dato válido el semáforo queda en amarillo (ADR-05); función 99,29 % de media, 98,6 % en la peor réplica | Reparación, MTTR 32 a 40 min | Disponibilidad de la función; M-05 |
+| Sensores de nivel de EMB-LJ (2 desde SC-029) | 7 y 11 fallos en 30 días (simulado) | Bajo: el otro sensor cubre; función 99,996 % de media, 99,92 % en la peor réplica. Antes, con el sensor único: 99,29 % y 98,6 % | Reparación, MTTR 32 a 44 min | Disponibilidad de la función; M-05 |
 | Caudal de entrada RC-QIN-01 | 18 fallos en 30 días (simulado), el componente más frecuente | Medio: la simulación de caudales (P5) pierde su dato de entrada; 96,84 % | MTTR 76 min | M-02, M-04 |
 | Piezómetro RC-PZM-01 | 5 fallos (simulado) | Medio: seguridad estructural sin dato durante el fallo | **MTTR 115 min, el más largo** | M-04 |
 | Pluviómetros | 4 fallos cada uno (simulado) | Bajo: hay pronóstico externo con caché (RF-14) | 23 a 38 min | M-02 |
@@ -116,7 +119,7 @@ No se registró cuánto duró cada caída, así que **no se usa como dato cuanti
 **Qué componentes amenazan más la confiabilidad, en orden y con su base:**
 
 1. **El equipo único que aloja el servicio** (impacto total). No hay medición del MTTF del PC; hay 2 incidentes sin tiempos. Es el mayor riesgo, y el único que este informe no puede cuantificar.
-2. **El sensor de nivel único de EMB-LJ.** Es el único punto de falla medido con efecto en el semáforo: la función cae bajo el objetivo en la media de las réplicas (99,29 %) y llega a 98,6 % en el peor caso.
+2. **El sensor de nivel de EMB-LJ (resuelto en SC-029).** Era el único punto de falla medido con efecto en el semáforo (99,29 % de media). Con el segundo sensor queda en 99,996 %, simulado; en el equipo real falta comprobar que los dos fallan de forma independiente (alimentación y comunicaciones distintas).
 3. **El canal remoto del actuador.** Con los parámetros del escenario, 11,7 % esperado de órdenes terminan en apertura manual, sobre el umbral de 10 %.
 4. **RC-QIN-01 y RC-PZM-01** por frecuencia (18 fallos) y por duración de reparación (115 min), respectivamente.
 
@@ -124,7 +127,7 @@ No se registró cuánto duró cada caída, así que **no se usa como dato cuanti
 
 | Acción | Justificación cuantitativa | Cómo se verifica | Estado |
 |---|---|---|---|
-| Segundo sensor de nivel en EMB-LJ | 99,29 % → 99,995 % (sección 2.2) | Repetir la campaña con 2 sensores en el escenario | **Propuesta**, no implementada |
+| Segundo sensor de nivel en EMB-LJ | 99,29 % → 99,995 % (sección 2.2) | Repetir la campaña con 2 sensores en el escenario | **Hecha (SC-029)**: 99,996 % de media, 99,924 % el mínimo |
 | Decidir M-03: bajar la pérdida de ACK o corregir el umbral con justificación | Esperado 11,68 % contra umbral 10 % (sección 2.3) | M-03 con intervalo de confianza, no solo con el promedio | **Decisión pendiente** (la toma el responsable del proyecto) |
 | Disponibilidad del anfitrión: arranque automático de Docker y del servicio al encender el PC, y respaldos fuera del equipo | El MTTR de los servicios es de segundos; el del anfitrión no está medido | Registrar cada caída con hora de inicio y fin (`pnpm disponibilidad` en marcha) | **Parcial**: reinicio de contenedores hecho; arranque del PC pendiente |
 | Repuestos y plan de mantenimiento para el piezómetro y RC-NIV-02 | MTTR de 115 y 90 min, sobre el umbral de M-04 (≤ 60 min) | M-04 por sensor | **Propuesta** |
@@ -137,7 +140,7 @@ No se registró cuánto duró cada caída, así que **no se usa como dato cuanti
 | M-01 disponibilidad de la API | ≥ 99,5 % mensual | Sin 30 días de datos reales | **No demostrado**: el monitor existe y la campaña de recuperación muestra que los servicios no son el límite |
 | M-02 MTTF de sensores | ≥ 48 h | Entradas 48 a 200 h; observados 38,7 a 179,6 h | RC-NIV-02 (48 h) cumple solo en el límite; RC-QIN-01 observado 38,7 h está dentro del ruido (60 h de entrada, 18 fallos) |
 | M-03 apertura manual | ≤ 10 % | 10,8 % (9,0 a 12,9 %); esperado 11,68 % | **No cumple con los parámetros actuales** |
-| M-04 MTTR de sensores | ≤ 60 min | RC-NIV-02 90 min, RC-PZM-01 115 min, RC-QIN-01 76 min | **No cumple** en 3 de 8 sensores |
+| M-04 MTTR de sensores | ≤ 60 min | RC-NIV-02 90 min, RC-PZM-01 115 min, RC-QIN-01 76 min | **No cumple** en 3 de 9 sensores |
 
 ## 7. Límites
 

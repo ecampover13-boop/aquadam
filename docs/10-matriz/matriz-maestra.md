@@ -52,7 +52,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RN-14** ★ Sin ACK del actuador en N segundos la m… | R-03 | R-03 Sí | OP-5, OP-6, OP-7; INV-03, INV-06, INV-07 | 3 propiedades | TC-120, TC-121, TC-032, TC-033… (5) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 13 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
 | **REQ-C01** Límite de apertura sin evacuación | R-01, R-19 | R-01 Sí, R-19 Sí | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 5 propiedades | TC-1165, TC-110, TC-011, TC-800… (30) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 14 (02-seguridad, 04-especificacion, 05-modelo-formal) |
 | **REQ-C02** Implementado (incidente posterior a LB-… | R-19 | R-19 Sí | — | 3 propiedades | TC-1154, TC-1155, TC-1156, TC-1157… (35) | CI-COD-01, CI-MOD-01, CI-MOD-02, CI-TST-04 | v2.0.0 | — | 12 (02-seguridad, 04-especificacion, 05-modelo-formal) |
-| **RFC-001** Implementado (cambio de emergencia; va… | R-18 | R-18 Sí | — | — | TC-1187, TC-1188, TC-1189, TC-1190… (26) | CI-COD-02, CI-TST-05 | v2.0.0 | M-01 (Sin datos), M-03 (No cumple), M-06 (Sin datos), M-09 (Cumple) | 13 (00-arquitectura, 02-seguridad, 08-cambio-emergencia) |
+| **RFC-001** Implementado (cambio de emergencia; va… | R-18 | R-18 Sí | — | — | TC-1187, TC-1188, TC-1189, TC-1190… (26) | CI-COD-02, CI-TST-05 | v2.0.0 | M-01 (Sin datos), M-03 (No cumple), M-06 (Sin datos), M-09 (Cumple) | 14 (00-arquitectura, 02-seguridad, 08-cambio-emergencia) |
 
 ## Huecos de trazabilidad
 

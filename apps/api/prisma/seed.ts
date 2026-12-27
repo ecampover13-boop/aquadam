@@ -91,6 +91,7 @@ async function main() {
     { codigo: 'RC-PLU-01', embalseId: e1.id, tipo: 'PRECIPITACION', unidad: 'mm', rangoMin: 0, rangoMax: 300, saltoMaximo: 80 },
     { codigo: 'RC-PZM-01', embalseId: e1.id, tipo: 'PIEZOMETRO', unidad: 'kPa', rangoMin: 0, rangoMax: 900, saltoMaximo: 60 },
     { codigo: 'LJ-NIV-01', embalseId: e2.id, tipo: 'NIVEL', unidad: 'm', rangoMin: 40, rangoMax: 66, saltoMaximo: 0.4 },
+    { codigo: 'LJ-NIV-02', embalseId: e2.id, tipo: 'NIVEL', unidad: 'm', rangoMin: 40, rangoMax: 66, saltoMaximo: 0.4 },
     { codigo: 'LJ-QIN-01', embalseId: e2.id, tipo: 'CAUDAL', unidad: 'm3/s', rangoMin: 0, rangoMax: 1500, saltoMaximo: 200 },
     { codigo: 'LJ-PLU-01', embalseId: e2.id, tipo: 'PRECIPITACION', unidad: 'mm', rangoMin: 0, rangoMax: 300, saltoMaximo: 80 },
   ] as const;
@@ -117,7 +118,7 @@ async function main() {
               ST_GeomFromText(${wkt}, 4326), ${JSON.stringify(['Vía a la loma', 'Escuela municipal (albergue)'])}::jsonb)`;
   }
 
-  console.log('Seed completado: 5 roles, 5 usuarios, 2 embalses, 5 compuertas, 8 sensores, 5 zonas.');
+  console.log('Seed completado: 5 roles, 5 usuarios, 2 embalses, 5 compuertas, 9 sensores, 5 zonas.');
 }
 
 main()
