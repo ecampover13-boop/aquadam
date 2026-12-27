@@ -28,7 +28,7 @@ Es la lista oficial de lo que se controla en este proyecto. Está **validada por
 | CI-COD-06 | Aplicación móvil (Ionic y Capacitor) | `apps/mobile/` | Desarrollador frontend | CI-COD-07 | En revisión |
 | CI-SIM-01 | Simulador de sensores y actuador, y campaña de fallos | `apps/simulator/` | Responsable de confiabilidad | — | En revisión |
 | CI-FW-01 | Firmware ESP32 (no probado en equipo real) | `firmware/` | Responsable de confiabilidad | CI-CON-01 | Borrador |
-| CI-TST-02 | Pruebas e2e web | `tests/e2e-web/` | QA | CI-COD-05 | En revisión |
+| CI-TST-02 | Pruebas e2e web (con mock y contra la API real) | `tests/e2e-web/`, `tests/e2e-api/` | QA | CI-COD-05 | En revisión |
 | CI-TST-03 | Pruebas e2e de la app móvil | `tests/e2e-movil/` | QA | CI-COD-06 | En revisión |
 | CI-TST-04 | Pruebas de herramientas y de consistencia de documentos | `infra/ci/` | QA | CI-HER-01 | En revisión |
 | CI-CFG-03 | Pipeline de integración continua | `.github/workflows/` | Responsable SCM | CI-TST-05 | En revisión |
