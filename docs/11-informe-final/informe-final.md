@@ -28,7 +28,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
-- Pruebas ejecutadas el 2026-12-26 en `develop`: 179 de dominio y aplicación, 78 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 309 unitarias aprobadas y 0 fallidas, más 10 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Pruebas ejecutadas el 2026-12-26 en `develop`: 184 de dominio y aplicación, 80 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 316 unitarias aprobadas y 0 fallidas, más 25 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
@@ -257,17 +257,17 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
-| Dominio y aplicación | 179 | 179 | 0 | 2026-12-26, `develop` |
-| Herramientas de medición | 78 | 78 | 0 | 2026-12-26, `develop` |
+| Dominio y aplicación | 184 | 184 | 0 | 2026-12-26, `develop` |
+| Herramientas de medición | 80 | 80 | 0 | 2026-12-26, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
 | Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
-| Integración con PostgreSQL real | 10 | 10 | 0 | 2026-12-26, `develop` |
+| Integración con PostgreSQL real | 25 | 25 | 0 | 2026-12-26, `develop` |
 | e2e web (3 navegadores) | 35 | 35 | 0 | verificación completa de RFC-001, antes de `v2.0.0` |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **358** | **358** | **0** | |
+| **Total** | **380** | **380** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 358 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 380 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -318,7 +318,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9 y 4 contra la base real); se probó con una aplicación autenticadora real el 2026-12-26 | R-18 baja a Medio, no a Bajo |
 | 4 | RF-01, RF-02, RF-10 y RN-08 son críticos pero no están formalizados | Se apoyan solo en pruebas |
 | 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5) y H-05 está aplazada | M-14 no cumple |
-| 6 | Pruebas de integración de la API contra PostgreSQL: 10 casos (RN-03, MFA y emergencias); no cubren inicio de sesión, alertas ni lecturas | Lo no cubierto se apoya en el SQL y en el sistema completo manual de `v0.1.0` |
+| 6 | Pruebas de integración de la API contra PostgreSQL: 25 casos (RN-03, MFA, emergencias, inicio de sesión, alertas y lecturas); no cubren maniobras de punta a punta con la API HTTP, reportes ni dispositivos | Lo no cubierto se apoya en el SQL y en el sistema completo manual de `v0.1.0` y en la prueba en teléfono real |
 | 7 | Todo dato de sensores y actuador es simulado; el ESP32 real no se probó | Ninguna afirmación sobre equipos reales |
 
 ### 16.3 Incumplimientos del documento del curso
@@ -332,7 +332,7 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 | Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Protocolo, cuestionario y calculadora listos (`docs/12-usabilidad/`; el puntaje se calcula con `node scripts/sus.mjs`). Falta aplicarlo a 5 personas o más, hasta 2026-12-27 |
 | Pruebas móviles en dispositivos declarados (RNF-09) | **Cumplido en un dispositivo** | Xiaomi 25062PC34G con Android 16 (el requisito es Android 10 o superior). Falta un segundo modelo y una versión más antigua | — |
 | Rendimiento (RNF-06) | **Cumplido para el semáforo público el 2026-12-26** | La API sola da 800 a 1 250 peticiones por segundo con p95 de 363 a 543 ms a 200 usuarios; nginx guarda 3 s el semáforo y baja el p95 a 65 a 67 ms con 4 000 peticiones por segundo y 0 % de errores. Falta medir con generador en otro equipo y la ingesta firmada | Medir la ingesta con el secreto compartido |
-| Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real: 10 de 10. Faltan inicio de sesión, alertas y lecturas | Ejecutadas; el resto queda declarado |
+| Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real, igual que el inicio de sesión (TC-1214 a TC-1219), las lecturas (TC-1220 a TC-1224) y las alertas con PostGIS (TC-1225 a TC-1228): 25 de 25. Faltan reportes, dispositivos y la API HTTP completa | Ejecutadas; el resto queda declarado |
 | Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo): 12 alertas de cabeceras y versión de nginx; tras corregir las cabeceras (SC-024) quedan 6, las aceptadas se justifican en `docs/02-seguridad/zap/resultado-zap-baseline.md`. La alerta alta de la versión de nginx desapareció al pasar a `nginx:1.28-alpine` (1.28.3, SC-025). Falta el escaneo activo y autenticado | Aplicar con `pnpm servidor` y repetir con ZAP activo |
 | Certificación Cleanroom con REQ-C02 | **Hecho el 2026-12-26** | 0 fallos en 1 287 803 operaciones; defectos inyectados detectados en 2 y 10 corridas (`certificacion-c02.json`). La MFA sigue fuera | — |
 | Vivacidad de RN-14 en el modelo extendido | **Hecho el 2026-12-26** | Se cumple en 1 976 848 estados distintos (`resultados/c02-vivacidad.txt`) | — |
