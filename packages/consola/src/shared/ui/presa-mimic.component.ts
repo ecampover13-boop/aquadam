@@ -18,7 +18,7 @@ const CIMA_Y = 30;
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" [attr.aria-label]="descripcion()">
+    <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" role="group" [attr.aria-label]="descripcion()">
       <defs>
         <pattern id="trama-fs" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="6" stroke="var(--serio)" stroke-width="2" />
@@ -48,13 +48,13 @@ const CIMA_Y = 30;
       <!-- compuertas -->
       @for (c of compuertasDibujo(); track c.id) {
         <g class="compuerta" [class.en-maniobra]="c.estado === 'EN_MANIOBRA'" [class.fuera]="c.estado === 'FUERA_SERVICIO'"
-           tabindex="0" role="button" [attr.aria-label]="'Compuerta ' + c.codigo + ', apertura ' + c.aperturaPct + ' %'"
+           tabindex="0" role="button" [attr.aria-label]="c.corto + ' ' + c.aperturaPct + ' %'" [attr.aria-description]="'Compuerta ' + c.codigo + ', apertura ' + c.aperturaPct + ' %'"
            (click)="seleccion.emit(c.id)" (keydown.enter)="seleccion.emit(c.id)">
           <rect class="marco" [attr.x]="c.x" [attr.y]="c.y" width="22" [attr.height]="c.h" />
           <rect class="abertura" [attr.x]="c.x + 2" [attr.y]="c.y + c.h - c.hAbierta" width="18" [attr.height]="c.hAbierta" />
           @if (c.estado === 'FUERA_SERVICIO') { <rect [attr.x]="c.x" [attr.y]="c.y" width="22" [attr.height]="c.h" fill="url(#trama-fs)" /> }
-          <text class="etq-c" [attr.x]="c.x + 11" [attr.y]="c.y - 6" text-anchor="middle">{{ c.corto }}</text>
-          <text class="pct" [attr.x]="c.x + 11" [attr.y]="c.y + c.h + 14" text-anchor="middle">{{ c.aperturaPct }} %</text>
+          <!-- Un solo <text> con un espacio real entre código y porcentaje: así el nombre accesible ("CA1 10 %") contiene el texto visible (WCAG 2.5.3) -->
+          <text text-anchor="middle"><tspan class="etq-c" [attr.x]="c.x + 11" [attr.y]="c.y - 6">{{ c.corto }}</tspan>{{ ' ' }}<tspan class="pct" [attr.x]="c.x + 11" [attr.y]="c.y + c.h + 14">{{ c.aperturaPct }} %</tspan></text>
         </g>
       }
 
