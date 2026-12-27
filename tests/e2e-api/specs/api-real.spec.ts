@@ -49,4 +49,16 @@ test.describe('Web contra la API real', () => {
     await expect(page.getByText('RC-CA1').first()).toBeVisible();
     await expect(page.getByText('LJ-CA2').first()).toBeVisible();
   });
+  test('[TC-1247][RNF-01][RF-01] un identificador o un estado mal formado en la consulta da 400 con el código del catálogo, nunca 500 (hallazgo del ZAP activo)', async ({ request }) => {
+    const login = await request.post('http://localhost:3000/api/v1/auth/login', { data: { email: 'admin@aquadam.local', password: CLAVE } });
+    const { accessToken } = (await login.json()) as { accessToken: string };
+    const cabeceras = { authorization: `Bearer ${accessToken}` };
+    for (const ruta of ['hidrologia/sensores?embalseId=no-es-uuid', 'compuertas?embalseId=no-es-uuid', 'alertas?estado=NO_EXISTE', 'emergencias/vigente?embalseId=no-es-uuid']) {
+      const r = await request.get(`http://localhost:3000/api/v1/${ruta}`, { headers: cabeceras });
+      expect(r.status(), ruta).toBe(400);
+      expect(JSON.stringify(await r.json())).not.toMatch(/prisma|stack|at \w+ \(/i);
+    }
+    // y con un valor válido siguen funcionando
+    expect((await request.get('http://localhost:3000/api/v1/alertas?estado=EMITIDA', { headers: cabeceras })).status()).toBe(200);
+  });
 });

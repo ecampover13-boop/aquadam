@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, Inject, Param, ParseUUIDPipe, Post, Qu
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import {
   ConfirmarEvacuacionSchema,
+  ESTADOS_ALERTA,
   EmitirAlertaSchema,
   type AlertaDto,
   type ConfirmarEvacuacionInput,
@@ -10,6 +11,7 @@ import {
 } from '@aquadam/contracts';
 import { ActorActual, Publico, RequierePermiso } from '../../../../platform/security/decorators';
 import { ZodPipe } from '../../../../platform/http/zod-body.pipe';
+import { z } from 'zod';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
 import { actorSistema } from '../../../../shared-kernel/domain/actor';
 import type { AlertaEvacuacion } from '../../domain/alerta-evacuacion';
@@ -33,7 +35,7 @@ export class AlertasController {
 
   @Get()
   @RequierePermiso('ALERTA_VER')
-  async listar(@Query('estado') estado: string | undefined, @ActorActual() actor: Actor): Promise<AlertaDto[]> {
+  async listar(@Query('estado', new ZodPipe(z.enum(ESTADOS_ALERTA).optional())) estado: string | undefined, @ActorActual() actor: Actor): Promise<AlertaDto[]> {
     return (await this.alertas.listar(actor, { estado })).map((x) => aDto(x.alerta, x.zona));
   }
 
