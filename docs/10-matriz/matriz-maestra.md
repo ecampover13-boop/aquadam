@@ -23,12 +23,12 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RF-13** Notificaciones | — | — | — | — | TC-600, TC-065, TC-982 | CI-COD-03, CI-TST-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 4 (10-movil, evidencias; 2 capturas) |
 | **RF-14** Integración | R-17 | R-17 Sí | — | — | TC-1030, TC-1031, TC-1032, TC-1033… (8) | CI-COD-03, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 03-confiabilidad, 10-movil) |
 | **RF-15** Dispositivos de campo | R-08 | R-08 Sí | — | — | TC-1013, TC-1014, TC-1015, TC-1016… (21) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | v1.0.0 | — | 3 (02-seguridad, dispositivos.md, guia-prueba-esp32.md) |
-| **RNF-01** Seguridad | R-13, R-14, R-20 | R-13 Sí, R-14 Parcial, R-20 Parcial | — | — | TC-064, TC-979, TC-1070, TC-1071… (9) | CI-COD-06, CI-TST-04, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 10-movil, evidencias) |
+| **RNF-01** Seguridad | R-13, R-14, R-20 | R-13 Sí, R-14 Parcial, R-20 Parcial | — | — | TC-064, TC-979, TC-1213, TC-1070… (10) | CI-COD-06, CI-TST-04, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 10-movil, evidencias) |
 | **RNF-02** Confidencialidad | R-11 | R-11 Sí | — | — | TC-1020, TC-975, TC-978 | CI-COD-06, CI-TST-05 | v0.2.0 | — | 2 (02-seguridad, 10-movil) |
 | **RNF-03** Integridad | R-07, R-10 | R-07 Sí, R-10 Sí | — | — | TC-202, TC-204 | CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
 | **RNF-04** Disponibilidad | R-15, R-16 | R-15 Parcial, R-16 Sí | — | — | TC-1049, TC-1050, TC-1051, TC-1052… (11) | CI-CNF-02 | sin tag (develop) | M-01 (Sin datos), M-05 (No cumple), M-09 (Cumple) | 7 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
 | **RNF-05** Confiabilidad | — | — | — | — | TC-1114, TC-1089, TC-1090, TC-1091… (13) | CI-SIM-01, CI-TST-04, CI-TST-05 | v0.1.0 | M-02 (No cumple), M-03 (No cumple), M-04 (No cumple), M-05 (No cumple) | 3 (00-arquitectura, 03-confiabilidad, 06-cleanroom) |
-| **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (15) | CI-CNF-02, CI-COD-03, CI-TST-05 | v1.0.0 | M-15 (No cumple) | 3 (02-seguridad, 11-informe-final, evaluacion-iso25010.md) |
+| **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (16) | CI-CNF-02, CI-COD-03, CI-TST-04, CI-TST-05 | v1.0.0 | M-15 (No cumple) | 3 (02-seguridad, 11-informe-final, evaluacion-iso25010.md) |
 | **RNF-07** Usabilidad | — | — | — | — | TC-1205, TC-1206, TC-913 | CI-TST-02, CI-TST-04 | v1.0.0 | — | 2 (11-informe-final, 12-usabilidad) |
 | **RNF-08** Compatibilidad web | — | — | — | — | TC-982, TC-921, TC-900 | CI-TST-02, CI-TST-03 | v0.1.0 | — | 4 (10-movil, evidencias; 2 capturas) |
 | **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (16) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-05 | v0.2.0 | — | 6 (10-movil, 11-informe-final, GUIA-INSTALACION.md) |
@@ -52,7 +52,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RN-14** ★ Sin ACK del actuador en N segundos la m… | R-03 | R-03 Sí | OP-5, OP-6, OP-7; INV-03, INV-06, INV-07 | 3 propiedades | TC-120, TC-121, TC-032, TC-033… (5) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 13 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
 | **REQ-C01** Límite de apertura sin evacuación | R-01, R-19 | R-01 Sí, R-19 Sí | OP-1, OP-3, OP-4; INV-01, INV-02, INV-03, INV-05 | 5 propiedades | TC-1165, TC-110, TC-011, TC-800… (30) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01 | v0.1.0 | M-11 (Cumple), M-12 (Cumple), M-13 (Cumple) | 14 (02-seguridad, 04-especificacion, 05-modelo-formal) |
 | **REQ-C02** Implementado (incidente posterior a LB-… | R-19 | R-19 Sí | — | 3 propiedades | TC-1154, TC-1155, TC-1156, TC-1157… (35) | CI-COD-01, CI-MOD-01, CI-MOD-02, CI-TST-04 | v2.0.0 | — | 12 (02-seguridad, 04-especificacion, 05-modelo-formal) |
-| **RFC-001** Implementado (cambio de emergencia; va… | R-18 | R-18 Sí | — | — | TC-1187, TC-1188, TC-1189, TC-1190… (26) | CI-COD-02, CI-TST-05 | v2.0.0 | M-01 (Sin datos), M-03 (No cumple), M-06 (Sin datos), M-09 (Cumple) | 12 (00-arquitectura, 02-seguridad, 08-cambio-emergencia) |
+| **RFC-001** Implementado (cambio de emergencia; va… | R-18 | R-18 Sí | — | — | TC-1187, TC-1188, TC-1189, TC-1190… (26) | CI-COD-02, CI-TST-05 | v2.0.0 | M-01 (Sin datos), M-03 (No cumple), M-06 (Sin datos), M-09 (Cumple) | 13 (00-arquitectura, 02-seguridad, 08-cambio-emergencia) |
 
 ## Huecos de trazabilidad
 

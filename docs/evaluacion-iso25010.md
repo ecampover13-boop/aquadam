@@ -29,7 +29,7 @@ La nota es un juicio del evaluador sobre la evidencia citada; no una métrica au
 
 ### 2.2 Eficiencia de desempeño (3)
 - Antes: el semáforo respondía 429 al 99 % y p50 de 13 s con 200 VU. Ahora: 0 % de errores, 600–1000 req/s.
-- p95 con 200 VU: 307–481 ms (meta RNF-06: 300 ms). Con 50 VU: 131 ms. Medido con generador y servidor en la misma máquina.
+- p95 con 200 VU: 307–481 ms el 2026-12-24 (meta RNF-06: 300 ms); la API sola atiende unas 800 a 1 250 peticiones por segundo (un solo proceso de Node). Desde SC-027 nginx guarda 3 s la respuesta del semáforo: **p95 de 65 a 67 ms con 200 VU, 4 000 req/s, 0 % de errores** con los límites de producción; con 50 VU, 20 ms. Medido con generador y servidor en la misma máquina; la ingesta firmada no se volvió a medir.
 - nginx sirve la web sin compresión (`gzip` ausente): más bytes en móvil.
 
 ### 2.3 Compatibilidad (4)

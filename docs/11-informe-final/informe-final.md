@@ -208,8 +208,8 @@ Catálogo de 15 métricas con fórmula, unidad, fuente, umbral, naturaleza del d
 
 | Resultado en `v2.0.0` | Métricas |
 |---|---|
-| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 % |
-| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %); M-14 hallazgo H-05 sin decisión; M-15 latencia p95 481 ms con 200 usuarios (meta 300) |
+| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 %. **Desde 2026-12-26 también M-15** (p95 66.8 ms con 200 usuarios, SC-027): 8 cumplen en `develop` |
+| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %); M-14 hallazgo H-05 sin decisión; M-15 latencia p95 481 ms con 200 usuarios (meta 300) en `v2.0.0`, corregida en `develop` |
 | **Sin datos (2)** | M-01 disponibilidad de 30 días; M-06 tiempo de evacuación |
 
 **Cómo leerlo:** lo que depende de código verificable cumple; lo que depende de la operación real o de datos simulados no cumple o no tiene datos. M-02 a M-05 son simuladas; M-15 se midió con generador y servidor en el mismo PC. **No se ocultó ningún incumplimiento ni se cambiaron umbrales para aprobar.** Antes y después del cambio de emergencia: `docs/08-cambio-emergencia/rfc-001-mfa.md`, sección 9.
@@ -305,7 +305,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | Control de configuración y cambios | **Certificado con una irregularidad declarada** | Líneas base reconstruibles con SHA-256; el tag `v2.0.0` se movió una vez (SC-020) |
 | Seguridad | **Certificado con reservas** | 17 de 20 riesgos con control; sin pruebas dinámicas; MFA sin probar en teléfono real |
 | Confiabilidad y disponibilidad | **No certificado** | Datos simulados; 4 de 5 métricas de confiabilidad no cumplen; M-01 sin datos |
-| Rendimiento | **No certificado** | p95 de 481 ms con 200 usuarios contra meta de 300 ms, en un solo equipo |
+| Rendimiento | **Cumple con límites** | p95 de 66.8 ms con 200 usuarios contra meta de 300 ms desde SC-027 (en `v2.0.0` era 481 ms). Generador y servidor en el mismo equipo; la ingesta firmada (p95 < 200 ms) no se midió |
 | Usabilidad | **No demostrado** | No se hizo la prueba SUS |
 | Aplicación móvil en Android | **Demostrado con límites** | Probada el 2026-12-26 en un teléfono real contra la API real, con la MFA por una aplicación autenticadora. Un solo dispositivo, APK de depuración |
 
@@ -331,7 +331,7 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 | Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Monitor iniciado el 2026-12-26 a las 19:24 UTC contra `localhost:8080`: 175 muestras correctas y, desde las 21:13 UTC, 306 caídas seguidas hasta que terminó. **La medición no es válida como evidencia de disponibilidad:** el nginx del servidor no arrancaba con la configuración nueva de cabeceras (SC-024) hasta que se recreó su contenedor, un error mío de despliegue, y el equipo pudo estar suspendido. Se reporta como lo que fue y no se usa |
 | Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Protocolo, cuestionario y calculadora listos (`docs/12-usabilidad/`; el puntaje se calcula con `node scripts/sus.mjs`). Falta aplicarlo a 5 personas o más, hasta 2026-12-27 |
 | Pruebas móviles en dispositivos declarados (RNF-09) | **Cumplido en un dispositivo** | Xiaomi 25062PC34G con Android 16 (el requisito es Android 10 o superior). Falta un segundo modelo y una versión más antigua | — |
-| Rendimiento (RNF-06) | Incumplido | p95 de 481 ms contra 300 ms | Mejorar o justificar la meta; medir con servidor y generador separados |
+| Rendimiento (RNF-06) | **Cumplido para el semáforo público el 2026-12-26** | La API sola da 800 a 1 250 peticiones por segundo con p95 de 363 a 543 ms a 200 usuarios; nginx guarda 3 s el semáforo y baja el p95 a 65 a 67 ms con 4 000 peticiones por segundo y 0 % de errores. Falta medir con generador en otro equipo y la ingesta firmada | Medir la ingesta con el secreto compartido |
 | Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real: 10 de 10. Faltan inicio de sesión, alertas y lecturas | Ejecutadas; el resto queda declarado |
 | Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo): 12 alertas de cabeceras y versión de nginx; tras corregir las cabeceras (SC-024) quedan 6, las aceptadas se justifican en `docs/02-seguridad/zap/resultado-zap-baseline.md`. La alerta alta de la versión de nginx desapareció al pasar a `nginx:1.28-alpine` (1.28.3, SC-025). Falta el escaneo activo y autenticado | Aplicar con `pnpm servidor` y repetir con ZAP activo |
 | Certificación Cleanroom con REQ-C02 | **Hecho el 2026-12-26** | 0 fallos en 1 287 803 operaciones; defectos inyectados detectados en 2 y 10 corridas (`certificacion-c02.json`). La MFA sigue fuera | — |
@@ -358,7 +358,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 | Modelo TLA+ y 19 ejecuciones | `v1.0.0` (LB-1) | Sí para RN-02 a RN-06, RN-13 y RN-14; con emergencias, las 7 ejecuciones `--c02` (invariantes y vivacidad de RN-14, 2026-12-26) |
 | Certificación Cleanroom (0.99997) | `v1.0.0`; segunda campaña con REQ-C02 el 2026-12-26 en `develop` | Parcial: la segunda campaña es posterior a `v2.0.0`; no incluye la MFA |
 | Datos de confiabilidad (720 h) | Escenario simulado, no depende de la versión | No describe equipos reales |
-| M-09 y M-15 (recuperación, latencia) | `v1.0.0` | No se repitieron tras RFC-001 (`rfc-001-mfa.md`, sección 9) |
+| M-09 (recuperación) y M-15 (latencia) | `v1.0.0`; M-15 se repitió el 2026-12-26 en `develop` | M-09 no se repitió tras RFC-001 (`rfc-001-mfa.md`, sección 9); M-15 nuevo es posterior a `v2.0.0` |
 | Pruebas unitarias, e2e y matriz | `develop` posterior a `v2.0.0` y verificación completa de RFC-001 | Sí |
 | Pruebas con PostgreSQL real (TC-1193, TC-1194, TC-1197 a TC-1204) | `develop`, 2026-12-24 y 2026-12-26 | No: son posteriores a `v2.0.0` |
 
