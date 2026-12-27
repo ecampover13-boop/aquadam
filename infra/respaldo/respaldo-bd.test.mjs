@@ -52,6 +52,6 @@ describe('Recuperación automática del servidor (RNF-04)', () => {
     assert.match(nginx, /resolver 127\.0\.0\.11/);
     assert.match(nginx, /set \$api_upstream http:\/\/api:3000;/);
     assert.doesNotMatch(nginx, /proxy_pass http:\/\/api:3000/);
-    assert.equal((nginx.match(/proxy_pass \$api_upstream;/g) ?? []).length, 3);
+    assert.equal((nginx.match(/proxy_pass \$api_upstream;/g) ?? []).length, 4);
   });
 });

@@ -11,9 +11,9 @@
     "fuente": "docs/auditoria-cumplimiento-proyecto-final.md, sección 6"
   },
   "M-15": {
-    "valor": 481,
-    "detalle": { "p95Ms200Usuarios": [307, 481], "p95Ms50Usuarios": 131, "erroresPct": 0, "reqPorSegundo": [600, 1000] },
-    "nota": "Medido con el generador de carga y el servidor en la misma máquina, el 2026-12-24 (valor = peor p95 con 200 usuarios simultáneos).",
+    "valor": 66.8,
+    "detalle": { "p95Ms200Usuarios": [65.2, 66.8], "p95Ms50Usuarios": 20.3, "erroresPct": 0, "reqPorSegundo": [3951, 4131], "antesDelCacheDeNginx": { "p95Ms200Usuarios": [363, 543], "p95Ms50Usuarios": 160.8, "reqPorSegundo": [480, 763] } },
+    "nota": "Medido el 2026-12-26 con generador y servidor en la misma máquina, con los límites de tasa de producción (300 por minuto), tres corridas de 20 s con 200 usuarios; valor = peor p95. Con la caché de 3 s de nginx para el semáforo público (SC-027). El valor del 2026-12-24 era 481 ms y antes de la caché, hoy, 363 a 543 ms.",
     "fuente": "docs/evaluacion-iso25010.md, sección de eficiencia de desempeño"
   }
 }

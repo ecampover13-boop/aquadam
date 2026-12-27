@@ -58,9 +58,11 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-12 | 0.99997 | ≥ 0.9999 | Cumple | derivada | 100 000 corridas, 0 fallos |
 | M-13 | 100 % (19 de 19) | 100 % | Cumple | derivada | Hasta 24 475 156 estados explorados |
 | M-14 | 1 (H-05) | 0 | **No cumple** | derivada | H-05: la idempotencia no compara parámetros; aplazada |
-| M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo |
+| M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo. Tras SC-027 (2026-12-26): 66.8 ms, cumple |
 
 **Balance: 7 cumplen, 6 no cumplen, 2 sin datos.**
+
+**Actualización 2026-12-26 (SC-027):** el balance de arriba es el de la línea base. Tras la caché de nginx para el semáforo, M-15 pasa a 66.8 ms y **cumple**: 8 cumplen, 5 no cumplen, 2 sin datos (resultados/metricas-post-rnf-06.json).
 
 ## 4. Decisiones que salen de las métricas
 
@@ -70,7 +72,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-05 | Agregar un segundo sensor de nivel en EMB-LJ | Responsable del proyecto | Propuesta del informe de confiabilidad |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
 | M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | Pendiente (SC-011) |
-| M-15 | Compresión en nginx y repetir la prueba de carga | Desarrollador backend | Propuesta |
+| M-15 | Caché de 3 s del semáforo en nginx (SC-027, hecha). Pendiente: compresión en nginx | Desarrollador backend | Parcial |
 | M-02 | No priorizar por este valor solo; repetir con más réplicas | Responsable de confiabilidad | Declarado |
 
 ## 5. Comparación antes y después de un cambio
@@ -93,7 +95,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 |---|---|---|---|
 | Adecuación funcional | M-07, M-11, M-12, M-13 | Cumple en las 4 | Evidencia fuerte: trazabilidad, modelo formal y certificación estadística |
 | Fiabilidad | M-01 a M-05, M-09 | **Mixto**: M-09 cumple; M-02, M-03, M-04 y M-05 no cumplen (simuladas); M-01 sin datos | La debilidad está en el equipo único y en el sensor único de nivel, no en el software |
-| Eficiencia de desempeño | M-15 | **No cumple** en 200 usuarios | Cumple con 50 usuarios; medido en el mismo equipo |
+| Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) no se midió |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
 | Usabilidad | Ninguna (la prueba SUS exige usuarios) | **Sin datos** | Pendiente en el bloque 14 |

@@ -76,7 +76,10 @@ describe('Métricas del producto (fase 9)', () => {
     const cert = JSON.parse(leer('docs/06-cleanroom/datos/certificacion.json'));
     assert.ok(Math.abs(por['M-12'].valor - cert.certificacion.porCorrida.confianza95.confiabilidadMinima) < 1e-6);
     const manual = JSON.parse(leer('docs/09-metricas/datos/medidas-manuales.json'));
-    assert.equal(por['M-15'].valor, manual['M-15'].valor);
+    // La línea base (pre-lb1) conserva la medición vieja; la vigente está en el resultado más reciente (post-rnf-06).
+    assert.equal(por['M-15'].valor, 481);
+    const vigente = Object.fromEntries(JSON.parse(leer('docs/09-metricas/resultados/metricas-post-rnf-06.json')).metricas.map((m) => [m.id, m]));
+    assert.equal(vigente['M-15'].valor, manual['M-15'].valor);
     assert.ok(leer(manual['M-15'].fuente.split(',')[0]).includes('307'), 'la fuente de M-15 ya no contiene la medición citada');
     const n = (e) => resultado.filter((m) => m.estado === e).length;
     assert.ok(doc.includes(`Balance: ${n('Cumple')} cumplen, ${n('No cumple')} no cumplen, ${n('Sin datos')} sin datos`), 'el balance del documento no coincide');
