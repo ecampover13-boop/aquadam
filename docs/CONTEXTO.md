@@ -29,6 +29,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Accesibilidad con axe (0 violaciones), `pnpm audit` en severidad alta con 3 excepciones, gzip, ADR-10 a ADR-14 | SC-031 | TC-1233 a TC-1237; `docs/evidencias/accesibilidad/` |
 | Ingesta firmada medida (cumple p95 < 200 ms hasta 5 remitentes simultáneos; no con 10 o más), e2e web contra la API real (4 pruebas) y revisión de secretos | SC-032 | TC-1238 a TC-1241; `docs/09-metricas/datos/ingesta-20261227.json` |
 | Umbral de cobertura de la app móvil, 5 pruebas con PostgreSQL de dispositivos y corrección de la medición de la ingesta | SC-033 | TC-1242 a TC-1246; `apps/mobile/karma.conf.js` |
+| Cero vulnerabilidades en `pnpm audit` (Zod 4 y overrides de `effect` y `deepmerge-ts`), escaneo ZAP activo y autenticado de la API y corrección de 3 consultas que daban 500 | SC-034 | TC-1247, TC-1248; `docs/02-seguridad/zap/activo/` |
 | Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 

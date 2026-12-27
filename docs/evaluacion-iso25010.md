@@ -17,7 +17,7 @@ La nota es un juicio del evaluador sobre la evidencia citada; no una métrica au
 | Compatibilidad | 4 | 4 | Contrato único (Zod) web, móvil y API; Chromium, Firefox, Pixel 7 emulado y un teléfono real con Android 16 | Un solo modelo real; sin iOS ni Safari | `docs/10-movil/prueba-telefono-real.md` |
 | Capacidad de interacción | 3 | 3,5 | Asistentes guiados; axe: 0 violaciones WCAG 2.1 A y AA en 8 pantallas y 2 navegadores | SUS sin medir; axe cubre solo una parte; sin lector de pantalla | `docs/evidencias/accesibilidad/develop-20261227/`; TC-1235 a TC-1237 |
 | Fiabilidad | 3 | 3 | Reintentos, circuit breaker, apertura manual (RN-14), segundo sensor de nivel (99,996 % simulado), respaldos con verificación | 30 días de disponibilidad sin datos (la medición de 4 horas es inválida); un solo equipo; datos de fallos simulados | SC-029; `informe-final.md`, 16.3 |
-| Seguridad | 3,5 | 3,5 | HMAC por equipo, JWT, MFA, auditoría encadenada, cabeceras y CSP, ZAP pasivo sin alertas altas de nginx, puerta de `pnpm audit` en severidad alta | 3 vulnerabilidades altas aceptadas por mitigación; sin escaneo activo ni autenticado; clave demo pública; APK de depuración acepta HTTP | `docs/02-seguridad/dependencias-vulnerables.md`; `docs/02-seguridad/zap/` |
+| Seguridad | 3,5 | 3,5 | HMAC por equipo, JWT, MFA, auditoría encadenada, cabeceras y CSP, ZAP pasivo sin alertas altas de nginx, ZAP activo y autenticado de la API (0 advertencias tras corregir 3 consultas que daban 500), `pnpm audit` con 0 vulnerabilidades y puerta en severidad alta | Sin prueba de penetración manual; el ZAP activo no cubrió la web ni la firma de dispositivos; clave demo pública; APK de depuración acepta HTTP | `docs/02-seguridad/dependencias-vulnerables.md`; `docs/02-seguridad/zap/` |
 | Mantenibilidad | 3,5 | 4 | Hexagonal verificada, 0 `any`, ESLint, cobertura de dominio y aplicación de 91,76 % en ramas, 30 pruebas con PostgreSQL real, umbral de cobertura en la app móvil, ADR-01 a ADR-14 | e2e contra la API real (4 pruebas, TC-1238 a TC-1241) pasan en local pero el trabajo de CI no se ha ejecutado en GitHub; la cobertura de la consola compartida (web) no se puede medir con Angular (reporta 0 de 0 porque vive fuera de la carpeta de la web) | `pnpm verificar:rapido`; `ci.yml` |
 | Flexibilidad (portabilidad) | 3,5 | 3,5 | Docker, configuración validada, modo demo sin BD | Cuenta de AWS bloqueada: sin infraestructura como código para la nube; URL pública es un túnel temporal | `docs/GUIA-INSTALACION.md` |
 | Seguridad funcional (safety) | 4 | 4 | Dos ingenieros, simulación previa, límites 40 % y 20 puntos, apertura de emergencia con tope, prueba de sistema de L-1, alerta de H-04 | L-1 sigue como riesgo aceptado; M-03 en 10,8 % sobre la meta; sin hardware real | SC-025, SC-030; `informe-final.md`, 16.5 |
@@ -99,7 +99,7 @@ Cada fila es un bloque independiente (un commit). Estado a 2026-12-24.
 | 5 | ESLint operativo en la API, integrado en `pnpm verificar` y en el CI | Mantenibilidad | Hecho |
 | 6 | Pruebas automáticas de accesibilidad (axe) en las pantallas principales | Interacción | **Hecho** (SC-031, TC-1235 a TC-1237): encontró 4 clases de violación, todas corregidas |
 | 7 | Cobertura de pruebas del dominio con informe en CI | Mantenibilidad | Hecho: `pnpm cobertura`, umbral 85 % (medido: líneas 92,4 %, ramas 91,2 %, funciones 93,5 %) |
-| 8 | Migrar a Zod 4 / Prisma 7 | Seguridad | Backlog: cambio mayor con riesgo de regresión; lo vulnerable está mitigado |
+| 8 | Migrar a Zod 4 / Prisma 7 | Seguridad | **Hecho en parte** (SC-034): Zod 4 migrado sin cambios de código; Prisma 7 no, se corrigió con 2 overrides |
 | 9 | Pruebas de integración de repositorios con PostgreSQL en CI | Mantenibilidad, Fiabilidad | **Hecho en parte** (SC-023 y SC-028): 30 pruebas en 7 suites (con dispositivos). Reportes no tiene repositorio propio; falta la API HTTP completa |
 | 10 | Métricas y trazas (Prometheus/OpenTelemetry) | Fiabilidad | Backlog |
 | 11 | MFA (RFC-001) y apertura de emergencia (REQ-C02) | Seguridad, Seguridad funcional | **Hecho** (`v2.0.0`) |
@@ -123,8 +123,8 @@ Cada fila es un bloque independiente (un commit). Estado a 2026-12-24.
 | 30 días de disponibilidad | Responsable del proyecto (operar el servidor) | `informe-final.md`, 16.3 |
 | Ver el trabajo `e2e-api` verde en GitHub y quitarle `continue-on-error` | Responsable del proyecto (al hacer el push) | `.github/workflows/ci.yml`; pasó en local |
 | Medir la cobertura de `packages/consola` (hoy 0 de 0 en Angular) | Desarrollo | `apps/web`, `ng test --code-coverage` |
-| Migrar Zod 4 y Prisma 7 y retirar las 3 excepciones de `pnpm audit` | Desarrollo | `docs/02-seguridad/dependencias-vulnerables.md` |
-| Escaneo activo y autenticado de ZAP | Desarrollo | `docs/02-seguridad/zap/resultado-zap-baseline.md` |
+| Migrar a Prisma 7 y retirar los 2 overrides | Desarrollo | `docs/02-seguridad/dependencias-vulnerables.md`, límites |
+| ZAP activo sobre nginx y la web, y con cada rol | Desarrollo | `docs/02-seguridad/zap/resultado-zap-baseline.md`, límites |
 | Medir lotes de varias lecturas por petición y reducir los 45 ms de una escritura | Desarrollo | `docs/09-metricas/datos/ingesta-20261227.json`, límites |
 | APK de liberación, otro modelo de Android y SHA-256 de la prueba | Desarrollo | `docs/10-movil/prueba-telefono-real.md`, límites |
 | Prueba con ESP32 real e infraestructura en AWS | Responsable del proyecto | Sin hardware y con la cuenta bloqueada |

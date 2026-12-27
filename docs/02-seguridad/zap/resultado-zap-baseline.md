@@ -33,3 +33,16 @@ Se corrigieron las cabeceras en `infra/docker/nginx.servidor.conf` mediante `inf
 | nginx 1.27.5 con vulnerabilidades conocidas (alta) | **Resuelta el 2026-12-26** (SC-025): `infra/compose.servidor.yml` usa `nginx:1.28-alpine` (1.28.3); el informe repetido está en `nginx-1.28/` y ya no la muestra. La imagen web de producción (`web.Dockerfile`, `nginx-unprivileged:1.27-alpine`) sigue en 1.27 |
 
 Para que tu servidor use las cabeceras hay que recrear el contenedor de nginx: `pnpm servidor` (el compose ya monta el archivo nuevo).
+
+## Escaneo activo y autenticado de la API (2026-12-27)
+
+`zap-api-scan.py` (misma imagen) sobre el documento OpenAPI de la API (`/docs-json`), con regla de reemplazo de la cabecera `Authorization` por la sesión de un administrador, escaneo activo (`-a`) de hasta 8 minutos, contra una API de pruebas con base de pruebas y datos de prueba en el equipo del desarrollador (**no** contra `localhost:8080` ni el servidor desplegado).
+
+| Pase | Resultado | Archivos |
+|---|---|---|
+| 1 (antes) | 0 fallos, **2 advertencias**, 122 aprobadas: `GET /api/v1/hidrologia/sensores?embalseId=embalseId` respondía 500 con detalle del error (`Application Error Disclosure` y `Server Error`) | `activo/antes/` |
+| 2 (después de corregir) | **0 fallos, 0 advertencias, 123 aprobadas** | `activo/zap-activo-autenticado.{html,json,md}` |
+
+La causa era que `embalseId` (en sensores y en el listado de compuertas) y `estado` (en alertas) llegaban sin validar a la base y Prisma lanzaba un error de UUID; ahora responden 400 con el código `VALIDACION` (TC-1247). El ZAP señaló uno de los tres endpoints; los otros dos se encontraron al probarlos a mano con el mismo valor.
+
+**Límites:** la API de pruebas corría con `NODE_ENV=development`; el escaneo no pasó por nginx, ni cubrió la web (Angular) ni la autenticación de dispositivos con firma HMAC; se hizo con el rol administrador y no con cada rol. No sustituye una prueba de penetración.

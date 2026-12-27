@@ -1,11 +1,25 @@
 # Vulnerabilidades conocidas en dependencias de producción (RNF-01)
 
-Origen: `pnpm audit --prod --json` del 2026-12-26 (versión de pnpm 9.15.9). La puerta del CI (`pnpm audit:prod`, en `.github/workflows/ci.yml`) falla con severidad **alta o crítica**. Las tres excepciones de abajo están declaradas en `package.json`, bloque `pnpm.auditConfig.ignoreGhsas`, y cada una se justifica aquí. Una excepción sin justificación en este archivo hace fallar la prueba TC-1233 (`infra/ci/audit-excepciones.test.mjs`).
+Estado al 2026-12-27: `pnpm audit --prod` informa **0 vulnerabilidades conocidas** y no queda ninguna excepción (`pnpm.auditConfig.ignoreGhsas` ya no existe en `package.json`). La puerta del CI (`pnpm audit:prod`, en `.github/workflows/ci.yml`) falla con severidad **alta o crítica**. La prueba TC-1233 hace fallar el CI si alguien vuelve a agregar una excepción sin justificarla en la tabla de abajo.
 
-| Aviso | Paquete y versión | Ruta de la dependencia | Qué afecta | Por qué no se explota aquí | Corrección real | Revisar |
-|---|---|---|---|---|---|---|
-| GHSA-mrhx-c7xc-m3w5 | `zod` 3.25.76 (corrige en 4.6.6) | `apps/api`, `packages/contracts` (validación de entradas) | Consumo de memoria al validar colecciones muy grandes con límites | Las colecciones de entrada llevan `.max(...)` en los esquemas de `packages/contracts` y nginx limita el cuerpo con `client_max_body_size 1m` (`infra/docker/nginx.servidor.conf`). Una petición mayor a 1 MiB no llega a Zod | Migrar a Zod 4: cambio mayor, con riesgo de regresión en los 3 clientes que comparten los contratos | Antes de cualquier despliegue con tráfico público |
-| GHSA-ggr8-5vv4-36mx | `deepmerge-ts` menor a 8.0.0 | `apps/api` > `@prisma/client` > `prisma` (CLI) | Agotamiento de pila al fusionar objetos recursivos | Solo lo usa la herramienta de línea de comandos de Prisma al generar el cliente; el servidor no lo ejecuta ni recibe datos de usuarios hacia él | Actualizar Prisma a una versión que lo corrija (Prisma 7: cambio mayor) | Al migrar Prisma |
-| GHSA-7589-6fvf-x4pw | `effect` hasta 3.22.0 (corrige en 3.22.1) | `apps/api` > `@prisma/client` > `prisma` > `@prisma/config` | ReDoS en una expresión regular de `Schema.TemplateLiteral` | Mismo caso: dependencia de la CLI de Prisma, no del servidor, y sin entradas externas | Actualizar Prisma | Al migrar Prisma |
+## Historial
 
-**Límite honesto:** estas tres siguen existiendo. Se aceptan por mitigación, no por corrección. El riesgo residual lo acepta el responsable del proyecto.
+El 2026-12-26 había 3 avisos de severidad alta aceptados por mitigación. Se corrigieron el 2026-12-27 (SC-034):
+
+| Aviso | Paquete | Cómo se corrigió | Evidencia |
+|---|---|---|---|
+| GHSA-mrhx-c7xc-m3w5 | `zod` 3.25.76 (consumo de memoria al validar colecciones grandes) | Migración a Zod 4.6.7 en los 5 paquetes que lo declaran (`apps/api`, `apps/web`, `apps/mobile`, `packages/consola`, `packages/contracts`); el código no necesitó cambios | 188 de dominio, 30 de integración, 41 e2e web, 4 e2e contra la API real y la compilación de web, móvil y API pasan |
+| GHSA-ggr8-5vv4-36mx | `deepmerge-ts` menor a 8.0.0 (dependencia de la CLI de Prisma) | `pnpm.overrides`: `"deepmerge-ts": ">=8.0.0 <9"` | `prisma generate` y 30 pruebas con PostgreSQL pasan |
+| GHSA-7589-6fvf-x4pw | `effect` hasta 3.22.0 (dependencia de la CLI de Prisma) | `pnpm.overrides`: `"effect": ">=3.22.1 <4"`. Sin el tope `<4` pnpm elegía `effect` 4 y `prisma generate` fallaba | idem |
+
+## Excepciones vigentes
+
+Ninguna. Si en el futuro se agrega una a `pnpm.auditConfig.ignoreGhsas`, debe aparecer aquí con su aviso (formato `GHSA-xxxx-xxxx-xxxx`), el paquete, la ruta, por qué no se explota y la fecha de revisión.
+
+| Aviso | Paquete y versión | Ruta | Por qué no se explota | Revisar |
+|---|---|---|---|---|
+
+## Límites
+
+- Los overrides de `deepmerge-ts` y `effect` fuerzan versiones de herramientas de la CLI de Prisma 6 que Prisma no declaró compatibles; funcionan (`prisma generate` y las 30 pruebas de integración pasan), pero una actualización de Prisma debe revisarse y, si la nueva versión ya trae versiones corregidas, los overrides se retiran.
+- `pnpm audit` solo conoce los avisos publicados; no sustituye revisar las dependencias nuevas.

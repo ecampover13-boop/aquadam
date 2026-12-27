@@ -8,7 +8,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 
 | Requisito | Riesgo | Control | Especificación | Modelo | Prueba | Configuración | Versión | Métrica | Evidencia |
 |---|---|---|---|---|---|---|---|---|---|
-| **RF-01** ★ Autenticación | R-04, R-05, R-18 | R-04 Sí, R-05 Sí, R-18 Sí | — | — | TC-310, TC-311, TC-313, TC-305… (20) | CI-COD-02, CI-COD-06, CI-COD-07, CI-TST-02 | v0.1.0 | — | 8 (02-seguridad, 08-cambio-emergencia, 10-movil; 1 capturas) |
+| **RF-01** ★ Autenticación | R-04, R-05, R-18 | R-04 Sí, R-05 Sí, R-18 Sí | — | — | TC-310, TC-311, TC-313, TC-305… (21) | CI-COD-02, CI-COD-06, CI-COD-07, CI-TST-02 | v0.1.0 | — | 8 (02-seguridad, 08-cambio-emergencia, 10-movil; 1 capturas) |
 | **RF-02** ★ Autorización | R-06, R-18 | R-06 Sí, R-18 Sí | — | — | TC-1013, TC-1023, TC-1155, TC-116… (12) | CI-COD-07, CI-TST-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 6 (02-seguridad, 08-cambio-emergencia, 11-informe-final; 1 capturas) |
 | **RF-03** Usuarios | — | — | — | — | TC-304, TC-981 | CI-COD-02, CI-TST-03, CI-TST-05 | v0.1.0 | — | 3 (10-movil, evidencias; 1 capturas) |
 | **RF-04** Procesos de negocio | — | — | — | — | TC-500, TC-501, TC-502, TC-503… | CI-COD-03, CI-TST-05 | v0.1.0 | — | 4 (10-movil, evidencias; 1 capturas) |
@@ -23,7 +23,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RF-13** Notificaciones | — | — | — | — | TC-600, TC-1228, TC-065, TC-982… | CI-COD-03, CI-TST-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 4 (10-movil, evidencias; 2 capturas) |
 | **RF-14** Integración | R-17 | R-17 Sí | — | — | TC-1030, TC-1031, TC-1032, TC-1033… (8) | CI-COD-03, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, 03-confiabilidad, 10-movil) |
 | **RF-15** Dispositivos de campo | R-08 | R-08 Sí | — | — | TC-1013, TC-1014, TC-1015, TC-1016… (22) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | v1.0.0 | — | 3 (02-seguridad, dispositivos.md, guia-prueba-esp32.md) |
-| **RNF-01** Seguridad | R-13, R-14, R-20 | R-13 Sí, R-14 Parcial, R-20 Parcial | — | — | TC-1218, TC-064, TC-979, TC-1233… (12) | CI-COD-06, CI-TST-04, CI-TST-05 | v0.1.0 | — | 4 (02-seguridad, 10-movil, evidencias) |
+| **RNF-01** Seguridad | R-13, R-14, R-20 | R-13 Sí, R-14 Parcial, R-20 Parcial | — | — | TC-1218, TC-064, TC-979, TC-1233… (14) | CI-COD-06, CI-TST-02, CI-TST-04, CI-TST-05 | v0.1.0 | — | 4 (02-seguridad, 10-movil, evidencias) |
 | **RNF-02** Confidencialidad | R-11 | R-11 Sí | — | — | TC-1020, TC-1242, TC-975, TC-978… | CI-COD-06, CI-TST-05 | v0.2.0 | — | 2 (02-seguridad, 10-movil) |
 | **RNF-03** Integridad | R-07, R-10 | R-07 Sí, R-10 Sí | — | — | TC-202, TC-204 | CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
 | **RNF-04** Disponibilidad | R-15, R-16 | R-15 Parcial, R-16 Sí | — | — | TC-1049, TC-1050, TC-1051, TC-1052… (11) | CI-CNF-02 | sin tag (develop) | M-01 (Sin datos), M-05 (No cumple), M-09 (Cumple) | 7 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
