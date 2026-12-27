@@ -15,6 +15,7 @@ tests/e2e-web/playwright-report/
 tests/e2e-movil/playwright-report/
 # Evidencias e2e de ejecuciones locales: solo se versiona la de una versión evaluada (E2E_VERSION=vX.Y.Z)
 docs/evidencias/e2e/local/
+docs/evidencias/accesibilidad/local/
 docs/evidencias/e2e-movil/local/
 .DS_Store
 # App móvil: compilación web que empaqueta Capacitor

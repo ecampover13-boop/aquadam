@@ -23,3 +23,11 @@ test('[TC-1213][RNF-01] nginx envía las cabeceras de seguridad, oculta su versi
   assert.match(compose, /cabeceras-seguridad\.conf:\/etc\/nginx\/snippets\/cabeceras-seguridad\.conf:ro/);
   assert.match(compose, /image: nginx:1\.28-alpine/);
 });
+
+test('[TC-1234][RNF-06] nginx comprime con gzip el JavaScript, los estilos y el JSON, y no las imágenes', () => {
+  assert.match(conf, /gzip on;/);
+  const tipos = /gzip_types ([^;]+);/.exec(conf)?.[1] ?? '';
+  for (const t of ['text/css', 'application/javascript', 'application/json']) assert.ok(tipos.includes(t), t);
+  assert.doesNotMatch(tipos, /image\/(png|jpeg|webp)/);
+  assert.match(conf, /gzip_vary on;/);
+});

@@ -1,0 +1,8 @@
+{
+  "pantalla": "auditoria",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/consola/auditoria",
+  "version": "develop-20261227",
+  "reglasAprobadas": 25,
+  "violaciones": []
+}

@@ -74,7 +74,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-05 | Segundo sensor de nivel en EMB-LJ (SC-029, hecho) | Responsable del proyecto | Hecha: 99.996 % en EMB-LJ y 99.953 % en EMB-RC |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
 | M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | Pendiente (SC-011) |
-| M-15 | Caché de 3 s del semáforo en nginx (SC-027, hecha). Pendiente: compresión en nginx | Desarrollador backend | Parcial |
+| M-15 | Caché de 3 s del semáforo en nginx (SC-027) y compresión gzip (SC-031, hechas; los paquetes de JavaScript bajan 66 a 71 %) | Desarrollador backend | Hecha |
 | M-02 | No priorizar por este valor solo; repetir con más réplicas | Responsable de confiabilidad | Declarado |
 
 ## 5. Comparación antes y después de un cambio
