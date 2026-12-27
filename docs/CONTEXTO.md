@@ -26,6 +26,9 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Segundo sensor de nivel en EMB-LJ (M-05 cumple) | SC-029 | `metricas-post-rnf-05.json` |
 | Prueba de sistema de L-1 | SC-030 | TC-1229 a TC-1232 |
 | Prueba del APK en teléfono real | SC-026 | `docs/10-movil/` |
+| Accesibilidad con axe (0 violaciones), `pnpm audit` en severidad alta con 3 excepciones, gzip, ADR-10 a ADR-14 | SC-031 | TC-1233 a TC-1237; `docs/evidencias/accesibilidad/` |
+| Ingesta firmada medida (p95 de 48 a 54 ms con 1 a 20 dispositivos), e2e web contra la API real (4 pruebas) y revisión de secretos | SC-032 | TC-1238 a TC-1241; `docs/09-metricas/datos/ingesta-20261227.json` |
+| Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 
 ## Estado por bloque

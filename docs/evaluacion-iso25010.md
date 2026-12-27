@@ -13,12 +13,12 @@ La nota es un juicio del evaluador sobre la evidencia citada; no una métrica au
 | Característica (ISO 25010:2023) | Nota 12-24 | Nota hoy | Lo mejor | Lo que más pesa en contra | Origen |
 |---|:--:|:--:|---|---|---|
 | Adecuación funcional | 4 | 4 | 45 requisitos en la matriz, 0 huecos sin declarar; REQ-C02 y MFA implementados; reglas RN en el dominio | 12 huecos declarados; reportes ciudadanos, cola sin conexión y push siguen pendientes según el plan móvil | `pnpm matriz:maestra`; `docs/CONTEXTO.md` |
-| Eficiencia de desempeño | 3 | 4 | p95 del semáforo de 66,8 ms con 200 usuarios (meta 300); gzip baja los paquetes 66 a 71 % | Ingesta firmada sin medir; generador y servidor en el mismo equipo | SC-027, SC-031; `metricas-post-rnf-06.json` |
+| Eficiencia de desempeño | 3 | 4 | p95 del semáforo de 66,8 ms con 200 usuarios (meta 300); gzip baja los paquetes 66 a 71 % | Ingesta firmada medida con 1 a 20 dispositivos (p95 48 a 54 ms) pero con 305 ms si compite con 200 visitantes sin caché; capacidad de unas 20 peticiones por segundo; generador y servidor en el mismo equipo | SC-027, SC-031; `metricas-post-rnf-06.json` |
 | Compatibilidad | 4 | 4 | Contrato único (Zod) web, móvil y API; Chromium, Firefox, Pixel 7 emulado y un teléfono real con Android 16 | Un solo modelo real; sin iOS ni Safari | `docs/10-movil/prueba-telefono-real.md` |
 | Capacidad de interacción | 3 | 3,5 | Asistentes guiados; axe: 0 violaciones WCAG 2.1 A y AA en 8 pantallas y 2 navegadores | SUS sin medir; axe cubre solo una parte; sin lector de pantalla | `docs/evidencias/accesibilidad/develop-20261227/`; TC-1235 a TC-1237 |
 | Fiabilidad | 3 | 3 | Reintentos, circuit breaker, apertura manual (RN-14), segundo sensor de nivel (99,996 % simulado), respaldos con verificación | 30 días de disponibilidad sin datos (la medición de 4 horas es inválida); un solo equipo; datos de fallos simulados | SC-029; `informe-final.md`, 16.3 |
 | Seguridad | 3,5 | 3,5 | HMAC por equipo, JWT, MFA, auditoría encadenada, cabeceras y CSP, ZAP pasivo sin alertas altas de nginx, puerta de `pnpm audit` en severidad alta | 3 vulnerabilidades altas aceptadas por mitigación; sin escaneo activo ni autenticado; clave demo pública; APK de depuración acepta HTTP | `docs/02-seguridad/dependencias-vulnerables.md`; `docs/02-seguridad/zap/` |
-| Mantenibilidad | 3,5 | 4 | Hexagonal verificada, 0 `any`, ESLint, cobertura de dominio y aplicación de 91,76 % en ramas, 25 pruebas con PostgreSQL real, ADR-01 a ADR-14 | e2e del CI contra adaptadores mock, no contra la API real; sin umbral de cobertura en web y móvil | `pnpm verificar:rapido`; `ci.yml` |
+| Mantenibilidad | 3,5 | 4 | Hexagonal verificada, 0 `any`, ESLint, cobertura de dominio y aplicación de 91,76 % en ramas, 25 pruebas con PostgreSQL real, ADR-01 a ADR-14 | e2e contra la API real (4 pruebas, TC-1238 a TC-1241) pasan en local pero el trabajo de CI no se ha ejecutado en GitHub; sin umbral de cobertura en web y móvil | `pnpm verificar:rapido`; `ci.yml` |
 | Flexibilidad (portabilidad) | 3,5 | 3,5 | Docker, configuración validada, modo demo sin BD | Cuenta de AWS bloqueada: sin infraestructura como código para la nube; URL pública es un túnel temporal | `docs/GUIA-INSTALACION.md` |
 | Seguridad funcional (safety) | 4 | 4 | Dos ingenieros, simulación previa, límites 40 % y 20 puntos, apertura de emergencia con tope, prueba de sistema de L-1, alerta de H-04 | L-1 sigue como riesgo aceptado; M-03 en 10,8 % sobre la meta; sin hardware real | SC-025, SC-030; `informe-final.md`, 16.5 |
 
@@ -121,10 +121,10 @@ Cada fila es un bloque independiente (un commit). Estado a 2026-12-24.
 | SUS con 5 o más personas | Responsable del proyecto | `docs/12-usabilidad/protocolo-sus.md` |
 | Decidir M-03 y H-05 | Responsable del proyecto | `docs/09-metricas/catalogo-metricas.md` |
 | 30 días de disponibilidad | Responsable del proyecto (operar el servidor) | `informe-final.md`, 16.3 |
-| e2e contra la API real con PostgreSQL en el CI | Desarrollo | `.github/workflows/ci.yml`: los e2e corren contra adaptadores mock |
+| Ver el trabajo `e2e-api` verde en GitHub y quitarle `continue-on-error` | Responsable del proyecto (al hacer el push) | `.github/workflows/ci.yml`; pasó en local |
 | Umbral de cobertura en web y móvil | Desarrollo | `ci.yml`: solo mide dominio y aplicación |
 | Migrar Zod 4 y Prisma 7 y retirar las 3 excepciones de `pnpm audit` | Desarrollo | `docs/02-seguridad/dependencias-vulnerables.md` |
 | Escaneo activo y autenticado de ZAP | Desarrollo | `docs/02-seguridad/zap/resultado-zap-baseline.md` |
-| Medir la ingesta firmada (p95 menor a 200 ms) | Desarrollo | `infra/carga/carga.mjs` exige el secreto compartido |
+| Medir la ingesta con lotes y con nginx delante | Desarrollo | `docs/09-metricas/datos/ingesta-20261227.json`, límites |
 | APK de liberación, otro modelo de Android y SHA-256 de la prueba | Desarrollo | `docs/10-movil/prueba-telefono-real.md`, límites |
 | Prueba con ESP32 real e infraestructura en AWS | Responsable del proyecto | Sin hardware y con la cuenta bloqueada |

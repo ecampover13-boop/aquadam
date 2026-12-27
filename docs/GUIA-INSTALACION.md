@@ -322,6 +322,28 @@ Restablecer: `{"actuadorCaido":false,"sinAck":false}`.
 
 Los fallos inyectados quedan en `apps/simulator/out/fallos.csv` y `actuador.csv`: son la fuente de datos para MTTF, MTTR y MTBF.
 
+### 4.3 e2e de la web contra la API real y PostgreSQL
+
+Prueba lo que el modo demo no puede: la web, la API y la base reales juntas (TC-1238 a TC-1241). Necesita una base de pruebas con los scripts SQL 01 a 05 cargados y los usuarios del seed:
+
+```powershell
+docker compose -f infra/compose.test.yml up -d
+```
+
+Cargue los 5 scripts de `apps/api/database` (01 a 05) en la base `aquadam_test` y los usuarios con `SEED_PASSWORD` (una clave de al menos 12 caracteres, solo de prueba):
+
+```powershell
+$env:DATABASE_URL = "postgresql://aquadam:test-only-password@localhost:55432/aquadam_test"; $env:SEED_PASSWORD = "una-clave-de-prueba-123"; pnpm --filter @aquadam/api exec tsx prisma/seed.ts
+```
+
+Levante la API compilada (`pnpm --filter @aquadam/api build`) en el puerto 3000 con `WEB_ORIGIN=http://localhost:4201` y esa misma base, y ejecute:
+
+```powershell
+$env:E2E_SEED_PASSWORD = "una-clave-de-prueba-123"; pnpm test:e2e:api
+```
+
+En el CI lo hace el trabajo `e2e-api` de `.github/workflows/ci.yml` (todavía sin ejecutar en GitHub: no bloquea hasta su primera ejecución verde). La base de pruebas pierde sus tablas al detenerse el contenedor: hay que volver a cargar los scripts.
+
 ## 5. Problemas frecuentes
 
 | Síntoma | Causa | Solución |
