@@ -48,6 +48,9 @@ export const escenario = {
       ],
       sensores: [
         { codigo: 'LJ-NIV-01', tipo: 'NIVEL', ruido: 0.02, mttfH: 90, mttrMin: 40 },
+        // RNF-05: segundo sensor de nivel (redundancia). `flujoPropio`: su historial de fallos sale de un generador aparte para que
+        // agregarlo no cambie los datos de los demás componentes de la campaña de 720 h (comparación antes y después limpia).
+        { codigo: 'LJ-NIV-02', tipo: 'NIVEL', ruido: 0.03, mttfH: 90, mttrMin: 40, flujoPropio: true },
         { codigo: 'LJ-QIN-01', tipo: 'CAUDAL', ruido: 3, mttfH: 80, mttrMin: 50 },
         { codigo: 'LJ-PLU-01', tipo: 'PRECIPITACION', ruido: 0.2, mttfH: 150, mttrMin: 30 },
       ],

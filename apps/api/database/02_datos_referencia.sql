@@ -60,6 +60,7 @@ FROM (VALUES
   ('RC-PLU-01', 'EMB-RC', 'PRECIPITACION', 'mm', 0, 300, 80),
   ('RC-PZM-01', 'EMB-RC', 'PIEZOMETRO', 'kPa', 0, 900, 60),
   ('LJ-NIV-01', 'EMB-LJ', 'NIVEL', 'm', 40, 66, 0.4),
+  ('LJ-NIV-02', 'EMB-LJ', 'NIVEL', 'm', 40, 66, 0.4),
   ('LJ-QIN-01', 'EMB-LJ', 'CAUDAL', 'm3/s', 0, 1500, 200),
   ('LJ-PLU-01', 'EMB-LJ', 'PRECIPITACION', 'mm', 0, 300, 80)
 ) AS s(codigo, embalse, tipo, unidad, rmin, rmax, salto)
@@ -92,5 +93,5 @@ UNION ALL SELECT 'roles (5)', count(*)::text FROM roles
 UNION ALL SELECT 'embalses (2)', count(*)::text FROM embalses
 UNION ALL SELECT 'umbrales (8)', count(*)::text FROM umbrales_alerta
 UNION ALL SELECT 'compuertas (5)', count(*)::text FROM compuertas
-UNION ALL SELECT 'sensores (8)', count(*)::text FROM sensores_nivel
+UNION ALL SELECT 'sensores (9)', count(*)::text FROM sensores_nivel
 UNION ALL SELECT 'zonas (5)', count(*)::text FROM zonas_riesgo;

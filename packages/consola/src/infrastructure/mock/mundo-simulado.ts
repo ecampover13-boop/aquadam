@@ -192,6 +192,7 @@ export class MundoSimulado {
     sensor(6, 'LJ-NIV-01', E2, 'NIVEL', 'm', 40, 66, 0.4);
     sensor(7, 'LJ-QIN-01', E2, 'CAUDAL', 'm³/s', 0, 1500, 200);
     sensor(8, 'LJ-PLU-01', E2, 'PRECIPITACION', 'mm/h', 0, 300, 80);
+    sensor(9, 'LJ-NIV-02', E2, 'NIVEL', 'm', 40, 66, 0.4);
 
     const campana = (inicioH: number, durH: number, picoMmH: number) => (t: number) =>
       t < inicioH || t > inicioH + durH ? 0 : picoMmH * Math.sin((Math.PI * (t - inicioH)) / durH);

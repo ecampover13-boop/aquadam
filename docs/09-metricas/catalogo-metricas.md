@@ -48,7 +48,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-02 | 38.7 h (RC-QIN-01) | ≥ 48 h | **No cumple** | simulada | Con 18 fallos el error de un MTTF ronda 24 %: está dentro del ruido de una ventana. RC-NIV-02 observó 46.5 h |
 | M-03 | 10.8 % (IC 95 %: 9.0 a 12.9) | ≤ 10 % | **No cumple** | simulada | El valor esperado de los parámetros es 11.68 %: el escenario no puede cumplir la meta (SC-012) |
 | M-04 | 114.6 min (RC-PZM-01) | ≤ 60 min | **No cumple** | simulada | 3 de 8 sensores sobre 60 min: RC-NIV-02 (90.4), RC-QIN-01 (75.8), RC-PZM-01 (114.6) |
-| M-05 | 99.291 % (EMB-LJ) | ≥ 99.5 % | **No cumple** | simulada | Un solo sensor de nivel; con dos sería 99.995 % |
+| M-05 | 99.291 % (EMB-LJ) | ≥ 99.5 % | **No cumple** | simulada | Un solo sensor de nivel (tras SC-029: 99.953 %, cumple); con dos sería 99.995 % |
 | M-06 | Sin datos | ≤ 45 min | Sin datos | real | No hay alertas reales |
 | M-07 | 100 % (10 de 10) | 100 % | Cumple | derivada | 43 de 44 requisitos TRAZADO; REQ-C02 está DIFERIDO a propósito |
 | M-08 | 0 | 0 | Cumple | derivada | 4 árboles revisados |
@@ -62,6 +62,8 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 **Balance: 7 cumplen, 6 no cumplen, 2 sin datos.**
 
+**Actualización 2026-12-26 (SC-029):** con el segundo sensor de nivel de EMB-LJ, M-05 pasa de 99.291 % a 99.953 % (el peor embalse pasa a ser EMB-RC) y **cumple**; con M-15 de SC-027, son 9 cumplen, 4 no cumplen y 2 sin datos (`resultados/metricas-post-rnf-05.json`). Todo es simulado.
+
 **Actualización 2026-12-26 (SC-027):** el balance de arriba es el de la línea base. Tras la caché de nginx para el semáforo, M-15 pasa a 66.8 ms y **cumple**: 8 cumplen, 5 no cumplen, 2 sin datos (resultados/metricas-post-rnf-06.json).
 
 ## 4. Decisiones que salen de las métricas
@@ -69,7 +71,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | Métrica | Decisión que habilita | Quién decide | Estado |
 |---|---|---|---|
 | M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | Pendiente (SC-012) |
-| M-05 | Agregar un segundo sensor de nivel en EMB-LJ | Responsable del proyecto | Propuesta del informe de confiabilidad |
+| M-05 | Segundo sensor de nivel en EMB-LJ (SC-029, hecho) | Responsable del proyecto | Hecha: 99.996 % en EMB-LJ y 99.953 % en EMB-RC |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
 | M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | Pendiente (SC-011) |
 | M-15 | Caché de 3 s del semáforo en nginx (SC-027, hecha). Pendiente: compresión en nginx | Desarrollador backend | Parcial |
