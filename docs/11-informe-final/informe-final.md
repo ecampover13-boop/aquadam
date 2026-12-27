@@ -32,8 +32,8 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
-- Que la web y el móvil compartan servicios y datos: el APK se compila en **modo demo** y no se probó contra la API real ni en emulador (secciones 16.3 y 16.6).
-- Disponibilidad de 30 días, usabilidad (SUS) y pruebas en Android real: no hay datos.
+- Que el APK de **liberación** firmado funcione: la prueba del 2026-12-26 se hizo con el APK de depuración, en un solo teléfono (sección 16.3).
+- Disponibilidad de 30 días, usabilidad (SUS) y pruebas en más de un modelo de Android: no hay datos.
 - Pruebas de seguridad dinámicas (ZAP) ni pruebas de integración de la API más allá de la regla RN-03.
 - Comportamiento de sensores y actuador reales: todo es simulado, y 6 de las 15 métricas no cumplen su umbral (sección 13).
 - Un modelo propio de la MFA (sección 9).
@@ -110,7 +110,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 | Clientes | Web Angular 20 y app móvil Ionic/Capacitor comparten **un solo paquete de consola** (`packages/consola`) y la misma API |
 | Base de datos | PostgreSQL 16 + PostGIS; 19 tablas: las 16 del modelo pedido (15 de LB-1 más `mfa_tokens`) y 3 propias del proyecto (2 de dispositivos de campo y `emergencias_estructurales`), creadas con `apps/api/database/*.sql` |
 | Decisiones | 9 ADR registrados (`arquitectura.md`, sección 5) |
-| Honestidad | El APK entregable se compila en **modo demo** (ejecuta el dominio en el teléfono): no se probó contra la API real ni en emulador. Por eso no se demuestra que web y móvil compartan datos (sección 16.3) |
+| Honestidad | El APK de demostración (`pnpm mobile:apk:debug`) ejecuta el dominio en el teléfono sin servidor. El APK en modo API (`pnpm mobile:apk:api`) se probó el 2026-12-26 en un Xiaomi con Android 16 contra la API real: una maniobra pedida desde el teléfono se autorizó y ejecutó desde la web (`docs/10-movil/prueba-telefono-real.md`) |
 
 
 ![Figura 2](figuras/fig1-arquitectura.png)
@@ -307,7 +307,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | Confiabilidad y disponibilidad | **No certificado** | Datos simulados; 4 de 5 métricas de confiabilidad no cumplen; M-01 sin datos |
 | Rendimiento | **No certificado** | p95 de 481 ms con 200 usuarios contra meta de 300 ms, en un solo equipo |
 | Usabilidad | **No demostrado** | No se hizo la prueba SUS |
-| Aplicación móvil en Android | **No demostrado** | El APK compila en modo demo; no se probó en teléfono ni emulador |
+| Aplicación móvil en Android | **Demostrado con límites** | Probada el 2026-12-26 en un teléfono real contra la API real, con la MFA por una aplicación autenticadora. Un solo dispositivo, APK de depuración |
 
 ### 16.2 Reservas (por qué no es una certificación plena)
 
@@ -315,7 +315,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 |---|---|---|
 | 1 | La verificación del modelo es **acotada** (la vivacidad de RN-14 sí se repitió con las emergencias) | Las propiedades valen para las cotas probadas |
 | 2 | La certificación Cleanroom incluye las emergencias (segunda campaña) pero no la MFA | Las cifras valen para el dominio con un uso supuesto |
-| 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9) ni prueba con una aplicación autenticadora real | R-18 baja a Medio, no a Bajo |
+| 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9 y 4 contra la base real); se probó con una aplicación autenticadora real el 2026-12-26 | R-18 baja a Medio, no a Bajo |
 | 4 | RF-01, RF-02, RF-10 y RN-08 son críticos pero no están formalizados | Se apoyan solo en pruebas |
 | 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5) y H-05 está aplazada | M-14 no cumple |
 | 6 | Pruebas de integración de la API contra PostgreSQL: 10 casos (RN-03, MFA y emergencias); no cubren inicio de sesión, alertas ni lecturas | Lo no cubierto se apoya en el SQL y en el sistema completo manual de `v0.1.0` |
@@ -327,10 +327,10 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 
 | Exigencia | Estado | Qué falta | Plan propuesto |
 |---|---|---|---|
-| Web y móvil comparten servicios y datos (14.1, 14.5) | Cumplido en código, **no demostrado en el APK entregable** | Compilar el APK contra la API real, probarlo en emulador y mostrar que una maniobra creada en el móvil aparece en la web | `pnpm mobile:apk:api`, emulador Pixel 7, 2026-12-27 |
-| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Monitor iniciado el 2026-12-26 a las 19:24 UTC contra `localhost:8080` durante 4 horas como máximo (`reports/disponibilidad-corta.jsonl`); se reporta como medición parcial |
+| Web y móvil comparten servicios y datos (14.1, 14.5) | **Demostrado el 2026-12-26** | Una maniobra solicitada desde el teléfono (RC-CA2, 0 a 20 %) la autorizó y ejecutó otro ingeniero desde la web y quedó EJECUTADA en ambos (`docs/10-movil/prueba-telefono-real.md`). Falta repetirlo con un APK de liberación y en otro dispositivo | — |
+| Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Monitor iniciado el 2026-12-26 a las 19:24 UTC contra `localhost:8080`: 175 muestras correctas y, desde las 21:13 UTC, 306 caídas seguidas hasta que terminó. **La medición no es válida como evidencia de disponibilidad:** el nginx del servidor no arrancaba con la configuración nueva de cabeceras (SC-024) hasta que se recreó su contenedor, un error mío de despliegue, y el equipo pudo estar suspendido. Se reporta como lo que fue y no se usa |
 | Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Protocolo, cuestionario y calculadora listos (`docs/12-usabilidad/`; el puntaje se calcula con `node scripts/sus.mjs`). Falta aplicarlo a 5 personas o más, hasta 2026-12-27 |
-| Pruebas móviles en dispositivos declarados (RNF-09) | Incumplido | Android real o emulador | Junto con la primera fila |
+| Pruebas móviles en dispositivos declarados (RNF-09) | **Cumplido en un dispositivo** | Xiaomi 25062PC34G con Android 16 (el requisito es Android 10 o superior). Falta un segundo modelo y una versión más antigua | — |
 | Rendimiento (RNF-06) | Incumplido | p95 de 481 ms contra 300 ms | Mejorar o justificar la meta; medir con servidor y generador separados |
 | Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real: 10 de 10. Faltan inicio de sesión, alertas y lecturas | Ejecutadas; el resto queda declarado |
 | Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo): 12 alertas de cabeceras y versión de nginx; tras corregir las cabeceras (SC-024) quedan 6, las aceptadas se justifican en `docs/02-seguridad/zap/resultado-zap-baseline.md`. La alerta alta de la versión de nginx desapareció al pasar a `nginx:1.28-alpine` (1.28.3, SC-025). Falta el escaneo activo y autenticado | Aplicar con `pnpm servidor` y repetir con ZAP activo |
@@ -368,7 +368,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 2. La cadena de evidencia se puede recorrer en ambos sentidos: de un requisito a sus pruebas, y de una prueba, un commit o una línea base a su requisito, con comandos que cualquiera puede repetir.
 3. Los dos cambios impuestos se trataron con el proceso completo, y el análisis con el modelo **encontró contradicciones reales** antes de escribir código.
 4. Lo que depende del mundo real (operación de 30 días, personas, Android, sensores) no se pudo demostrar y se declara así. No se maquillaron resultados: 6 métricas no cumplen y están publicadas.
-5. Con más tiempo, el orden de trabajo sería: pruebas de integración contra PostgreSQL, SUS con personas, APK contra servidor real y probado, segundo sensor de nivel y medición de 30 días.
+5. Con más tiempo, el orden de trabajo sería: SUS con personas, APK de liberación probado en otros dispositivos, segundo sensor de nivel, más pruebas con la base real (inicio de sesión, alertas y lecturas) y medición de 30 días.
 
 ## 18. Anexos y evidencias
 
