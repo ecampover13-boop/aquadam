@@ -1,0 +1,15 @@
+{
+  "requisito": "RNF-06",
+  "umbral": "p95 de la ingesta firmada menor a 200 ms",
+  "fecha": "2026-12-27",
+  "metodo": "node infra/carga/carga.mjs --url http://localhost:3100 --vu 1 --seg 10 --vuIngesta <N> --sensor RC-NIV-01, con AQUADAM_INGEST_SECRET igual al INGEST_HMAC_SECRET de la API de medición",
+  "entorno": "API compilada (dist) con NODE_ENV=evaluation y RATE_LIMIT_POR_MIN=100000 contra PostgreSQL de pruebas (infra/compose.test.yml, scripts 01 a 05); generador y servidor en el mismo equipo; sin nginx. Secretos de prueba propios de la medición, no los del servidor del usuario",
+  "resultados": [
+    { "dispositivosSimultaneos": 1, "peticiones": 261, "errores": 0, "reqPorSegundo": 26, "p50Ms": 32.3, "p95Ms": 48.5, "p99Ms": 54.0, "cumple": true },
+    { "dispositivosSimultaneos": 5, "peticiones": 222, "errores": 0, "reqPorSegundo": 22, "p50Ms": 43.9, "p95Ms": 50.6, "p99Ms": 332.3, "cumple": true },
+    { "dispositivosSimultaneos": 10, "peticiones": 197, "errores": 0, "reqPorSegundo": 19, "p50Ms": 46.3, "p95Ms": 51.7, "p99Ms": 361.8, "cumple": true },
+    { "dispositivosSimultaneos": 20, "peticiones": 183, "errores": 0, "reqPorSegundo": 18, "p50Ms": 46.4, "p95Ms": 53.9, "p99Ms": 363.6, "cumple": true }
+  ],
+  "conCargaPublicaSimultanea": { "descripcion": "20 dispositivos enviando mientras 200 usuarios piden el semáforo directo a la API (sin la caché de nginx)", "ingestaP95Ms": 305.5, "semaforoP95Ms": 234.2, "cumple": false },
+  "lecturaHonesta": "Con 1 a 20 dispositivos la ingesta cumple (p95 de 48 a 54 ms). Con 200 visitantes pegando a la API sin caché, la ingesta pasa a 305 ms y no cumple; en el servidor real nginx guarda el semáforo 3 s (SC-027) y esa competencia no llega a la API. La capacidad medida de ingesta es de unas 20 peticiones por segundo; el escenario tiene 9 sensores que envían cada pocos segundos. Cada petición medida lleva una sola lectura; los dispositivos reales envían lotes. No se midió con 200 visitantes y la caché de nginx a la vez"
+}

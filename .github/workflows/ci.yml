@@ -116,3 +116,55 @@ jobs:
           path: |
             tests/e2e-web/playwright-report/
             docs/evidencias/e2e/
+
+  # e2e contra la API REAL y PostgreSQL (brecha del informe: los e2e de arriba usan adaptadores mock). Pasó en local el
+  # 2026-12-27 (TC-1238 a TC-1241); en GitHub todavía no se ejecutó, por eso no bloquea (continue-on-error) hasta su primera ejecución verde.
+  e2e-api:
+    needs: verify
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      db:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: aquadam_test
+          POSTGRES_USER: aquadam
+          POSTGRES_PASSWORD: test-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U aquadam" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://aquadam:test-only-password@localhost:5432/aquadam_test
+      SEED_PASSWORD: e2e-api-ci-only-password-1
+      E2E_SEED_PASSWORD: e2e-api-ci-only-password-1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --filter @aquadam/contracts build
+      - name: Crear la BD con los scripts SQL, cargar los usuarios y compilar la API
+        run: |
+          for f in 01_estructura 02_datos_referencia 03_dispositivos 04_emergencia 05_mfa; do
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "apps/api/database/$f.sql"
+          done
+          pnpm --filter @aquadam/api build
+          pnpm --filter @aquadam/api exec tsx prisma/seed.ts
+      - name: Levantar la API real
+        run: |
+          cd apps/api
+          API_PORT=3000 WEB_ORIGIN=http://localhost:4201 NODE_ENV=development \
+          JWT_ACCESS_SECRET=ci-only-secret-not-used-anywhere-else-000000000000 INGEST_HMAC_SECRET=ci-ingest \
+          ACTUATOR_HMAC_SECRET=ci-actuator ACTUATOR_URL=http://localhost:4199 node dist/main.js > ../../api-e2e.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/health/live && break; sleep 2; done
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: E2E de la web contra la API real (RNF-08, RNF-13)
+        run: pnpm test:e2e:api
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: evidencia-e2e-api-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            tests/e2e-api/test-results/
+            api-e2e.log
