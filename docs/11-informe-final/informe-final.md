@@ -28,7 +28,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
-- Pruebas ejecutadas el 2026-12-26 en `develop`: 184 de dominio y aplicación, 80 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 316 unitarias aprobadas y 0 fallidas, más 25 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Pruebas ejecutadas el 2026-12-26 en `develop`: 188 de dominio y aplicación, 80 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 320 unitarias aprobadas y 0 fallidas, más 25 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
@@ -257,7 +257,7 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
-| Dominio y aplicación | 184 | 184 | 0 | 2026-12-26, `develop` |
+| Dominio y aplicación | 188 | 188 | 0 | 2026-12-26, `develop` |
 | Herramientas de medición | 80 | 80 | 0 | 2026-12-26, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
@@ -265,9 +265,9 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | Integración con PostgreSQL real | 25 | 25 | 0 | 2026-12-26, `develop` |
 | e2e web (3 navegadores) | 35 | 35 | 0 | verificación completa de RFC-001, antes de `v2.0.0` |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **380** | **380** | **0** | |
+| **Total** | **384** | **384** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 380 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 384 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -349,7 +349,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 | Control compensatorio | Se verifica tres veces (solicitar, autorizar, ejecutar; TC-023, TC-031, TC-112), lo que reduce la ventana a la ejecución. Un cierre hasta 40 % no pide evacuación (TC-1142), así que la maniobra se puede revertir. La maniobra no se cancela en ejecución (TC-055) | Solo se confirma desde REQUIERE_MANUAL, con permiso de operador (TC-122); registra un hecho físico verificado en campo, no una orden; queda auditada con quién y cuándo (RN-08); la maniobra siguiente parte de la apertura real y sí cumple RN-04 y RN-02. **Desde 2026-12-26, si la apertura verificada supera 40 % sin evacuación (80 % en emergencia) o salta más de 20 puntos, se publica la alerta `AperturaFisicaFueraDeRegla`, se audita como `ALERTA_APERTURA_FISICA_FUERA_DE_REGLA` y aparece en el tablero** (TC-1207 a TC-1211) |
 | Responsable | Aceptar el riesgo residual: responsable del proyecto. Operarlo: el ingeniero que ejecuta | Aceptar la decisión de diseño: responsable del proyecto. Confirmar en campo: el operador |
 | Prueba | TC-055; contraejemplo CE-1 del modelo (`Ejecutada_L1`, 7 pasos) | TC-122; TC-1207 a TC-1211 (alerta); Cleanroom V-11; contraejemplo CE-2 del modelo (`PasoFisico_H04`, 7 pasos) |
-| Estado | Riesgo residual aceptado. **Falta:** una prueba de sistema que revoque la evacuación en plena ejecución y luego cierre | Decisión de diseño declarada, con la alerta compensatoria **implementada** (SC-025). Falta verla en el APK y en la web con la API real, y que la alerta llegue a una persona fuera del tablero (correo o mensaje), que no existe |
+| Estado | Riesgo residual aceptado. **Prueba de sistema hecha el 2026-12-26** (TC-1229 a TC-1232): con todos los casos de uso reales, la evacuación se revoca con la maniobra EN_EJECUCION; la orden no se retira ni se puede cancelar, la compuerta termina en 60 %, el sistema rechaza toda apertura mayor a 40 % (70 y 80 %), y la salida es cerrar en pasos de 20 puntos (60 a 40 y luego 30) sin evacuación. Se hizo con adaptadores en memoria, no con el actuador ni la base reales, y no detecta ni avisa la revocación: el límite sigue existiendo, solo se demuestra que no atrapa al sistema | Decisión de diseño declarada, con la alerta compensatoria **implementada** (SC-025). Falta verla en el APK y en la web con la API real, y que la alerta llegue a una persona fuera del tablero (correo o mensaje), que no existe |
 
 ### 16.6 Qué evidencia corresponde a qué versión
 
