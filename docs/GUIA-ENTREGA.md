@@ -76,7 +76,7 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 | 30 días de disponibilidad | Sin datos válidos | La medición de 4 horas se declara inválida |
 | ESP32 y AWS | Simulado / bloqueado | Sin hardware y con la cuenta bloqueada |
 | M-03 y H-05 | Decisión pendiente | Son del responsable (`docs/09-metricas/catalogo-metricas.md`) |
-| Zod 4 y Prisma 7 | 3 vulnerabilidades altas aceptadas con mitigación | `docs/02-seguridad/dependencias-vulnerables.md` |
+| Prisma 7 | Sin migrar: Prisma 6 funciona con 2 overrides declarados y `pnpm audit` da 0 vulnerabilidades | `docs/02-seguridad/dependencias-vulnerables.md` |
 
 ## 7. Antes de la defensa
 
