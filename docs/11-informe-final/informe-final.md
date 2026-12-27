@@ -262,13 +262,13 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
 | Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
-| Integración con PostgreSQL real | 25 | 25 | 0 | 2026-12-26, `develop` |
+| Integración con PostgreSQL real | 30 | 30 | 0 | 2026-12-27, `develop` (25 anteriores y 5 de dispositivos) |
 | e2e web (3 navegadores) | 41 | 41 | 0 | 2026-12-27, `develop` (35 de `v2.0.0` y 6 de accesibilidad con axe) |
 | e2e web contra la API real y PostgreSQL | 4 | 4 | 0 | 2026-12-27, `develop`, en local (en el CI de GitHub aún no se ejecutó) |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **396** | **396** | **0** | |
+| **Total** | **401** | **401** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **361 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 396 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **375 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 401 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -332,7 +332,7 @@ Estado de cada exigencia y plan. Las fechas son propuestas del responsable del p
 | Disponibilidad comprometida (RNF-04) | Incumplido | 30 días de operación no caben antes de la entrega | Monitor iniciado el 2026-12-26 a las 19:24 UTC contra `localhost:8080`: 175 muestras correctas y, desde las 21:13 UTC, 306 caídas seguidas hasta que terminó. **La medición no es válida como evidencia de disponibilidad:** el nginx del servidor no arrancaba con la configuración nueva de cabeceras (SC-024) hasta que se recreó su contenedor, un error mío de despliegue, y el equipo pudo estar suspendido. Se reporta como lo que fue y no se usa |
 | Usabilidad SUS mayor o igual a 70 (RNF-07) | Incumplido | Recoger respuestas de personas | Protocolo, cuestionario y calculadora listos (`docs/12-usabilidad/`; el puntaje se calcula con `node scripts/sus.mjs`). Falta aplicarlo a 5 personas o más, hasta 2026-12-27 |
 | Pruebas móviles en dispositivos declarados (RNF-09) | **Cumplido en un dispositivo** | Xiaomi 25062PC34G con Android 16 (el requisito es Android 10 o superior). Falta un segundo modelo y una versión más antigua | — |
-| Rendimiento (RNF-06) | **Cumplido para el semáforo público el 2026-12-26** | La API sola da 800 a 1 250 peticiones por segundo con p95 de 363 a 543 ms a 200 usuarios; nginx guarda 3 s el semáforo y baja el p95 a 65 a 67 ms con 4 000 peticiones por segundo y 0 % de errores. Falta medir con generador en otro equipo y la ingesta firmada | Medir la ingesta con el secreto compartido |
+| Rendimiento (RNF-06) | **Cumplido para el semáforo público el 2026-12-26** | La API sola da 800 a 1 250 peticiones por segundo con p95 de 363 a 543 ms a 200 usuarios; nginx guarda 3 s el semáforo y baja el p95 a 65 a 67 ms con 4 000 peticiones por segundo y 0 % de errores. La ingesta firmada (meta p95 < 200 ms) se midió el 2026-12-27 con una API de medición propia: cumple hasta 5 remitentes simultáneos (88 ms directo, 189 ms con nginx) y no cumple con 10 o más (225 a 1 050 ms); la carga real es de menos de 1 petición por segundo. Falta medir con generador en otro equipo y con lotes | Medir lotes y reducir los 45 ms de una escritura (`docs/09-metricas/datos/ingesta-20261227.json`) |
 | Pruebas de integración (15.7) | **Parcial, ampliado el 2026-12-26** | RN-03 (TC-1193, TC-1194), MFA (TC-1197 a TC-1200) y emergencias (TC-1201 a TC-1204) tienen pruebas con la base real, igual que el inicio de sesión (TC-1214 a TC-1219), las lecturas (TC-1220 a TC-1224) y las alertas con PostGIS (TC-1225 a TC-1228): 25 de 25. Faltan reportes, dispositivos y la API HTTP completa | Ejecutadas; el resto queda declarado |
 | Pruebas de seguridad dinámicas (15.7) | **Parcial, ampliado el 2026-12-26** | ZAP baseline (pasivo): 12 alertas de cabeceras y versión de nginx; tras corregir las cabeceras (SC-024) quedan 6, las aceptadas se justifican en `docs/02-seguridad/zap/resultado-zap-baseline.md`. La alerta alta de la versión de nginx desapareció al pasar a `nginx:1.28-alpine` (1.28.3, SC-025). Falta el escaneo activo y autenticado | Aplicar con `pnpm servidor` y repetir con ZAP activo |
 | Certificación Cleanroom con REQ-C02 | **Hecho el 2026-12-26** | 0 fallos en 1 287 803 operaciones; defectos inyectados detectados en 2 y 10 corridas (`certificacion-c02.json`). La MFA sigue fuera | — |

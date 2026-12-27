@@ -19,7 +19,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 
 | Cambio | Registro | Evidencia |
 |---|---|---|
-| Pruebas de integración con PostgreSQL real: 25 (RN-03, MFA, emergencias, sesión, lecturas, alertas) | SC-023, SC-028 | `pnpm --filter @aquadam/api test:integration` |
+| Pruebas de integración con PostgreSQL real: 30 (RN-03, MFA, emergencias, sesión, lecturas, alertas, dispositivos) | SC-023, SC-028 | `pnpm --filter @aquadam/api test:integration` |
 | Escaneo ZAP, cabeceras de seguridad y nginx 1.28 | SC-024, SC-025 | `docs/02-seguridad/zap/` |
 | Alerta compensatoria de H-04 | SC-025 | TC-1207 a TC-1211 |
 | Caché de nginx del semáforo: p95 de 481 a 67 ms (M-15 cumple) | SC-027 | `metricas-post-rnf-06.json` |
@@ -27,7 +27,8 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Prueba de sistema de L-1 | SC-030 | TC-1229 a TC-1232 |
 | Prueba del APK en teléfono real | SC-026 | `docs/10-movil/` |
 | Accesibilidad con axe (0 violaciones), `pnpm audit` en severidad alta con 3 excepciones, gzip, ADR-10 a ADR-14 | SC-031 | TC-1233 a TC-1237; `docs/evidencias/accesibilidad/` |
-| Ingesta firmada medida (p95 de 48 a 54 ms con 1 a 20 dispositivos), e2e web contra la API real (4 pruebas) y revisión de secretos | SC-032 | TC-1238 a TC-1241; `docs/09-metricas/datos/ingesta-20261227.json` |
+| Ingesta firmada medida (cumple p95 < 200 ms hasta 5 remitentes simultáneos; no con 10 o más), e2e web contra la API real (4 pruebas) y revisión de secretos | SC-032 | TC-1238 a TC-1241; `docs/09-metricas/datos/ingesta-20261227.json` |
+| Umbral de cobertura de la app móvil, 5 pruebas con PostgreSQL de dispositivos y corrección de la medición de la ingesta | SC-033 | TC-1242 a TC-1246; `apps/mobile/karma.conf.js` |
 | Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 
