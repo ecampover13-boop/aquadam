@@ -2,7 +2,7 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/INF-informe-word`).
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/RNF-11-mejoras-finales`). **Estado de esta fecha:** `develop` está por delante de `v2.0.0` (sin tag nuevo; los tags son del responsable) y todavía sin `git push`.
 
 **Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso) y su versión Word `informe-final.docx` (portada, índice y tablas con el formato del informe de PlantShop, mismos integrantes y docente), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia.
 
@@ -15,6 +15,19 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/
 | v1.0.0 | 451431e | LB-1 | Web + móvil + API completas, todos los requisitos críticos `TRAZADO`, expediente de las fases 1 a 10 |
 | v2.0.0 | b6f05df | LB-2 | REQ-C02 (apertura de emergencia) y RFC-001 (MFA). El tag se movió una vez desde 9a627e5 (SC-020) |
 
+## Cambios posteriores a `v2.0.0` (en `develop`, 2026-12-26)
+
+| Cambio | Registro | Evidencia |
+|---|---|---|
+| Pruebas de integración con PostgreSQL real: 25 (RN-03, MFA, emergencias, sesión, lecturas, alertas) | SC-023, SC-028 | `pnpm --filter @aquadam/api test:integration` |
+| Escaneo ZAP, cabeceras de seguridad y nginx 1.28 | SC-024, SC-025 | `docs/02-seguridad/zap/` |
+| Alerta compensatoria de H-04 | SC-025 | TC-1207 a TC-1211 |
+| Caché de nginx del semáforo: p95 de 481 a 67 ms (M-15 cumple) | SC-027 | `metricas-post-rnf-06.json` |
+| Segundo sensor de nivel en EMB-LJ (M-05 cumple) | SC-029 | `metricas-post-rnf-05.json` |
+| Prueba de sistema de L-1 | SC-030 | TC-1229 a TC-1232 |
+| Prueba del APK en teléfono real | SC-026 | `docs/10-movil/` |
+| Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
+
 ## Estado por bloque
 
 | Bloque | Estado | Evidencia |
@@ -24,7 +37,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/
 | Web (consola) | Hecho. Unitarias 9/9, e2e 25/25 | `docs/evidencias/e2e/<versión>/` |
 | M0 · Consola compartida `packages/consola` | Hecho | `pnpm arch:check` (4 árboles) |
 | M1 · App móvil con toda la consola | Hecho. Unitarias 14/14, e2e Pixel 7 4/4 | `docs/evidencias/e2e-movil/v0.2.0/` |
-| Android / APK 0.2.0 | Compila; **no probado en teléfono/emulador** (el emulador no arrancó) | `docs/evidencias/apk/v0.2.0/` (SHA-256) |
+| Android / APK | Compila. **Probado el 2026-12-26 en un teléfono real** (Xiaomi 25062PC34G, Android 16) en modo API contra la API real, con MFA de una aplicación autenticadora y una maniobra solicitada en el móvil y ejecutada desde la web. APK de depuración, un solo dispositivo; sin SHA-256 de esa prueba | `docs/10-movil/prueba-telefono-real.md`; `docs/evidencias/apk/v0.2.0/` (SHA-256 del APK demo) |
 | Mapa de sitios (RF-11/RF-12): presas con semáforo P1, ventanita, filtro, lista, en vivo, «Mi ubicación» | Hecho (TC-997..1002) | `features/mapa/`, `shared/mapa-sitios.ts` |
 | M2 · API A1 (refresh con `X-Cliente: movil`) | **A1 hecho** (TC-994..996); pendiente A2–A4 (registro, suscripciones, FCM) | — |
 | Mapa de sitios (`/consola/mapa`) | Hecho (TC-997..1002) | — |
@@ -44,7 +57,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-24 (`feature/
 
 ## Dónde está cada cosa
 
-- Requisitos e IDs: `docs/01-requisitos/catalogo-requisitos.md` · Arquitectura y ADR-01…09: `docs/00-arquitectura/arquitectura.md`
+- Requisitos e IDs: `docs/01-requisitos/catalogo-requisitos.md` · Arquitectura y ADR-01…14: `docs/00-arquitectura/arquitectura.md`
 - Plan móvil e incrementos M0–M5: `docs/10-movil/plan-app-movil.md` · Líneas base y CI: `docs/07-scm/inventario-ci.md`
 - Instalación, pruebas y problemas frecuentes: `docs/GUIA-INSTALACION.md` (APK: sección 2.2)
 - Consola: `packages/consola/src` — `core/ports.ts` (puertos), `infrastructure/{http,mock}` (adaptadores), `rutas.ts` (`rutasConsola`, `rutasPublicas`, `MENU_CONSOLA`), `estilos/consola.scss` (tokens y tema noche)

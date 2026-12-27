@@ -28,7 +28,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
-- Pruebas ejecutadas el 2026-12-26 en `develop`: 188 de dominio y aplicación, 80 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 320 unitarias aprobadas y 0 fallidas, más 25 de integración con PostgreSQL real. En la verificación completa de RFC-001 pasaron además 35 pruebas e2e web y 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «321 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Pruebas ejecutadas el 2026-12-26 en `develop`: 188 de dominio y aplicación, 82 de herramientas, 11 del simulador, 26 de web y 15 de móvil, es decir 322 unitarias aprobadas y 0 fallidas, más 25 de integración con PostgreSQL real. El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad) y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
@@ -123,7 +123,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 - **Cómo se priorizó:** cada activo tiene confidencialidad, integridad y disponibilidad de 1 a 5 (por ejemplo, las órdenes de maniobra A-01 tienen 3, 5 y 5). Cada riesgo se puntúa **probabilidad × impacto**, con probabilidad de 1 a 5 e impacto de 1 a 5 (5 = pérdida de vidas). Crítico es 15 o más, Alto 10 a 14, Medio 5 a 9. El orden pone primero el impacto 5 (seguridad de las personas) y después el nivel. Ejemplo: R-01 (apertura sin evacuación) es 3×5 = 15, Crítico.
 - **Resultado:** 17 riesgos con control implementado y **3 con control parcial**: R-14 (secretos en el repositorio: se escanea, pero la clave de demostración es pública a propósito), R-15 (saturación: hay límites de tasa, pero un ataque volumétrico supera una sola PC) y R-20 (tráfico sin cifrar: depende del túnel y el APK de depuración acepta HTTP). Con residual Alto queda R-15. Con residual Medio: R-01, R-02, R-03, R-04, R-08, R-09, R-16, R-18, R-19 y R-20.
 - **Controles clave:** Argon2id, JWT de 15 minutos con refresh rotativo, HMAC con nonce entre simulador y API, cadena de hashes de auditoría, límites de tasa, contenedores sin root y, desde `v2.0.0`, MFA en las operaciones críticas.
-- **Límites declarados:** sin pruebas dinámicas de seguridad (ZAP), respaldos en la misma máquina, HTTPS depende del túnel, el APK de depuración acepta HTTP.
+- **Límites declarados:** el escaneo ZAP es solo la línea base pasiva (sin escaneo activo ni autenticado), 3 vulnerabilidades altas de dependencias aceptadas por mitigación (`docs/02-seguridad/dependencias-vulnerables.md`), respaldos en la misma máquina, HTTPS depende del túnel, el APK de depuración acepta HTTP.
 - **Hallazgos L-1 y H-04:** tienen su propio tratamiento con riesgo, control compensatorio, responsable y prueba en la sección 16.5.
 - **Evidencia:** `docs/02-seguridad/matriz-riesgos.md`, sección 1 (método), sección 3 (matriz 1) y sección 4 (prioridad); la matriz maestra lleva cada riesgo a su requisito y su prueba.
 
@@ -258,16 +258,16 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
 | Dominio y aplicación | 188 | 188 | 0 | 2026-12-26, `develop` |
-| Herramientas de medición | 80 | 80 | 0 | 2026-12-26, `develop` |
+| Herramientas de medición | 82 | 82 | 0 | 2026-12-27, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 26 | 26 | 0 | 2026-12-24, `develop` |
 | Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
 | Integración con PostgreSQL real | 25 | 25 | 0 | 2026-12-26, `develop` |
-| e2e web (3 navegadores) | 35 | 35 | 0 | verificación completa de RFC-001, antes de `v2.0.0` |
+| e2e web (3 navegadores) | 41 | 41 | 0 | 2026-12-27, `develop` (35 de `v2.0.0` y 6 de accesibilidad con axe) |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **384** | **384** | **0** | |
+| **Total** | **392** | **392** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **321 identificadores TC distintos** del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 321 y las 384 pruebas ni con las 179 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **361 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 392 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -306,7 +306,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | Seguridad | **Certificado con reservas** | 17 de 20 riesgos con control; sin pruebas dinámicas; MFA sin probar en teléfono real |
 | Confiabilidad y disponibilidad | **No certificado** | Datos simulados; 4 de 5 métricas de confiabilidad no cumplen; M-01 sin datos |
 | Rendimiento | **Cumple con límites** | p95 de 66.8 ms con 200 usuarios contra meta de 300 ms desde SC-027 (en `v2.0.0` era 481 ms). Generador y servidor en el mismo equipo; la ingesta firmada (p95 < 200 ms) no se midió |
-| Usabilidad | **No demostrado** | No se hizo la prueba SUS |
+| Usabilidad | **No demostrado** | No se hizo la prueba SUS. La accesibilidad automática (axe, WCAG 2.1 A y AA) sí se midió: 0 violaciones en 8 pantallas y 2 navegadores (`docs/evidencias/accesibilidad/develop-20261227/`); eso no sustituye una revisión con lector de pantalla |
 | Aplicación móvil en Android | **Demostrado con límites** | Probada el 2026-12-26 en un teléfono real contra la API real, con la MFA por una aplicación autenticadora. Un solo dispositivo, APK de depuración |
 
 ### 16.2 Reservas (por qué no es una certificación plena)
@@ -368,7 +368,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 2. La cadena de evidencia se puede recorrer en ambos sentidos: de un requisito a sus pruebas, y de una prueba, un commit o una línea base a su requisito, con comandos que cualquiera puede repetir.
 3. Los dos cambios impuestos se trataron con el proceso completo, y el análisis con el modelo **encontró contradicciones reales** antes de escribir código.
 4. Lo que depende del mundo real (operación de 30 días, personas, Android, sensores) no se pudo demostrar y se declara así. No se maquillaron resultados: 6 métricas no cumplen y están publicadas.
-5. Con más tiempo, el orden de trabajo sería: SUS con personas, APK de liberación probado en otros dispositivos, segundo sensor de nivel, más pruebas con la base real (inicio de sesión, alertas y lecturas) y medición de 30 días.
+5. Con más tiempo, el orden de trabajo sería: SUS con personas, APK de liberación probado en otros dispositivos, pruebas con la base real de reportes y dispositivos, e2e contra la API real en el CI, migrar Zod y Prisma, y medición de 30 días.
 
 ## 18. Anexos y evidencias
 
@@ -407,7 +407,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 
 ### 18.3 Cambios posteriores a v2.0.0
 
-Están en `develop` y no pertenecen todavía a ninguna línea base: SC-022 (la solicitud rechazada por RN-03 sale con el código `MANIOBRA_ACTIVA_EXISTENTE`; pruebas TC-1193 y TC-1194), SC-023 (vivacidad de RN-14 con emergencias, Cleanroom con REQ-C02, pruebas con la base real de MFA y emergencias, protocolo SUS), este informe y sus cuatro figuras (`docs/11-informe-final/figuras/`), y la versión en Word.
+Están en `develop` y no pertenecen todavía a ninguna línea base: SC-022 (la solicitud rechazada por RN-03 sale con el código `MANIOBRA_ACTIVA_EXISTENTE`; pruebas TC-1193 y TC-1194), SC-023 (vivacidad de RN-14 con emergencias, Cleanroom con REQ-C02, pruebas con la base real de MFA y emergencias, protocolo SUS), SC-024 y SC-025 (cabeceras de seguridad, nginx 1.28, alerta de H-04, generador del Word), SC-026 (prueba del APK en teléfono real y correctivos del servidor), SC-027 (caché del semáforo en nginx), SC-028 (pruebas con la base real de sesión, lecturas y alertas), SC-029 (segundo sensor de nivel), SC-030 (prueba de sistema de L-1), SC-031 (accesibilidad con axe, puerta de `pnpm audit` en severidad alta, gzip, contraste AA y registro de decisiones ADR-10 a ADR-14), este informe y sus cuatro figuras (`docs/11-informe-final/figuras/`), y la versión en Word.
 
 ### 18.4 Documentos de apoyo
 
