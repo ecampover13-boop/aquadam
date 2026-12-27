@@ -97,7 +97,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 |---|---|---|---|
 | Adecuación funcional | M-07, M-11, M-12, M-13 | Cumple en las 4 | Evidencia fuerte: trazabilidad, modelo formal y certificación estadística |
 | Fiabilidad | M-01 a M-05, M-09 | **Mixto**: M-09 cumple; M-02, M-03, M-04 y M-05 no cumplen (simuladas); M-01 sin datos | La debilidad está en el equipo único y en el sensor único de nivel, no en el software |
-| Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) no se midió |
+| Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) se midió aparte el 2026-12-27 (`datos/ingesta-20261227.json`: 48 a 54 ms con 1 a 20 dispositivos) |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
 | Usabilidad | Ninguna (la prueba SUS exige usuarios) | **Sin datos** | Pendiente en el bloque 14 |
