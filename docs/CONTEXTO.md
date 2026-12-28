@@ -30,6 +30,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Ingesta firmada medida (cumple p95 < 200 ms hasta 5 remitentes simultáneos; no con 10 o más), e2e web contra la API real (4 pruebas) y revisión de secretos | SC-032 | TC-1238 a TC-1241; `docs/09-metricas/datos/ingesta-20261227.json` |
 | Umbral de cobertura de la app móvil, 5 pruebas con PostgreSQL de dispositivos y corrección de la medición de la ingesta | SC-033 | TC-1242 a TC-1246; `apps/mobile/karma.conf.js` |
 | Cero vulnerabilidades en `pnpm audit` (Zod 4 y overrides de `effect` y `deepmerge-ts`), escaneo ZAP activo y autenticado de la API y corrección de 3 consultas que daban 500 | SC-034 | TC-1247, TC-1248; `docs/02-seguridad/zap/activo/` |
+| Bundle inicial de la web: 508 kB con Zod 3, 1,00 MB con Zod 4, 890 kB tras publicar `contracts` también como módulo ES; presupuesto de 900 kB intacto | SC-035 | TC-1249; ADR-15 |
 | Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 
@@ -62,7 +63,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 
 ## Dónde está cada cosa
 
-- Requisitos e IDs: `docs/01-requisitos/catalogo-requisitos.md` · Arquitectura y ADR-01…14: `docs/00-arquitectura/arquitectura.md`
+- Requisitos e IDs: `docs/01-requisitos/catalogo-requisitos.md` · Arquitectura y ADR-01…15: `docs/00-arquitectura/arquitectura.md`
 - Plan móvil e incrementos M0–M5: `docs/10-movil/plan-app-movil.md` · Líneas base y CI: `docs/07-scm/inventario-ci.md`
 - Instalación, pruebas y problemas frecuentes: `docs/GUIA-INSTALACION.md` (APK: sección 2.2)
 - Consola: `packages/consola/src` — `core/ports.ts` (puertos), `infrastructure/{http,mock}` (adaptadores), `rutas.ts` (`rutasConsola`, `rutasPublicas`, `MENU_CONSOLA`), `estilos/consola.scss` (tokens y tema noche)
