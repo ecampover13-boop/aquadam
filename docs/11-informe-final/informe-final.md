@@ -28,7 +28,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
-- Pruebas ejecutadas el 2026-12-27 en `develop`: 188 de dominio y aplicación, 86 de herramientas, 11 del simulador, 29 de web y 15 de móvil, es decir 329 unitarias aprobadas y 0 fallidas, más 30 de integración con PostgreSQL real. El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad), 5 e2e web contra la API real y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Pruebas ejecutadas el 2026-12-27 en `develop`: 188 de dominio y aplicación, 87 de herramientas, 11 del simulador, 29 de web y 15 de móvil, es decir 330 unitarias aprobadas y 0 fallidas, más 30 de integración con PostgreSQL real. El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad), 5 e2e web contra la API real y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
@@ -258,7 +258,7 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
 | Dominio y aplicación | 188 | 188 | 0 | 2026-12-26, `develop` |
-| Herramientas de medición | 86 | 86 | 0 | 2026-12-27, `develop` |
+| Herramientas de medición | 87 | 87 | 0 | 2026-12-27, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 29 | 29 | 0 | 2026-12-28, `develop` |
 | Móvil unitarias | 15 | 15 | 0 | 2026-12-24, `develop` |
@@ -266,9 +266,9 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | e2e web (3 navegadores) | 41 | 41 | 0 | 2026-12-27, `develop` (35 de `v2.0.0` y 6 de accesibilidad con axe) |
 | e2e web contra la API real y PostgreSQL | 5 | 5 | 0 | 2026-12-27, `develop`, en local (en el CI de GitHub aún no se ejecutó) |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **409** | **409** | **0** | |
+| **Total** | **410** | **410** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **383 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 409 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **384 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 410 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 

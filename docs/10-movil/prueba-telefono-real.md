@@ -52,6 +52,28 @@ Evidencia: `evidencia-telefono/03-mapa-con-presas-liberacion.webp` y `04-mapa-pr
 
 También se comprobó que el inicio de sesión del personal funciona con este APK. No se registró en esta repetición la apertura del tablero ni de las compuertas, ni una maniobra completa con MFA.
 
+## Segundo dispositivo: emulador Android (2026-12-28)
+
+**Qué demuestra:** que el APK de liberación firmado corre en un dispositivo distinto del Xiaomi, con otra versión de Android, contra la API real.
+
+| Dato | Valor |
+|---|---|
+| Dispositivo | Emulador de Android Studio «Medium Phone»: Android API 37, imagen `google_apis_playstore` x86_64 (el Xiaomi es Android 16, API 36). Es un dispositivo virtual: **no sustituye a un teléfono físico adicional** |
+| APK | El mismo de liberación firmado (SHA-256 en `docs/evidencias/apk/v2.1.0/`), instalado con `adb install -r` |
+| Servidor | El servidor local por `adb reverse tcp:8080 tcp:8080`; la dirección escrita en la app fue `http://localhost:8080` |
+
+| Paso | Resultado | Captura |
+|---|---|---|
+| Portal público con datos reales | Correcto: dos embalses en Alerta y Emergencia, «hace 2 s» | `evidencia-telefono/05-emulador-portal-publico.webp` |
+| Mapa con las presas y la leyenda nueva | Correcto: mapa completo, círculos naranja y rojo, leyenda «Círculo: presa» | `06-emulador-mapa-leyenda.webp` |
+| Inicio de sesión del ingeniero hidrólogo | Correcto | `08-emulador-menu.webp` |
+| Tablero: alerta global, indicadores, sinóptico de la presa, series de 24 h, salud de sensores | Correcto; el sensor NV-RC-ESP figura «Sin señal» porque es el sensor simulado sin datos recientes | `07-emulador-tablero.webp` |
+| Compuertas y maniobras en curso | Correcto: RC-CA1, RC-CA2 y RC-DF1 operativas con su apertura y caudal | `09-emulador-compuertas.webp` |
+
+Hallazgo: el menú mostraba «v0.2.0» y la web «v0.1.0» aunque el producto es 2.1.0 (SC-043, TC-1255). Quedó corregido; se ve al recompilar el APK.
+
+Con esta prueba y la del Xiaomi el APK se ejecutó en 2 dispositivos con 2 versiones de Android (16 y 17 en emulador).
+
 ## Límites
 
 - Un solo teléfono y una sola versión de Android: no es una matriz de dispositivos.
