@@ -28,7 +28,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RNF-03** Integridad | R-07, R-10 | R-07 Sí, R-10 Sí | — | — | TC-202, TC-204 | CI-TST-05 | v0.1.0 | — | 2 (02-seguridad, 04-especificacion) |
 | **RNF-04** Disponibilidad | R-15, R-16 | R-15 Parcial, R-16 Sí | — | — | TC-1049, TC-1050, TC-1051, TC-1052… (11) | CI-CNF-02 | sin tag (develop) | M-01 (Sin datos), M-05 (No cumple), M-09 (Cumple) | 7 (00-arquitectura, 02-seguridad, 03-confiabilidad) |
 | **RNF-05** Confiabilidad | — | — | — | — | TC-1114, TC-1089, TC-1090, TC-1091… (13) | CI-SIM-01, CI-TST-04, CI-TST-05 | v0.1.0 | M-02 (No cumple), M-03 (No cumple), M-04 (No cumple), M-05 (No cumple) | 3 (00-arquitectura, 03-confiabilidad, 06-cleanroom) |
-| **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (17) | CI-CNF-02, CI-COD-03, CI-TST-04, CI-TST-05 | v1.0.0 | M-15 (No cumple) | 5 (00-arquitectura, 02-seguridad, 09-metricas) |
+| **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (18) | CI-CNF-02, CI-COD-03, CI-TST-04, CI-TST-05 | v1.0.0 | M-15 (No cumple) | 5 (00-arquitectura, 02-seguridad, 09-metricas) |
 | **RNF-07** Usabilidad | — | — | — | — | TC-1205, TC-1206, TC-1235, TC-1236… (6) | CI-TST-02, CI-TST-04 | v1.0.0 | — | 2 (11-informe-final, 12-usabilidad) |
 | **RNF-08** Compatibilidad web | — | — | — | — | TC-1238, TC-982, TC-921, TC-900… | CI-TST-02, CI-TST-03 | v0.1.0 | — | 4 (10-movil, evidencias; 2 capturas) |
 | **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (16) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-05 | v0.2.0 | — | 6 (10-movil, 11-informe-final, GUIA-INSTALACION.md) |
