@@ -33,7 +33,7 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 
 **Qué NO se demuestra (declarado, no escondido)**
 - Que el APK de **liberación** firmado funcione: la prueba del 2026-12-26 se hizo con el APK de depuración, en un solo teléfono (sección 16.3).
-- Disponibilidad de 30 días, usabilidad (SUS) y pruebas en más de un modelo de Android: no hay datos.
+- Disponibilidad de 30 días y usabilidad (SUS): no hay datos. Las pruebas del APK se hicieron en 2 dispositivos (un Xiaomi físico con Android 16 y un emulador con Android API 37), no en una matriz de modelos físicos. Un servidor en la nube no se pudo poner en marcha: la cuenta de Oracle Cloud, la red y la llave de acceso quedaron creadas, pero la región de Santiago no tenía máquinas ARM gratuitas libres el 2026-12-28 (error «Out of capacity» en los 3 dominios de fallos y con 1 y 2 núcleos).
 - Pruebas de seguridad dinámicas (ZAP) ni pruebas de integración de la API más allá de la regla RN-03.
 - Comportamiento de sensores y actuador reales: todo es simulado, y 6 de las 15 métricas no cumplen su umbral (sección 13).
 - Un modelo propio de la MFA (sección 9).
@@ -369,7 +369,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 2. La cadena de evidencia se puede recorrer en ambos sentidos: de un requisito a sus pruebas, y de una prueba, un commit o una línea base a su requisito, con comandos que cualquiera puede repetir.
 3. Los dos cambios impuestos se trataron con el proceso completo, y el análisis con el modelo **encontró contradicciones reales** antes de escribir código.
 4. Lo que depende del mundo real (operación de 30 días, personas, Android, sensores) no se pudo demostrar y se declara así. No se maquillaron resultados: 6 métricas no cumplen y están publicadas.
-5. Con más tiempo, el orden de trabajo sería: SUS con personas, APK de liberación probado en otros dispositivos, pruebas con la base real de reportes y dispositivos, e2e contra la API real en el CI, migrar Zod y Prisma, y medición de 30 días.
+5. Con más tiempo, el orden de trabajo sería: SUS con personas, servidor en la nube con capacidad disponible, APK de liberación probado en más teléfonos físicos, pruebas con la base real de reportes y dispositivos, e2e contra la API real en el CI, migrar Zod y Prisma, y medición de 30 días.
 
 ## 18. Anexos y evidencias
 

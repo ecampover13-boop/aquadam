@@ -84,7 +84,7 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 |---|---|---|
 | Túnel de Cloudflare (`pnpm servidor`) | **En uso** | El servidor corre en el equipo del responsable y Cloudflare lo expone con una dirección `trycloudflare.com` que **cambia en cada arranque** y deja de funcionar si el equipo se apaga o duerme. No es una nube propia. |
 | AWS | Bloqueada | La cuenta no está habilitada |
-| Un servidor en la nube (máquina virtual con Docker) | **Pendiente, requiere cuenta y posible tarjeta del responsable** | El mismo `infra/compose.servidor.yml` corre en cualquier máquina Linux con Docker (nginx, API, PostgreSQL con PostGIS y simulador). Opciones con nivel gratuito: Oracle Cloud «Always Free» (pide tarjeta para verificar), o una máquina pequeña de Hetzner, DigitalOcean o similar (de pago, unos 5 dólares al mes). |
+| Un servidor en la nube (máquina virtual con Docker) | **No lograda: la cuenta de Oracle y la red están creadas, pero no había máquinas gratuitas disponibles en Santiago el 2026-12-28 («Out of capacity»)** | El mismo `infra/compose.servidor.yml` corre en cualquier máquina Linux con Docker (nginx, API, PostgreSQL con PostGIS y simulador). Opciones con nivel gratuito: Oracle Cloud «Always Free» (pide tarjeta para verificar), o una máquina pequeña de Hetzner, DigitalOcean o similar (de pago, unos 5 dólares al mes). |
 
 **La guía paso a paso para Oracle Cloud «Always Free» es `docs/GUIA-NUBE-ORACLE.md`** (script `infra/nube/desplegar.sh`, probado hasta la compilación de la web; no probado en una máquina de Oracle). Pasos generales para cualquier proveedor (los hace el responsable porque crear la cuenta y pagar son suyos; después se puede pedir ayuda con los comandos):
 
