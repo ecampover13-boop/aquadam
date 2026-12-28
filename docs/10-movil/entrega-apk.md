@@ -59,6 +59,10 @@ $env:AQUADAM_KEYSTORE = "$env:USERPROFILE\claves\aquadam-release.jks"; $env:AQUA
 
 3. El APK queda en `apps\mobile\android\app\build\outputs\apk\release\app-release.apk`. Instálelo como en la sección 3 y calcule su huella como en la sección 2.
 
+## Estado al 2026-12-28
+- Huella del APK de depuración y del APK de liberación firmado registradas en `docs/evidencias/apk/v2.1.0/`. La firma de liberación se verificó con `apksigner` (esquema v2, 1 firmante).
+- Pendiente: instalar en un segundo teléfono.
+
 ## Límites
 - El APK de depuración usa la clave de depuración de Android; el de liberación solo existe firmado después del paso 4.
 - No se probó en un segundo dispositivo ni se calculó ninguna huella: ambos pasos son del responsable.

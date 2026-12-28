@@ -13,3 +13,15 @@
 - La dirección del servidor que lleva por defecto era un túnel temporal que ya no está activo: hay que escribir la dirección vigente en la app.
 - No se obtuvo `aapt2 dump badging` ni el tamaño del archivo (la carpeta de salida de Gradle no es legible para el asistente).
 - Pendiente: prueba en un segundo dispositivo y APK de liberación firmado (`docs/10-movil/entrega-apk.md`).
+
+## APK de liberación firmado (2026-12-28)
+
+| Dato | Valor |
+|---|---|
+| Archivo | `app-release.apk` (no se versiona) |
+| SHA-256 | `7401d77d90238812094bbe49cf7ac641b65ae23acdbcfdf84a4cee0569d8fdfc` (`Get-FileHash`, responsable) |
+| Compilación | `pnpm mobile:apk:release` con la firma por variables de entorno (`AQUADAM_KEYSTORE*`), sin servidor fijo: la dirección se escribe en la pantalla de acceso |
+| Verificación de firma | `apksigner verify --verbose`: esquema v2 verificado (true), 1 firmante; v1, v3 y v4 no aplican |
+| Llave | Generada por el responsable fuera del repositorio; clave y copia de respaldo en poder del responsable |
+
+Pendiente: instalar este APK en un teléfono y anotar el modelo y el resultado.
