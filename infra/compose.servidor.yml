@@ -5,7 +5,7 @@ name: aquadam-servidor
 
 services:
   db:
-    image: postgis/postgis:16-3.4
+    image: ${POSTGIS_IMAGE:-postgis/postgis:16-3.4}
     environment:
       POSTGRES_DB: aquadam
       POSTGRES_USER: aquadam
