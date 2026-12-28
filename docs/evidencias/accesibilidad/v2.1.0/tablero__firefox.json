@@ -1,0 +1,8 @@
+{
+  "pantalla": "tablero",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/consola/tablero",
+  "version": "v2.1.0",
+  "reglasAprobadas": 31,
+  "violaciones": []
+}

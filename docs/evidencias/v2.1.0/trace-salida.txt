@@ -1,0 +1,5 @@
+
+> aquadam-control@0.1.0 trace:matrix C:\Users\campo\Documents\programas\aquadam-control
+> tsx scripts/trace-matrix.ts
+
+Matriz generada en reports/trace (commit 13f75e8). Requisitos: 44. Huecos: 0

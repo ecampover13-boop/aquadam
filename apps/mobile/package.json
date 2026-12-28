@@ -10,6 +10,7 @@
     "build:mock": "ng build --configuration mock",
     "build:demo": "ng build --configuration demo",
     "apk:api": "ng build --configuration production && node scripts/escribir-config.mjs && cap sync android && node scripts/gradle.mjs assembleDebug",
+    "apk:release": "ng build --configuration production && node scripts/escribir-config.mjs && cap sync android && node scripts/gradle.mjs assembleRelease",
     "apk:debug": "ng build --configuration demo && node scripts/escribir-config.mjs && cap sync android && node scripts/gradle.mjs assembleDebug",
     "test": "ng test",
     "test:breve": "ng test --watch=false --browsers=ChromeHeadless --reporters=dots --progress=false",

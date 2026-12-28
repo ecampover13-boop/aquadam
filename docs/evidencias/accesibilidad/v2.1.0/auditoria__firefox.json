@@ -1,0 +1,8 @@
+{
+  "pantalla": "auditoria",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/consola/auditoria",
+  "version": "v2.1.0",
+  "reglasAprobadas": 25,
+  "violaciones": []
+}

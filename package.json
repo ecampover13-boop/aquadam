@@ -63,6 +63,7 @@
     "mobile:dev": "pnpm --filter @aquadam/mobile dev",
     "mobile:apk:api": "pnpm --filter @aquadam/mobile apk:api",
     "mobile:apk:debug": "pnpm --filter @aquadam/mobile apk:debug",
+    "mobile:apk:release": "pnpm --filter @aquadam/mobile apk:release",
     "mobile:test": "pnpm --filter @aquadam/mobile test:ci"
   },
   "devDependencies": {

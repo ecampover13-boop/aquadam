@@ -1,0 +1,10 @@
+== web
+27 12 2026 19:44:53.063:INFO [launcher]: Starting browser ChromeHeadless
+27 12 2026 19:44:54.085:INFO [Chrome Headless 159.0.0.0 (Windows 10)]: Connected on socket 45xJQXTi2g5yo00IAAAA with id 62800600
+..........................
+Chrome Headless 159.0.0.0 (Windows 10): Executed 26 of 26 SUCCESS (0.107 secs / 0.096 secs)
+== movil
+27 12 2026 19:45:02.656:INFO [launcher]: Starting browser ChromeHeadless
+27 12 2026 19:45:03.513:INFO [Chrome Headless 159.0.0.0 (Windows 10)]: Connected on socket fOf0N75ICOu9ZNoTAAAA with id 48258
+...............
+Chrome Headless 159.0.0.0 (Windows 10): Executed 15 of 15 SUCCESS (0.137 secs / 0.13 secs)

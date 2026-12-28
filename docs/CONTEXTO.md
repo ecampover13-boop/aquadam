@@ -2,7 +2,7 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/RNF-11-mejoras-finales`). **Estado de esta fecha:** `develop` está por delante de `v2.0.0` (sin tag nuevo; los tags son del responsable) y todavía sin `git push`.
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-27 (`feature/RNF-11-evidencia-v2.1.0`). **Estado de esta fecha:** el responsable creó y subió el tag `v2.1.0` (commit `3b0e5a9`, en `main`); `develop` y `main` están sincronizados con GitHub.
 
 **Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso) y su versión Word `informe-final.docx` (portada, índice y tablas con el formato del informe de PlantShop, mismos integrantes y docente), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia.
 
@@ -14,8 +14,9 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | v0.2.0 | 2aa97dd | Beta | Consola compartida (ADR-09), app móvil M1 en Ionic y APK de depuración 0.2.0 (modo demo) |
 | v1.0.0 | 451431e | LB-1 | Web + móvil + API completas, todos los requisitos críticos `TRAZADO`, expediente de las fases 1 a 10 |
 | v2.0.0 | b6f05df | LB-2 | REQ-C02 (apertura de emergencia) y RFC-001 (MFA). El tag se movió una vez desde 9a627e5 (SC-020) |
+| v2.1.0 | 3b0e5a9 | LB-3 | Todo lo de la sección siguiente (SC-022 a SC-037): accesibilidad, cero vulnerabilidades en `pnpm audit`, ZAP activo, ingesta medida, e2e contra la API real. Evidencia: `docs/evidencias/v2.1.0/` |
 
-## Cambios posteriores a `v2.0.0` (en `develop`, 2026-12-26)
+## Cambios incluidos en `v2.1.0` (posteriores a `v2.0.0`, 2026-12-26 y 2026-12-27)
 
 | Cambio | Registro | Evidencia |
 |---|---|---|
@@ -33,6 +34,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Bundle inicial de la web: 508 kB con Zod 3, 1,00 MB con Zod 4, 890 kB tras publicar `contracts` también como módulo ES; presupuesto de 900 kB intacto | SC-035 | TC-1249; ADR-15 |
 | Servidor del usuario actualizado con `docker compose up -d --build` (API con la validación 400, web con el bundle de 890 kB) y túnel de Cloudflare nuevo; la nube real sigue pendiente de cuenta | SC-036 | `docs/GUIA-ENTREGA.md`, sección 6 bis |
 | Despliegue en Oracle Cloud «Always Free» preparado: script `infra/nube/desplegar.sh`, imagen de PostGIS configurable para ARM y guía paso a paso (falta que el responsable cree la cuenta y la máquina) | SC-037 | TC-1250; `docs/GUIA-NUBE-ORACLE.md` |
+| App móvil: versión 2.1.0 (antes 0.2.0), compilación de liberación con firma por variables de entorno y guía de entrega del APK; pendiente huella SHA-256, segundo teléfono y llave de firma (del responsable) | SC-039 | TC-1251; `docs/10-movil/entrega-apk.md` |
 | Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 
