@@ -19,9 +19,11 @@
 | Dato | Valor |
 |---|---|
 | Archivo | `app-release.apk` (no se versiona) |
-| SHA-256 | `7401d77d90238812094bbe49cf7ac641b65ae23acdbcfdf84a4cee0569d8fdfc` (`Get-FileHash`, responsable) |
-| Compilación | `pnpm mobile:apk:release` con la firma por variables de entorno (`AQUADAM_KEYSTORE*`), sin servidor fijo: la dirección se escribe en la pantalla de acceso |
+| SHA-256 | `e722718ac8e0220dcc2c6710ce9c02d8bde114f131a79fb3db6b43df5c621ce2` (`Get-FileHash`, responsable) |
+| Compilación | 2026-12-28, desde `develop` con las correcciones SC-040 a SC-042 (tiempo `hace` no negativo, mapa completo, presas en el mapa público). `pnpm mobile:apk:release` con la firma por variables de entorno (`AQUADAM_KEYSTORE*`), sin servidor fijo: la dirección se escribe en la pantalla de acceso |
 | Verificación de firma | `apksigner verify --verbose`: esquema v2 verificado (true), 1 firmante; v1, v3 y v4 no aplican |
 | Llave | Generada por el responsable fuera del repositorio; clave y copia de respaldo en poder del responsable |
 
-Pendiente: instalar este APK en un teléfono y anotar el modelo y el resultado.
+La huella anterior de este APK (7401d77d…, sin las correcciones SC-040 a SC-042) quedó reemplazada. La huella del APK de depuración de la sección anterior corresponde a la compilación previa a esas correcciones.
+
+Pendiente: anotar el modelo del teléfono y el resultado de la prueba con esta versión.
