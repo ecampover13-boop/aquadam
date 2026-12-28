@@ -1,0 +1,13 @@
+
+> aquadam-control@0.1.0 test:e2e:movil C:\Users\campo\Documents\programas\aquadam-control
+> playwright test -c tests/e2e-movil/playwright.config.ts
+
+
+Running 4 tests using 1 worker
+
+  ok 1 [pixel-7] › tests\e2e-movil\specs\consola-movil.spec.ts:29:3 › App móvil: consola completa en el teléfono (M1) › [TC-980][RF-01][RF-02] portal público y acceso en el teléfono (2.1s)
+  ok 2 [pixel-7] › tests\e2e-movil\specs\consola-movil.spec.ts:39:3 › App móvil: consola completa en el teléfono (M1) › [TC-981][RF-03][RNF-09] el ingeniero recorre todas sus vistas desde el ion-menu, sin desborde (12.0s)
+  ok 3 [pixel-7] › tests\e2e-movil\specs\consola-movil.spec.ts:59:3 › App móvil: consola completa en el teléfono (M1) › [TC-982][RF-13][RNF-08] barra de alarmas en ion-header y turno noche (2.0s)
+  ok 4 [pixel-7] › tests\e2e-movil\specs\consola-movil.spec.ts:79:3 › App móvil: consola completa en el teléfono (M1) › [TC-983][RF-06][RN-05][RN-06] maniobra completa en el teléfono: ing. A solicita y simula, ing. B autoriza y ejecuta (12.5s)
+
+  4 passed (49.0s)

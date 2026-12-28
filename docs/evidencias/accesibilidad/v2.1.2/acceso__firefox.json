@@ -1,0 +1,8 @@
+{
+  "pantalla": "acceso",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/acceso",
+  "version": "v2.1.2",
+  "reglasAprobadas": 21,
+  "violaciones": []
+}
