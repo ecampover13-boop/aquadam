@@ -136,6 +136,16 @@ describe('Reglas de seguridad del proceso crítico', () => {
     assert.equal(e.maniobras.filas.size, 1);
   });
 
+  it('[TC-1256][RF-06][H-05] la misma clave con otra apertura u otra compuerta no devuelve la maniobra previa: responde IDEMPOTENCIA_CONFLICTO y no crea nada', async () => {
+    const e = escenario();
+    const s = servicios(e.deps);
+    const a = await s.solicitar.ejecutar(cmd(35), ING_A);
+    assert.equal(await codigoDe(s.solicitar.ejecutar(cmd(60), ING_A)), 'IDEMPOTENCIA_CONFLICTO');
+    assert.equal(await codigoDe(s.solicitar.ejecutar({ ...cmd(35), compuertaId: 'cmp-otra' }, ING_A)), 'IDEMPOTENCIA_CONFLICTO');
+    assert.equal(e.maniobras.filas.size, 1);
+    assert.equal((await s.solicitar.ejecutar(cmd(35), ING_A)).id, a.id); // el reintento idéntico sigue devolviendo la misma
+  });
+
   it('[TC-116][RF-02] el caso de uso verifica permisos aunque el guard HTTP no exista', async () => {
     const e = escenario();
     const s = servicios(e.deps);

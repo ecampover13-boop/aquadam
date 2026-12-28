@@ -66,6 +66,10 @@ export const MENSAJES_ERROR = {
     http: 422,
     mensaje: 'Una maniobra no puede variar la apertura más de 20 puntos. Divida la maniobra en pasos.',
   },
+  IDEMPOTENCIA_CONFLICTO: {
+    http: 409,
+    mensaje: 'Esa clave de idempotencia ya se usó para una solicitud distinta (otra compuerta u otra apertura). Genere una clave nueva para la nueva solicitud.',
+  },
   MANIOBRA_ACTIVA_EXISTENTE: {
     http: 409,
     mensaje: 'La compuerta ya tiene una maniobra en curso. Finalícela o cancélela antes de iniciar otra.',
