@@ -70,7 +70,7 @@ También se comprobó que el inicio de sesión del personal funciona con este AP
 | Tablero: alerta global, indicadores, sinóptico de la presa, series de 24 h, salud de sensores | Correcto; el sensor NV-RC-ESP figura «Sin señal» porque es el sensor simulado sin datos recientes | `07-emulador-tablero.webp` |
 | Compuertas y maniobras en curso | Correcto: RC-CA1, RC-CA2 y RC-DF1 operativas con su apertura y caudal | `09-emulador-compuertas.webp` |
 
-Hallazgo: el menú mostraba «v0.2.0» y la web «v0.1.0» aunque el producto es 2.1.0 (SC-043, TC-1255). Quedó corregido; se ve al recompilar el APK.
+Hallazgo: el menú mostraba «v0.2.0» y la web «v0.1.0» aunque el producto es 2.1.0 (SC-043, TC-1255). Corregido y comprobado con el APK final (huella en `docs/evidencias/apk/v2.1.0/`): el sistema informa `versionName=2.1.0`, código 3, tanto en el emulador como en el Xiaomi, y el menú del emulador muestra «v2.1.0» (`evidencia-telefono/10-emulador-menu-v2.1.0.webp`).
 
 Con esta prueba y la del Xiaomi el APK se ejecutó en 2 dispositivos con 2 versiones de Android (16 y 17 en emulador).
 

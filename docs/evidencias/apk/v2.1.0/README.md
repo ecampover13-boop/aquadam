@@ -26,4 +26,4 @@
 
 Las huellas anteriores de este APK (7401d77d… y e722718a…, sin las correcciones SC-040 a SC-043) quedaron reemplazadas. La huella del APK de depuración de la sección anterior corresponde a la compilación previa a esas correcciones.
 
-Este es el APK final de liberación de la entrega. Se probó en el Xiaomi (Android 16) y en el emulador (Android API 37) antes de la corrección de la versión mostrada; la compilación final se instaló en el emulador para comprobar que el menú muestra 2.1.0.
+Este es el APK final de liberación de la entrega. Se probó en el Xiaomi (Android 16) y en el emulador (Android API 37) antes de la corrección de la versión mostrada; la compilación final se instaló en ambos dispositivos (`dumpsys package`: `versionName=2.1.0`, `versionCode=3`) y el menú del emulador muestra «v2.1.0».
