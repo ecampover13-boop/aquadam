@@ -20,7 +20,8 @@ export function hora(v: string | Date | null | undefined): string {
 
 export function haceCuanto(v: string | Date | null | undefined, ahora = Date.now()): string {
   if (!v) return 'sin datos';
-  const s = Math.round((ahora - new Date(v).getTime()) / 1000);
+  // Un reloj del dispositivo atrasado respecto al servidor daría un tiempo negativo («hace -2 s»): se muestra 0.
+  const s = Math.max(0, Math.round((ahora - new Date(v).getTime()) / 1000));
   if (s < 60) return `hace ${s} s`;
   if (s < 3600) return `hace ${Math.round(s / 60)} min`;
   if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
