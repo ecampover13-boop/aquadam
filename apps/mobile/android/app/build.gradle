@@ -7,8 +7,8 @@ android {
         applicationId "ec.aquadam.control"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "0.2.0"
+        versionCode 3
+        versionName "2.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +16,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Firma de liberación (RNF-09): la llave y las claves NUNCA van en el repositorio; llegan por variables de entorno
+    // (AQUADAM_KEYSTORE, AQUADAM_KEYSTORE_PASSWORD, AQUADAM_KEY_ALIAS, AQUADAM_KEY_PASSWORD). Sin ellas, assembleRelease no se firma.
+    signingConfigs {
+        release {
+            if (System.getenv("AQUADAM_KEYSTORE")) {
+                storeFile file(System.getenv("AQUADAM_KEYSTORE"))
+                storePassword System.getenv("AQUADAM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("AQUADAM_KEY_ALIAS")
+                keyPassword System.getenv("AQUADAM_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("AQUADAM_KEYSTORE")) { signingConfig signingConfigs.release }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
