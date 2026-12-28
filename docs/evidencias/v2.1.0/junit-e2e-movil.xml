@@ -1,0 +1,64 @@
+<testsuites id="" name="" tests="4" failures="0" skipped="0" errors="0" time="46.688771">
+<testsuite name="consola-movil.spec.ts" timestamp="2026-12-28T00:47:15.508Z" hostname="pixel-7" tests="4" failures="0" skipped="0" time="32.182" errors="0">
+<testcase name="App móvil: consola completa en el teléfono (M1) › [TC-980][RF-01][RF-02] portal público y acceso en el teléfono" classname="consola-movil.spec.ts" time="1.647">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-43e50-ico-y-acceso-en-el-teléfono-pixel-7\attachments\RF-02-·-portal-publico-f4bb72a7df8643b2d36b1dde31cd1cf0f20d4b0c.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-43e50-ico-y-acceso-en-el-teléfono-pixel-7\attachments\RF-01-·-acceso-9b46646e75b50787b82a0124bd1ea076600ddda5.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="App móvil: consola completa en el teléfono (M1) › [TC-981][RF-03][RNF-09] el ingeniero recorre todas sus vistas desde el ion-menu, sin desborde" classname="consola-movil.spec.ts" time="14.27">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-03-·-menu-ingeniero-fa7115a8ce6d5277247f72a0fd8fcaa6c412add4.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-12-·-vista-tablero-f16c95533de05969ff48405ab2f3b9fe01f3f324.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-11-·-vista-mapa-de-sitios-6e2d69738e9b253c3af13fd4a73190f58e7681ec.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-11-·-vista-embalses-y-sensores-f1ca41b82f4d53fc70c9aad1685210134f6718a4.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-15-·-vista-dispositivos-de-campo-d84c84e3431fefa3f37361312c79af0f5b8285eb.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-06-·-vista-compuertas-e528fb07ef0f940ef5a20ac916035311bf92fc34.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-11-·-vista-maniobras-7d8ea11e2d2384f087688b67f705ac115776fe70.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-04-·-vista-simulación-de-caudales-0419f5f2df3080f1415415436e12c3393519d35c.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-13-·-vista-alertas-y-evacuación-b637bba5a1796ded33fa5d09743948cfe63d8328.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RF-12-·-vista-indicadores-2eaf932b57e9f483acaae7bf1564cfc6e0b97135.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-37a7a-de-el-ion-menu-sin-desborde-pixel-7\attachments\RFC-001-·-vista-seguridad-de-la-cuenta-81556392d91e4c25842475a2d9d0a528c3581d3b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="App móvil: consola completa en el teléfono (M1) › [TC-982][RF-13][RNF-08] barra de alarmas en ion-header y turno noche" classname="consola-movil.spec.ts" time="1.68">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-32bb0-en-ion-header-y-turno-noche-pixel-7\attachments\RF-13-·-alarmas-en-cabecera-b81d70a1da3e9125136ae7c5cec33d1bad013d0d.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-32bb0-en-ion-header-y-turno-noche-pixel-7\attachments\RNF-08-·-tema-noche-c3e7c633bf270eb4cea00825b668d01e7ec89739.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-32bb0-en-ion-header-y-turno-noche-pixel-7\attachments\RNF-08-·-tema-dia-d5b6aec6db7c38e5f7dc3039f3b0d42b8ebe1236.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="App móvil: consola completa en el teléfono (M1) › [TC-983][RF-06][RN-05][RN-06] maniobra completa en el teléfono: ing. A solicita y simula, ing. B autoriza y ejecuta" classname="consola-movil.spec.ts" time="14.585">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-56d2b-la-ing-B-autoriza-y-ejecuta-pixel-7\attachments\RN-06-·-esperando-segundo-ingeniero-9c0e75d8c3b36622c02b22344c4e3105ba0a88ae.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-56d2b-la-ing-B-autoriza-y-ejecuta-pixel-7\attachments\RF-06-·-confirmar-ejecucion-e5b427ac4138da7c177d75e39ccac3ce2de6b6f4.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-56d2b-la-ing-B-autoriza-y-ejecuta-pixel-7\attachments\RF-06-·-maniobra-ejecutada-0b15a42dbed7b66bf50f50e476d58df1773b32cf.png]]
+
+[[ATTACHMENT|..\..\..\test-results\consola-movil-App-móvil-co-56d2b-la-ing-B-autoriza-y-ejecuta-pixel-7\attachments\RF-11-·-historial-con-maniobra-77ac9c6ee59d4b1684d66b846b9cd0f9cbc05837.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>
