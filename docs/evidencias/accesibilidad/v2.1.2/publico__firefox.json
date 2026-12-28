@@ -1,0 +1,8 @@
+{
+  "pantalla": "publico",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/",
+  "version": "v2.1.2",
+  "reglasAprobadas": 25,
+  "violaciones": []
+}

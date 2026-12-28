@@ -1,0 +1,8 @@
+{
+  "pantalla": "maniobras",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/consola/maniobras",
+  "version": "v2.1.2",
+  "reglasAprobadas": 25,
+  "violaciones": []
+}

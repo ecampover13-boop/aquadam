@@ -1,0 +1,263 @@
+<testsuites id="" name="" tests="41" failures="0" skipped="0" errors="0" time="109.167352">
+<testsuite name="accesibilidad.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="3" failures="0" skipped="0" time="38.456" errors="0">
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1235][RNF-07] el semáforo público y el acceso no tienen violaciones graves" classname="accesibilidad.spec.ts" time="15.204">
+</testcase>
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1236][RNF-07] las pantallas del ingeniero (tablero, compuertas, maniobras, mapa) no tienen violaciones graves" classname="accesibilidad.spec.ts" time="14.524">
+</testcase>
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1237][RNF-07] las pantallas de administración (auditoría, dispositivos) no tienen violaciones graves" classname="accesibilidad.spec.ts" time="8.728">
+</testcase>
+</testsuite>
+<testsuite name="auditoria-y-paneles.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="4" failures="0" skipped="0" time="21.956" errors="0">
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-920][RF-10] el administrador verifica la integridad de la bitácora" classname="auditoria-y-paneles.spec.ts" time="10.268">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-7359c-a-integridad-de-la-bitácora-chromium\attachments\RF-10-·-cadena-integra-c4aa773c976b7ef38c9dd87633353e26cb1f421e.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-921][RF-12][RNF-08] el tablero muestra sinóptico, tendencia y estados en ambos navegadores" classname="auditoria-y-paneles.spec.ts" time="4.045">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-d5651-stados-en-ambos-navegadores-chromium\attachments\RF-12-·-tablero-completo-67f0252da43832b5f13eae2a0d69580a55557e97.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-922][RF-07] Alt+Shift+R muestra los requisitos de cada panel" classname="auditoria-y-paneles.spec.ts" time="3.077">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-df196-os-requisitos-de-cada-panel-chromium\attachments\RF-07-·-modo-traza-cc2b90406407a1193e3f7b287aae98b6c49556a8.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-923][RF-11] el historial de maniobras se puede filtrar y exportar" classname="auditoria-y-paneles.spec.ts" time="4.566">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-b9314-se-puede-filtrar-y-exportar-chromium\attachments\RF-11-·-historial-filtrado-69a8d48ea93239b66a25fbf8cf0f64195b8b9589.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="dispositivos.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="2" failures="0" skipped="0" time="26.266" errors="0">
+<testcase name="Dispositivos de campo (RF-15) › [TC-1021][RF-15] el ingeniero conecta un ESP32 con el asistente: recibe la clave y el programa, ve la conexión, lo ajusta y lo revoca" classname="dispositivos.spec.ts" time="21.656">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\dispositivos-Dispositivos--ab6e6-exión-lo-ajusta-y-lo-revoca-chromium\attachments\RF-15-·-asistente-conectar-0c027fe421dab64920a9874c2426135af70178ea.png]]
+
+[[ATTACHMENT|..\..\..\test-results\dispositivos-Dispositivos--ab6e6-exión-lo-ajusta-y-lo-revoca-chromium\attachments\RF-15-·-dispositivos-lista-c616add15c2aafbccb102c8e8196da7cfcc2779f.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Dispositivos de campo (RF-15) › [TC-1022][RF-15][RF-02] el operador ve y ajusta los equipos, pero no puede conectar, generar claves ni revocar" classname="dispositivos.spec.ts" time="4.61">
+</testcase>
+</testsuite>
+<testsuite name="maniobra.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="4" failures="0" skipped="0" time="50.931" errors="0">
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-910][RN-02][REQ-C01] abrir más del 40 % sin evacuación confirmada se rechaza" classname="maniobra.spec.ts" time="11.868">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-d1045-ación-confirmada-se-rechaza-chromium\attachments\RN-02-·-rechazo-limite-4d69f4e0ebeb12f38c17208e32e9260027011fce.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-911][RF-06][RN-05][RN-06] solicitar y simular (ing. A) → autorizar y ejecutar (ing. B)" classname="maniobra.spec.ts" time="15.976">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-8845e-autorizar-y-ejecutar-ing-B--chromium\attachments\RN-06-·-esperando-segundo-ingeniero-e6f6567942049eeab3fcc731dfe7b107e7ec8544.png]]
+
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-8845e-autorizar-y-ejecutar-ing-B--chromium\attachments\RF-06-·-maniobra-ejecutada-72634f734c30b5e9eed9bdaa7abb9fdb31b7c7cb.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-912][RNF-12][RN-14] si el actuador no responde, la maniobra pasa a apertura manual" classname="maniobra.spec.ts" time="8.169">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-522d3-obra-pasa-a-apertura-manual-chromium\attachments\RNF-12-·-paso-a-manual-c19bb7cd0589f57defd8123a7bd8b17c57d13897.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-913][RNF-07][RF-06] el flujo de la maniobra es de 4 pasos y se completa en menos de 90 s" classname="maniobra.spec.ts" time="14.918">
+</testcase>
+</testsuite>
+<testsuite name="mapa.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="2" failures="0" skipped="0" time="17.532" errors="0">
+<testcase name="Mapa de sitios › [TC-1001][RF-11][RF-12] el mapa dibuja los sitios con su semáforo y al hacer clic abre la ventanita con &quot;Ver detalle&quot;" classname="mapa.spec.ts" time="12.675">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\mapa-Mapa-de-sitios-TC-100-84864--ventanita-con-Ver-detalle--chromium\attachments\RF-11-·-mapa-sitios-ventanita-1b068c4c1104f09f3bb67cf1c96132887303ced7.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Mapa de sitios › [TC-1002][RF-12] el filtro por estado oculta sitios y la lista lleva al sitio elegido" classname="mapa.spec.ts" time="4.857">
+</testcase>
+</testsuite>
+<testsuite name="publico-y-acceso.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="chromium" tests="5" failures="0" skipped="0" time="25.675" errors="0">
+<testcase name="Portal público y acceso › [TC-900][RF-11][RNF-08] el visitante ve el semáforo de cada embalse sin iniciar sesión @responsive" classname="publico-y-acceso.spec.ts" time="8.884">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-8c4f2-n-iniciar-sesión-responsive-chromium\attachments\RF-11-·-semaforo-publico-eb276fcf5708f354a186d97f92d687e154d44d5b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-901][RF-01] inicio de sesión correcto lleva a la consola" classname="publico-y-acceso.spec.ts" time="3.821">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-859fa-correcto-lleva-a-la-consola-chromium\attachments\RF-12-·-tablero-tras-login-a87656ef7adbda2f5c0a9e1fb5e271ec5d7f26d0.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-902][RF-01] credenciales erróneas muestran un mensaje que no revela si el correo existe" classname="publico-y-acceso.spec.ts" time="3.566">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-6e4d1--revela-si-el-correo-existe-chromium\attachments\RF-01-·-mensaje-generico-7e1f1e243009b26ffc86a5eb885771b3992af056.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-903][RF-02] el operador no ve opciones de administración y la URL directa queda bloqueada" classname="publico-y-acceso.spec.ts" time="3.476">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-59024-URL-directa-queda-bloqueada-chromium\attachments\RF-02-·-operador-sin-usuarios-016a6381c8c4accc56cca2099e6fa50a51b91205.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-904][RN-11] cinco intentos fallidos bloquean la cuenta" classname="publico-y-acceso.spec.ts" time="5.928">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-7aa3b-fallidos-bloquean-la-cuenta-chromium\attachments\RN-11-·-cuenta-bloqueada-36fa634917b620e73efa5ad585ea31e3f02b7599.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="accesibilidad.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="3" failures="0" skipped="0" time="75.395" errors="0">
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1235][RNF-07] el semáforo público y el acceso no tienen violaciones graves" classname="accesibilidad.spec.ts" time="34.751">
+</testcase>
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1236][RNF-07] las pantallas del ingeniero (tablero, compuertas, maniobras, mapa) no tienen violaciones graves" classname="accesibilidad.spec.ts" time="30.554">
+</testcase>
+<testcase name="Accesibilidad automática (axe, WCAG 2.1 A y AA) › [TC-1237][RNF-07] las pantallas de administración (auditoría, dispositivos) no tienen violaciones graves" classname="accesibilidad.spec.ts" time="10.09">
+</testcase>
+</testsuite>
+<testsuite name="auditoria-y-paneles.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="4" failures="0" skipped="0" time="57.09" errors="0">
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-920][RF-10] el administrador verifica la integridad de la bitácora" classname="auditoria-y-paneles.spec.ts" time="27.088">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-7359c-a-integridad-de-la-bitácora-firefox\attachments\RF-10-·-cadena-integra-b4d2a2f53bdb7f63d191a12c3ce3fc1b46ed2e69.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-921][RF-12][RNF-08] el tablero muestra sinóptico, tendencia y estados en ambos navegadores" classname="auditoria-y-paneles.spec.ts" time="9.801">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-d5651-stados-en-ambos-navegadores-firefox\attachments\RF-12-·-tablero-completo-ef1fe76c375ba8ccba3bd693a6b263446a6bb6f7.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-922][RF-07] Alt+Shift+R muestra los requisitos de cada panel" classname="auditoria-y-paneles.spec.ts" time="9.946">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-df196-os-requisitos-de-cada-panel-firefox\attachments\RF-07-·-modo-traza-004bc2cca2db835562901e6be1332abd2c2087a1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Auditoría, paneles y trazabilidad visible › [TC-923][RF-11] el historial de maniobras se puede filtrar y exportar" classname="auditoria-y-paneles.spec.ts" time="10.255">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\auditoria-y-paneles-Audito-b9314-se-puede-filtrar-y-exportar-firefox\attachments\RF-11-·-historial-filtrado-0d94cde967dd4c8b8e16d92fb210b9b10f5e6b43.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="dispositivos.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="2" failures="0" skipped="0" time="41.141" errors="0">
+<testcase name="Dispositivos de campo (RF-15) › [TC-1021][RF-15] el ingeniero conecta un ESP32 con el asistente: recibe la clave y el programa, ve la conexión, lo ajusta y lo revoca" classname="dispositivos.spec.ts" time="31.655">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\dispositivos-Dispositivos--ab6e6-exión-lo-ajusta-y-lo-revoca-firefox\attachments\RF-15-·-asistente-conectar-8e449b7b4a1f5695c24074abb8bea06b51ff25fb.png]]
+
+[[ATTACHMENT|..\..\..\test-results\dispositivos-Dispositivos--ab6e6-exión-lo-ajusta-y-lo-revoca-firefox\attachments\RF-15-·-dispositivos-lista-8c0e1779fc37f01f9375608a89f9420680b88dae.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Dispositivos de campo (RF-15) › [TC-1022][RF-15][RF-02] el operador ve y ajusta los equipos, pero no puede conectar, generar claves ni revocar" classname="dispositivos.spec.ts" time="9.486">
+</testcase>
+</testsuite>
+<testsuite name="maniobra.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="4" failures="0" skipped="0" time="60.842" errors="0">
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-910][RN-02][REQ-C01] abrir más del 40 % sin evacuación confirmada se rechaza" classname="maniobra.spec.ts" time="17.923">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-d1045-ación-confirmada-se-rechaza-firefox\attachments\RN-02-·-rechazo-limite-71d0b39c93bff2b9cf48300a09831c9272df33d5.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-911][RF-06][RN-05][RN-06] solicitar y simular (ing. A) → autorizar y ejecutar (ing. B)" classname="maniobra.spec.ts" time="21.211">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-8845e-autorizar-y-ejecutar-ing-B--firefox\attachments\RN-06-·-esperando-segundo-ingeniero-a24618711e3c7139ae5d8ce5229ec8eb324cfc42.png]]
+
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-8845e-autorizar-y-ejecutar-ing-B--firefox\attachments\RF-06-·-maniobra-ejecutada-7e9d4fb56611d8fc26e24ee1c693a13f1ba2b193.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-912][RNF-12][RN-14] si el actuador no responde, la maniobra pasa a apertura manual" classname="maniobra.spec.ts" time="9.962">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\maniobra-Maniobra-de-compu-522d3-obra-pasa-a-apertura-manual-firefox\attachments\RNF-12-·-paso-a-manual-e4ecd04d9789f13cadb19951422c4cf8580e90bc.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Maniobra de compuertas (proceso crítico) › [TC-913][RNF-07][RF-06] el flujo de la maniobra es de 4 pasos y se completa en menos de 90 s" classname="maniobra.spec.ts" time="11.746">
+</testcase>
+</testsuite>
+<testsuite name="mapa.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="2" failures="0" skipped="0" time="30.331" errors="0">
+<testcase name="Mapa de sitios › [TC-1001][RF-11][RF-12] el mapa dibuja los sitios con su semáforo y al hacer clic abre la ventanita con &quot;Ver detalle&quot;" classname="mapa.spec.ts" time="19.806">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\mapa-Mapa-de-sitios-TC-100-84864--ventanita-con-Ver-detalle--firefox\attachments\RF-11-·-mapa-sitios-ventanita-2fab81b0ddbf1c4c6661087797f2b9e8a1305e20.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Mapa de sitios › [TC-1002][RF-12] el filtro por estado oculta sitios y la lista lleva al sitio elegido" classname="mapa.spec.ts" time="10.525">
+</testcase>
+</testsuite>
+<testsuite name="publico-y-acceso.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="firefox" tests="5" failures="0" skipped="0" time="43.519" errors="0">
+<testcase name="Portal público y acceso › [TC-900][RF-11][RNF-08] el visitante ve el semáforo de cada embalse sin iniciar sesión @responsive" classname="publico-y-acceso.spec.ts" time="15.257">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-8c4f2-n-iniciar-sesión-responsive-firefox\attachments\RF-11-·-semaforo-publico-3c0968d86217a50f53fa0d672c919119b2725b06.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-901][RF-01] inicio de sesión correcto lleva a la consola" classname="publico-y-acceso.spec.ts" time="9.468">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-859fa-correcto-lleva-a-la-consola-firefox\attachments\RF-12-·-tablero-tras-login-1122b7864527d36611648c4093c6c2bf5c94535c.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-902][RF-01] credenciales erróneas muestran un mensaje que no revela si el correo existe" classname="publico-y-acceso.spec.ts" time="7.14">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-6e4d1--revela-si-el-correo-existe-firefox\attachments\RF-01-·-mensaje-generico-23efe588114820bfd33c62916fafce6a2988b7b8.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-903][RF-02] el operador no ve opciones de administración y la URL directa queda bloqueada" classname="publico-y-acceso.spec.ts" time="5.087">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-59024-URL-directa-queda-bloqueada-firefox\attachments\RF-02-·-operador-sin-usuarios-f1b6837fb41db7a8330390ef6c16ff23eab3fb9b.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Portal público y acceso › [TC-904][RN-11] cinco intentos fallidos bloquean la cuenta" classname="publico-y-acceso.spec.ts" time="6.567">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-7aa3b-fallidos-bloquean-la-cuenta-firefox\attachments\RN-11-·-cuenta-bloqueada-b2b819f21f6e1ea585cce616be8f649ff75cb0dc.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="publico-y-acceso.spec.ts" timestamp="2026-12-28T20:51:09.056Z" hostname="movil" tests="1" failures="0" skipped="0" time="4.323" errors="0">
+<testcase name="Portal público y acceso › [TC-900][RF-11][RNF-08] el visitante ve el semáforo de cada embalse sin iniciar sesión @responsive" classname="publico-y-acceso.spec.ts" time="4.323">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\..\test-results\publico-y-acceso-Portal-pú-8c4f2-n-iniciar-sesión-responsive-movil\attachments\RF-11-·-semaforo-publico-11c956fcba4a8cacd2632555a3bd30f5600469ea.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,8 @@
+{
+  "pantalla": "compuertas",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/consola/compuertas",
+  "version": "v2.1.2",
+  "reglasAprobadas": 28,
+  "violaciones": []
+}

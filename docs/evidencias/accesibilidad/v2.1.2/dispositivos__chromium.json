@@ -1,0 +1,8 @@
+{
+  "pantalla": "dispositivos",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/consola/dispositivos",
+  "version": "v2.1.2",
+  "reglasAprobadas": 24,
+  "violaciones": []
+}

@@ -1,0 +1,10 @@
+== web
+[32m28 12 2026 15:50:18.639:INFO [launcher]: [39mStarting browser ChromeHeadless
+[32m28 12 2026 15:50:20.024:INFO [Chrome Headless 159.0.0.0 (Windows 10)]: [39mConnected on socket 4sZLhFmaRBdHSBoyAAAA with id 34942997
+.............................
+Chrome Headless 159.0.0.0 (Windows 10): Executed 29 of 29[32m SUCCESS[39m (0.604 secs / 0.586 secs)
+== movil
+[32m28 12 2026 15:50:32.810:INFO [launcher]: [39mStarting browser ChromeHeadless
+[32m28 12 2026 15:50:33.763:INFO [Chrome Headless 159.0.0.0 (Windows 10)]: [39mConnected on socket l0T44G2h8aCxzWu9AAAA with id 50642474
+...............
+Chrome Headless 159.0.0.0 (Windows 10): Executed 15 of 15[32m SUCCESS[39m (0.281 secs / 0.265 secs)

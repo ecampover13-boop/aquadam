@@ -2,7 +2,7 @@
 
 **AQUADAM** = **A**nalysis and **Q**uantification of **U**pstream **A**lerts for **D**ischarge **A**nd **M**onitoring.
 Monitoreo de represas, maniobra segura de compuertas (dos ingenieros, simulación previa) y alerta temprana aguas abajo.
-Se actualiza al cerrar cada tarea. Última actualización: 2026-12-27 (`feature/RNF-11-evidencia-v2.1.0`). **Estado de esta fecha:** el responsable creó y subió el tag `v2.1.0` (commit `3b0e5a9`, en `main`); `develop` y `main` están sincronizados con GitHub.
+Se actualiza al cerrar cada tarea. Última actualización: 2026-12-28 (`feature/RNF-11-evidencia-v2.1.2`). **Estado de esta fecha:** el responsable creó y subió el tag `v2.1.2` (commit `babcf0b`, en `main`), que es la **versión entregada**; incluye la corrección de H-05 (SC-045) y la decisión de M-03 (SC-046). `v2.1.1` quedó como línea base intermedia sin H-05 (SC-047). `develop` y `main` están sincronizados con GitHub.
 
 **Informe final y dictamen (2026-12-24):** `docs/11-informe-final/informe-final.md` (18 secciones del curso) y su versión Word `informe-final.docx` (portada, índice y tablas con el formato del informe de PlantShop, mismos integrantes y docente), `docs/11-informe-final/guia-defensa.md` y `docs/08-cambio-emergencia/rfc-001-mfa.md`. Pendiente: pruebas de integración contra PostgreSQL en el CI, prueba SUS con personas, APK contra servidor real probado en emulador, carpeta de Drive con documentos y evidencia.
 
@@ -15,6 +15,8 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-27 (`feature/
 | v1.0.0 | 451431e | LB-1 | Web + móvil + API completas, todos los requisitos críticos `TRAZADO`, expediente de las fases 1 a 10 |
 | v2.0.0 | b6f05df | LB-2 | REQ-C02 (apertura de emergencia) y RFC-001 (MFA). El tag se movió una vez desde 9a627e5 (SC-020) |
 | v2.1.0 | 3b0e5a9 | LB-3 | Todo lo de la sección siguiente (SC-022 a SC-037): accesibilidad, cero vulnerabilidades en `pnpm audit`, ZAP activo, ingesta medida, e2e contra la API real. Evidencia: `docs/evidencias/v2.1.0/` |
+| v2.1.1 | 134da29 | intermedia | Igual que `v2.1.0` más el APK 2.1.0 firmado y las correcciones de la prueba en teléfono. **No** contiene H-05 ni la decisión de M-03; no se mueve (SC-047). Sin paquete propio de evidencias |
+| v2.1.2 | babcf0b | LB-4, entrega | `v2.1.1` más la corrección de H-05 (`IDEMPOTENCIA_CONFLICTO`, SC-045), M-14 en 0, decisión de mantener la meta de M-03 (SC-046) y SC-047. Evidencia: `docs/evidencias/v2.1.2/` |
 
 ## Cambios incluidos en `v2.1.0` (posteriores a `v2.0.0`, 2026-12-26 y 2026-12-27)
 
