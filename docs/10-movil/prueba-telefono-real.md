@@ -32,6 +32,26 @@ La cadena de auditoría quedó con hash encadenado (53 registros, todos con hash
 2. **La imagen de la API del servidor local era anterior a la MFA** (rutas `auth/mfa` con 404). Se reconstruyó.
 3. **La web servida por nginx tenía fecha del 14 de diciembre.** Se recompiló.
 
+## Repetición con el APK de liberación firmado (2026-12-28)
+
+**Mismo teléfono** (Xiaomi 25062PC34G, Android 16): no es un segundo dispositivo.
+
+| Dato | Valor |
+|---|---|
+| APK | Liberación, firmado con la llave del responsable (`apksigner`: esquema v2 verificado, 1 firmante), versión 2.1.0, compilado sin servidor fijo; SHA-256 en `docs/evidencias/apk/v2.1.0/` |
+| Servidor | Túnel temporal de cloudflared hacia el servidor local; la dirección se escribió en la pantalla de acceso |
+| Instalación | `adb install`: la primera versión (depuración) se desinstaló por la diferencia de firma; la instalación falló una vez con `INSTALL_FAILED_USER_RESTRICTED` (permiso de instalación por USB de Xiaomi) y funcionó al aceptar el aviso en el teléfono |
+
+Hallazgos de la prueba, corregidos y comprobados en el mismo teléfono con un APK recompilado:
+
+1. «Actualizado hace -2 s»: el reloj del teléfono iba atrasado respecto al servidor. Corregido (SC-040, TC-1252). Comprobado: «hace 1 s».
+2. El mapa de zonas pintaba solo la mitad del recuadro (Leaflet no recalculaba el tamaño). Corregido (SC-041, TC-1253). Comprobado: mapa completo.
+3. El mapa público no mostraba las presas. Corregido (SC-042, TC-1254, y `latitud`/`longitud` en `/api/v1/publico/semaforo`). Comprobado: cada presa aparece con el color de su semáforo y su nombre al tocarla.
+
+Evidencia: `evidencia-telefono/03-mapa-con-presas-liberacion.webp` y `04-mapa-presa-rio-claro-liberacion.webp` (portal público con semáforos en Alerta y Emergencia y el mapa con las dos presas).
+
+También se comprobó que el inicio de sesión del personal funciona con este APK. No se registró en esta repetición la apertura del tablero ni de las compuertas, ni una maniobra completa con MFA.
+
 ## Límites
 
 - Un solo teléfono y una sola versión de Android: no es una matriz de dispositivos.
