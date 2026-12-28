@@ -50,9 +50,13 @@ export class MapaZonasComponent {
   private mapa: L.Map | null = null;
   private capa: L.GeoJSON | null = null;
   private encuadrado = false;
+  private observador: ResizeObserver | null = null;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.mapa?.remove());
+    inject(DestroyRef).onDestroy(() => {
+      this.observador?.disconnect();
+      this.mapa?.remove();
+    });
     effect(() => {
       const zonas = this.zonas();
       const sel = this.seleccionada();
@@ -65,6 +69,13 @@ export class MapaZonasComponent {
     if (this.mapa) return;
     this.mapa = L.map(this.contenedor().nativeElement, { zoomControl: true, attributionControl: true }).setView([-1.6, -79.8], 10);
     capaBase().addTo(this.mapa);
+    // @req RF-11: en el teléfono (Ionic, barras del sistema) el contenedor cambia de tamaño después de crear el mapa;
+    // sin recalcular, Leaflet solo pinta los mosaicos del tamaño inicial y el resto queda vacío.
+    if (typeof ResizeObserver !== 'undefined') {
+      this.observador = new ResizeObserver(() => this.mapa?.invalidateSize());
+      this.observador.observe(this.contenedor().nativeElement);
+    }
+    setTimeout(() => this.mapa?.invalidateSize(), 0);
   }
 
   private dibujar(zonas: Zona[], sel: string | null) {
