@@ -15,3 +15,11 @@ test('[TC-1251][RNF-09][RNF-01] el APK de liberación se firma solo con llaves d
   assert.match(JSON.parse(leer('package.json')).scripts['mobile:apk:release'], /apk:release/);
   assert.match(gradle, /versionName "2\.1\./);
 });
+
+test('[TC-1255][RNF-09][RNF-11] la versión que muestran la web y la app móvil es la misma versionName del APK (no quedan etiquetas atrasadas)', () => {
+  const versionApk = /versionName "([^"]+)"/.exec(leer('apps/mobile/android/app/build.gradle'))[1];
+  for (const archivo of ['apps/mobile/src/environments/environment.ts', 'apps/mobile/src/environments/environment.mock.ts', 'apps/web/src/environments/environment.ts', 'apps/web/src/environments/environment.mock.ts']) {
+    const mostrada = /version: '([^']+)'/.exec(leer(archivo))[1];
+    assert.equal(mostrada.replace('-mock', ''), versionApk, `${archivo} muestra ${mostrada} y el APK es ${versionApk}`);
+  }
+});

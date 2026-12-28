@@ -10,5 +10,5 @@ export const environment: ConfigConsola & { nombre: 'api' | 'mock' } = {
   adaptadores: 'http',
   apiUrl: '/api/v1',
   tiempoRealUrl: '/tiempo-real',
-  version: '0.2.0',
+  version: '2.1.0',
 };
