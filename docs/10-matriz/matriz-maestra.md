@@ -31,9 +31,9 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RNF-06** Rendimiento | R-15 | R-15 Parcial | — | — | TC-1062, TC-1063, TC-1064, TC-1065… (18) | CI-CNF-02, CI-COD-03, CI-TST-04, CI-TST-05 | v1.0.0 | M-15 (No cumple) | 7 (00-arquitectura, 02-seguridad, 09-metricas) |
 | **RNF-07** Usabilidad | — | — | — | — | TC-1205, TC-1206, TC-1235, TC-1236… (6) | CI-TST-02, CI-TST-04 | v1.0.0 | — | 4 (11-informe-final, 12-usabilidad, evidencias) |
 | **RNF-08** Compatibilidad web | — | — | — | — | TC-1238, TC-982, TC-921, TC-900… | CI-TST-02, CI-TST-03 | v0.1.0 | — | 10 (10-movil, evidencias; 4 capturas) |
-| **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (17) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-04 | v0.2.0 | — | 9 (10-movil, 11-informe-final, GUIA-INSTALACION.md) |
+| **RNF-09** Compatibilidad móvil | — | — | — | — | TC-994, TC-995, TC-996, TC-960… (18) | CI-COD-02, CI-COD-06, CI-TST-03, CI-TST-04 | v0.2.0 | — | 9 (10-movil, 11-informe-final, GUIA-INSTALACION.md) |
 | **RNF-10** Mantenibilidad | — | — | — | — | TC-992, TC-993, TC-991, TC-1085… (18) | CI-COD-06, CI-COD-07, CI-TST-04, CI-TST-05 | v1.0.0 | M-08 (Cumple), M-10 (Cumple) | 3 (00-arquitectura, evidencias) |
-| **RNF-11** Trazabilidad | — | — | — | — | TC-1103, TC-1104, TC-1057, TC-1058… (23) | CI-TST-04 | sin tag (develop) | M-07 (Cumple) | 4 (05-modelo-formal, GUIA-ENTREGA.md, evidencias) |
+| **RNF-11** Trazabilidad | — | — | — | — | TC-1255, TC-1103, TC-1104, TC-1057… (24) | CI-TST-04 | sin tag (develop) | M-07 (Cumple) | 4 (05-modelo-formal, GUIA-ENTREGA.md, evidencias) |
 | **RNF-12** Recuperación | R-03, R-16 | R-03 Sí, R-16 Sí | — | 3 propiedades | TC-120, TC-122, TC-055, TC-033… (9) | CI-CNF-02, CI-COD-01, CI-MOD-01, CI-MOD-02 | v0.1.0 | M-03 (No cumple), M-09 (Cumple) | 13 (02-seguridad, 03-confiabilidad, 04-especificacion; 2 capturas) |
 | **RNF-13** Evidencia | — | — | — | — | TC-1097, TC-1053, TC-1054, TC-1055… (9) | CI-TST-04 | sin tag (develop) | — | 3 (05-modelo-formal, evidencias) |
 | **RN-01** La apertura de una compuerta es un ente… | R-10 | R-10 Sí | — | — | TC-001, TC-062 | CI-COD-01, CI-TST-05 | v0.1.0 | — | 9 (00-arquitectura, 02-seguridad, 04-especificacion) |
