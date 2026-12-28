@@ -71,6 +71,8 @@ export class PublicoController {
         porcentajeLlenado: e.nivelActualM === null ? null : Math.round(((e.nivelActualM - min) / (max - min)) * 1000) / 10,
         actualizadoEn: e.ultimaLectura?.toISOString() ?? null,
         mensaje: mensajePublico(e.semaforo, e.sinDatos),
+        latitud: e.embalse.latitud,
+        longitud: e.embalse.longitud,
       };
     });
   }
