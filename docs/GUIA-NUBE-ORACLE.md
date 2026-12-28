@@ -53,6 +53,13 @@ Tarda **de 15 a 30 minutos la primera vez** (instala Docker, compila la web y co
 ## Para actualizar después
 Dentro de la máquina: `bash ~/aquadam/infra/nube/desplegar.sh` (baja lo nuevo, recompila y reinicia; conserva la base de datos).
 
+## Intento del 2026-12-28 (resultado)
+- Hecho por el responsable: cuenta creada (región **Chile Central (Santiago)**), red `aquadam-vcn` con subred pública creada con el asistente de redes, llave SSH propia (`ed25519`) generada en su equipo y pegada en el asistente.
+- **No se pudo crear la máquina:** `VM.Standard.A1.Flex` respondió «Out of capacity» con 2 núcleos y 12 GB y con 1 núcleo y 6 GB, en AD-1 y en los 3 dominios de fallos (FD-1, FD-2 y FD-3); también apareció una vez «Too many requests for the tenant» por reintentar seguido. Capturas: `docs/evidencias/nube/`.
+- Opciones que quedan: reintentar de madrugada, o pasar la cuenta a «Pay As You Go» (da prioridad de capacidad y exige activar la facturación con tarjeta; los recursos «Always Free» siguen sin costo mientras no se superen).
+- Para crear la red conviene el asistente «Start VCN Wizard → Create VCN with Internet Connectivity»: el formulario del propio asistente de la máquina bloqueaba la IP pública.
+- La llave SSH es mejor generarla en el equipo (`ssh-keygen -t ed25519`) y pegar solo la pública, en lugar de descargar el par desde Oracle.
+
 ## Límites honestos (decláralos en la defensa)
 - La dirección `trycloudflare.com` es **temporal**: cambia si el servicio del túnel se reinicia o se reinicia la máquina. Para una dirección fija hace falta un dominio propio y un túnel con nombre de Cloudflare (gratis, pero con cuenta y dominio).
 - Oracle puede **reclamar máquinas «Always Free» que casi no se usan** (uso de procesador muy bajo durante 7 días). El simulador genera actividad constante, lo que ayuda, pero no es una garantía.
