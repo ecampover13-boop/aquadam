@@ -1,0 +1,5 @@
+
+> aquadam-control@0.1.0 test:sim:breve C:\Users\campo\Documents\programas\aquadam-control
+> pnpm -s --filter @aquadam/simulator test:breve
+
+✔ 11 pasan · 0 fallan
