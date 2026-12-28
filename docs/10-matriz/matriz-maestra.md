@@ -18,7 +18,7 @@ Cómo leer las celdas: «vía hijos» = lo verifica un requisito en que se desco
 | **RF-08** Validaciones | R-10 | R-10 Sí | — | — | TC-062, TC-063, TC-064, TC-065… | CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, evidencias) |
 | **RF-09** Errores | R-12 | R-12 Sí | — | — | TC-060, TC-061, TC-965 | CI-COD-06, CI-TST-05 | v0.1.0 | — | 3 (02-seguridad, evidencias) |
 | **RF-10** ★ Auditoría | R-07 | R-07 Sí | — | — | TC-200, TC-201, TC-202, TC-203… (12) | CI-COD-02, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 9 (02-seguridad, 11-informe-final, GUIA-INSTALACION.md; 2 capturas) |
-| **RF-11** Consultas | — | — | — | — | TC-130, TC-1252, TC-997, TC-1253… (7) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 19 (evidencias; 14 capturas) |
+| **RF-11** Consultas | — | — | — | — | TC-130, TC-1252, TC-997, TC-1253… (8) | CI-COD-03, CI-COD-07, CI-TST-02, CI-TST-05 | v0.1.0 | — | 19 (evidencias; 14 capturas) |
 | **RF-12** Reportes | — | — | — | — | TC-998, TC-1000, TC-1238, TC-921… (6) | CI-COD-07, CI-TST-02 | v0.1.0 | — | 13 (evidencias; 8 capturas) |
 | **RF-13** Notificaciones | — | — | — | — | TC-600, TC-1228, TC-065, TC-982… | CI-COD-03, CI-TST-03, CI-TST-05 | v0.1.0 | M-06 (Sin datos) | 9 (10-movil, evidencias; 4 capturas) |
 | **RF-14** Integración | R-17 | R-17 Sí | — | — | TC-1030, TC-1031, TC-1032, TC-1033… (8) | CI-COD-03, CI-TST-05 | v0.1.0 | — | 5 (02-seguridad, 03-confiabilidad, 10-movil) |
