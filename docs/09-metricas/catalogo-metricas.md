@@ -70,7 +70,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
 |---|---|---|---|
-| M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | Pendiente (SC-012) |
+| M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | **Decidido el 2026-12-28 (SC-046): se mantiene la meta de 10 % y M-03 queda «No cumple», declarado.** No se cambió la meta ni el escenario para aprobar la métrica |
 | M-05 | Segundo sensor de nivel en EMB-LJ (SC-029, hecho) | Responsable del proyecto | Hecha: 99.996 % en EMB-LJ y 99.953 % en EMB-RC |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
 | M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | **Hecho**: corregida el 2026-12-28 (SC-045; cierra SC-011) |

@@ -137,7 +137,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 |---|---|---|---|---|
 | M-01 disponibilidad de la API (99.5 % mensual) | Sin 30 días de datos | API | No demostrado | Dejar corriendo `pnpm disponibilidad` y reportar la medición corta como parcial |
 | M-02 MTTF (48 h o más) | 38.7 h | RC-QIN-01, entrada 60 h, 18 fallos | **No cumple**, dentro del ruido estadístico (24 %) | Repetir con réplicas; no cambiar el umbral |
-| M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | Decisión pendiente del responsable: bajar la pérdida de ACK (8 %) o justificar otro umbral |
+| M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | **Decisión del responsable (2026-12-28, SC-046): se mantiene la meta de 10 % y se declara que no se cumple**; no se subió la meta ni se bajó la pérdida de ACK (8 %) del escenario para aprobar la métrica. La mejora real sería reintentar la confirmación del actuador, que no se hizo por tocar el flujo crítico a pocas horas de la entrega |
 | M-04 MTTR (60 min o menos) | 114.6 min (también 90 y 76) | RC-PZM-01, RC-NIV-02 y RC-QIN-01: 3 de 9 sensores | **No cumple** | Repuestos y plan de mantenimiento |
 | M-05 disponibilidad de la función de nivel (99.5 %) | 99.953 % (EMB-RC, el peor) | EMB-LJ pasó de 99.291 % a 99.996 % con el segundo sensor (SC-029) | **Cumple** desde 2026-12-26 (simulado). En `v2.0.0` era 99.291 %, No cumple | Falta comprobar la independencia de los dos sensores en equipo real: no cubre causas comunes (corte eléctrico, tormenta, red) |
 
