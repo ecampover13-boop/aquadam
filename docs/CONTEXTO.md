@@ -31,6 +31,7 @@ Se actualiza al cerrar cada tarea. Última actualización: 2026-12-26 (`feature/
 | Umbral de cobertura de la app móvil, 5 pruebas con PostgreSQL de dispositivos y corrección de la medición de la ingesta | SC-033 | TC-1242 a TC-1246; `apps/mobile/karma.conf.js` |
 | Cero vulnerabilidades en `pnpm audit` (Zod 4 y overrides de `effect` y `deepmerge-ts`), escaneo ZAP activo y autenticado de la API y corrección de 3 consultas que daban 500 | SC-034 | TC-1247, TC-1248; `docs/02-seguridad/zap/activo/` |
 | Bundle inicial de la web: 508 kB con Zod 3, 1,00 MB con Zod 4, 890 kB tras publicar `contracts` también como módulo ES; presupuesto de 900 kB intacto | SC-035 | TC-1249; ADR-15 |
+| Servidor del usuario actualizado con `docker compose up -d --build` (API con la validación 400, web con el bundle de 890 kB) y túnel de Cloudflare nuevo; la nube real sigue pendiente de cuenta | SC-036 | `docs/GUIA-ENTREGA.md`, sección 6 bis |
 | Guía de entrega: pasos del responsable (push, línea base, informe) | SC-032 | `docs/GUIA-ENTREGA.md` |
 | Medición de disponibilidad de 4 horas **inválida** (nginx caído por un despliegue mío) | SC-026 | `informe-final.md`, 16.3 |
 
