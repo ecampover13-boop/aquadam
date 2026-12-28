@@ -86,7 +86,7 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 | AWS | Bloqueada | La cuenta no está habilitada |
 | Un servidor en la nube (máquina virtual con Docker) | **Pendiente, requiere cuenta y posible tarjeta del responsable** | El mismo `infra/compose.servidor.yml` corre en cualquier máquina Linux con Docker (nginx, API, PostgreSQL con PostGIS y simulador). Opciones con nivel gratuito: Oracle Cloud «Always Free» (pide tarjeta para verificar), o una máquina pequeña de Hetzner, DigitalOcean o similar (de pago, unos 5 dólares al mes). |
 
-Pasos para pasar a un servidor en la nube (los hace el responsable porque crear la cuenta y pagar son suyos; después se puede pedir ayuda con los comandos):
+**La guía paso a paso para Oracle Cloud «Always Free» es `docs/GUIA-NUBE-ORACLE.md`** (script `infra/nube/desplegar.sh`, probado hasta la compilación de la web; no probado en una máquina de Oracle). Pasos generales para cualquier proveedor (los hace el responsable porque crear la cuenta y pagar son suyos; después se puede pedir ayuda con los comandos):
 
 1. Crear la cuenta y una máquina virtual con Ubuntu 22.04 o 24.04, 2 GB de memoria como mínimo, con los puertos 22 (SSH) y 80 abiertos.
 2. Conectarse por SSH e instalar Docker (`curl -fsSL https://get.docker.com | sh`).
