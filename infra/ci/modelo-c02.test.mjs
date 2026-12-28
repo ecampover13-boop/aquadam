@@ -11,7 +11,7 @@ describe('Incidente REQ-C02 en el modelo formal', () => {
   it('[TC-1138][REQ-C02] cada ejecución del incidente tiene su cfg, usa el módulo extendido y los parámetros de LB-1', () => {
     const reglas = leer('apps/api/src/modules/gate-control/domain/model/reglas.ts');
     const v = (c) => Number(reglas.match(new RegExp(`${c}:\\s*(\\d+)`))[1]);
-    assert.equal(EJECUCIONES_C02.length, 6);
+    assert.equal(EJECUCIONES_C02.length, 7);
     assert.ok(!EJECUCIONES_C02.some((e) => EJECUCIONES.some((b) => b.nombre === e.nombre)), 'no se mezclan con las de LB-1');
     for (const e of EJECUCIONES_C02) {
       assert.equal(e.modulo, 'GateControlEmergencia');

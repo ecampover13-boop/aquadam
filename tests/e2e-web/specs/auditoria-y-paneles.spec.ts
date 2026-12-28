@@ -13,7 +13,7 @@ test.describe('Auditoría, paneles y trazabilidad visible', () => {
 
   test('[TC-921][RF-12][RNF-08] el tablero muestra sinóptico, tendencia y estados en ambos navegadores', async ({ page }, info) => {
     await entrar(page, 'mvera@aquadam.local');
-    await expect(page.getByRole('img', { name: /Sinóptico de/ })).toBeVisible();
+    await expect(page.getByRole('group', { name: /Sinóptico de/ })).toBeVisible();
     await expect(page.locator('aq-tendencia').first()).toBeVisible();
     await evidencia(page, info, 'RF-12', 'tablero-completo', 'main');
   });

@@ -8,8 +8,8 @@ const ci = readFileSync(join(RAIZ, '.github/workflows/ci.yml'), 'utf8');
 const raiz = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
 
 describe('Dependencias y secretos en el CI (RNF-01)', () => {
-  it('[TC-1070][RNF-01] el CI falla si una dependencia de producción tiene una vulnerabilidad crítica', () => {
-    assert.match(raiz.scripts['audit:prod'], /pnpm audit --prod --audit-level=critical/);
+  it('[TC-1070][RNF-01] el CI falla si una dependencia de producción tiene una vulnerabilidad alta o crítica (desde SC-031; las excepciones: TC-1233)', () => {
+    assert.match(raiz.scripts['audit:prod'], /pnpm audit --prod --audit-level=high/);
     assert.match(ci, /run: pnpm audit:prod/);
   });
 

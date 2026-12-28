@@ -195,7 +195,7 @@ const ABREV: Record<TipoSensor, string> = { NIVEL: 'NIV', CAUDAL: 'CAU', PRECIPI
     .clave { display:block; padding:10px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel-alto); overflow-wrap:anywhere; user-select:all; }
     .fila { display:flex; gap:8px; flex-wrap:wrap; }
     .lista, ul { margin:4px 0; padding-left:20px; }
-    .exito { border:1px solid var(--ok, #2e7d32); border-radius:var(--radio); padding:12px; }
+    .exito { border:1px solid var(--ok, #276b2b); border-radius:var(--radio); padding:12px; }
     .espera { padding:12px; border:1px dashed var(--linea); border-radius:var(--radio); }
     @media (max-width: 600px) { .canal { grid-template-columns:1fr 1fr 1fr; } .canal input:first-child { grid-column:1 / -1; } }
   `,

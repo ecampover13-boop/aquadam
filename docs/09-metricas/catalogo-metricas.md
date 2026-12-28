@@ -48,7 +48,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-02 | 38.7 h (RC-QIN-01) | ≥ 48 h | **No cumple** | simulada | Con 18 fallos el error de un MTTF ronda 24 %: está dentro del ruido de una ventana. RC-NIV-02 observó 46.5 h |
 | M-03 | 10.8 % (IC 95 %: 9.0 a 12.9) | ≤ 10 % | **No cumple** | simulada | El valor esperado de los parámetros es 11.68 %: el escenario no puede cumplir la meta (SC-012) |
 | M-04 | 114.6 min (RC-PZM-01) | ≤ 60 min | **No cumple** | simulada | 3 de 8 sensores sobre 60 min: RC-NIV-02 (90.4), RC-QIN-01 (75.8), RC-PZM-01 (114.6) |
-| M-05 | 99.291 % (EMB-LJ) | ≥ 99.5 % | **No cumple** | simulada | Un solo sensor de nivel; con dos sería 99.995 % |
+| M-05 | 99.291 % (EMB-LJ) | ≥ 99.5 % | **No cumple** | simulada | Un solo sensor de nivel (tras SC-029: 99.953 %, cumple); con dos sería 99.995 % |
 | M-06 | Sin datos | ≤ 45 min | Sin datos | real | No hay alertas reales |
 | M-07 | 100 % (10 de 10) | 100 % | Cumple | derivada | 43 de 44 requisitos TRAZADO; REQ-C02 está DIFERIDO a propósito |
 | M-08 | 0 | 0 | Cumple | derivada | 4 árboles revisados |
@@ -58,19 +58,23 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-12 | 0.99997 | ≥ 0.9999 | Cumple | derivada | 100 000 corridas, 0 fallos |
 | M-13 | 100 % (19 de 19) | 100 % | Cumple | derivada | Hasta 24 475 156 estados explorados |
 | M-14 | 1 (H-05) | 0 | **No cumple** | derivada | H-05: la idempotencia no compara parámetros; aplazada |
-| M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo |
+| M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo. Tras SC-027 (2026-12-26): 66.8 ms, cumple |
 
 **Balance: 7 cumplen, 6 no cumplen, 2 sin datos.**
+
+**Actualización 2026-12-26 (SC-029):** con el segundo sensor de nivel de EMB-LJ, M-05 pasa de 99.291 % a 99.953 % (el peor embalse pasa a ser EMB-RC) y **cumple**; con M-15 de SC-027, son 9 cumplen, 4 no cumplen y 2 sin datos (`resultados/metricas-post-rnf-05.json`). Todo es simulado.
+
+**Actualización 2026-12-26 (SC-027):** el balance de arriba es el de la línea base. Tras la caché de nginx para el semáforo, M-15 pasa a 66.8 ms y **cumple**: 8 cumplen, 5 no cumplen, 2 sin datos (resultados/metricas-post-rnf-06.json).
 
 ## 4. Decisiones que salen de las métricas
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
 |---|---|---|---|
 | M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | Pendiente (SC-012) |
-| M-05 | Agregar un segundo sensor de nivel en EMB-LJ | Responsable del proyecto | Propuesta del informe de confiabilidad |
+| M-05 | Segundo sensor de nivel en EMB-LJ (SC-029, hecho) | Responsable del proyecto | Hecha: 99.996 % en EMB-LJ y 99.953 % en EMB-RC |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
 | M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | Pendiente (SC-011) |
-| M-15 | Compresión en nginx y repetir la prueba de carga | Desarrollador backend | Propuesta |
+| M-15 | Caché de 3 s del semáforo en nginx (SC-027) y compresión gzip (SC-031, hechas; los paquetes de JavaScript bajan 66 a 71 %) | Desarrollador backend | Hecha |
 | M-02 | No priorizar por este valor solo; repetir con más réplicas | Responsable de confiabilidad | Declarado |
 
 ## 5. Comparación antes y después de un cambio
@@ -93,7 +97,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 |---|---|---|---|
 | Adecuación funcional | M-07, M-11, M-12, M-13 | Cumple en las 4 | Evidencia fuerte: trazabilidad, modelo formal y certificación estadística |
 | Fiabilidad | M-01 a M-05, M-09 | **Mixto**: M-09 cumple; M-02, M-03, M-04 y M-05 no cumplen (simuladas); M-01 sin datos | La debilidad está en el equipo único y en el sensor único de nivel, no en el software |
-| Eficiencia de desempeño | M-15 | **No cumple** en 200 usuarios | Cumple con 50 usuarios; medido en el mismo equipo |
+| Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) se midió aparte el 2026-12-27 (`datos/ingesta-20261227.json`): cumple hasta 5 remitentes simultáneos (88 ms) y no cumple con 10 o más (225 ms); la carga real es de menos de 1 petición por segundo |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
 | Usabilidad | Ninguna (la prueba SUS exige usuarios) | **Sin datos** | Pendiente en el bloque 14 |

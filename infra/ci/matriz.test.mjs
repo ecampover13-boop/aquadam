@@ -13,8 +13,8 @@ const ids = new Set(datos.requisitos.map((r) => r.id));
 const resMetricas = JSON.parse(leer('docs/09-metricas/resultados/metricas-pre-lb1.json')).metricas;
 
 describe('Matriz maestra de evidencia (fase 10)', () => {
-  it('[TC-1133][RNF-11] el catálogo entrega los 44 requisitos y los críticos del generador de trazabilidad', () => {
-    assert.equal(datos.requisitos.length, 44);
+  it('[TC-1133][RNF-11] el catálogo entrega los 45 requisitos (44 más el cambio de emergencia RFC-001) y los críticos del generador de trazabilidad', () => {
+    assert.equal(datos.requisitos.length, 45);
     assert.equal(datos.criticos.length, 10);
     for (const c of [...datos.criticos, ...FORMALIZADOS, ...Object.keys(DERIVA), ...Object.values(DERIVA).flat()]) assert.ok(ids.has(c), `${c} no está en el catálogo`);
     for (const d of DECLARADOS) assert.ok(ids.has(d.req), d.req);
@@ -65,6 +65,6 @@ describe('Matriz maestra de evidencia (fase 10)', () => {
     assert.equal(leer('docs/10-matriz/matriz-maestra.csv'), aCsv(matriz, resMetricas));
     const enc = leer('docs/10-matriz/matriz-maestra.md').split('\n').find((l) => l.startsWith('| Requisito |'));
     assert.equal(enc, '| Requisito | Riesgo | Control | Especificación | Modelo | Prueba | Configuración | Versión | Métrica | Evidencia |');
-    assert.equal(leer('docs/10-matriz/matriz-maestra.md').split('\n').filter((l) => /^\| \*\*[A-Z]/.test(l)).length, 44);
+    assert.equal(leer('docs/10-matriz/matriz-maestra.md').split('\n').filter((l) => /^\| \*\*[A-Z]/.test(l)).length, 45);
   });
 });

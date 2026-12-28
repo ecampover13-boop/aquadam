@@ -1,0 +1,8 @@
+{
+  "pantalla": "acceso",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/acceso",
+  "version": "develop-20261227",
+  "reglasAprobadas": 21,
+  "violaciones": []
+}

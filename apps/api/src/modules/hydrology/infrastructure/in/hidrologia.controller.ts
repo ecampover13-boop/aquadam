@@ -92,7 +92,7 @@ export class HidrologiaController {
 
   @Get('sensores')
   @RequierePermiso('LECTURAS_VER')
-  async sensores(@Query('embalseId') embalseId?: string): Promise<SensorDto[]> {
+  async sensores(@Query('embalseId', new ParseUUIDPipe({ optional: true })) embalseId?: string): Promise<SensorDto[]> {
     return (await this.consultas.sensores(embalseId)).map(sensorDto);
   }
 

@@ -159,6 +159,21 @@ Qué hace, en orden: compila la web → levanta con Docker Compose (`infra/compo
 
 **Si el teléfono dice «No hay conexión con el servidor»:** pulse *Probar conexión*. «No se encontró el servidor» = dirección mal escrita, servidor apagado o sin Internet. «El servidor rechazó la app (CORS)» = el origen `https://localhost` de la app no está en `WEB_ORIGIN` (ya lo está en este servidor; en la API de la sección 3 hay que agregarlo y reiniciarla, porque el modo watch no vuelve a leer el `.env`). «La app solo se conecta por https» = use la dirección del túnel y no `http://IP`.
 
+**Si ya tenía un servidor levantado de una versión anterior** (el volumen de la base ya existía), PostgreSQL no vuelve a ejecutar los scripts de creación. Aplique a mano los nuevos, que son idempotentes, y reconstruya la API y la web:
+
+```powershell
+Get-Content apps/api/database/04_emergencia.sql | docker exec -i aquadam-servidor-db-1 psql -U aquadam -d aquadam -v ON_ERROR_STOP=1 -q
+Get-Content apps/api/database/05_mfa.sql | docker exec -i aquadam-servidor-db-1 psql -U aquadam -d aquadam -v ON_ERROR_STOP=1 -q
+```
+
+Para el segundo sensor de nivel de Las Juntas (`LJ-NIV-02`, SC-029) **no** vuelva a ejecutar todo el script de datos de referencia (duplicaría las zonas). Inserte solo ese sensor y reconstruya el simulador; sin esa fila la API rechaza sus lecturas:
+
+```powershell
+docker exec aquadam-servidor-db-1 psql -U aquadam -d aquadam -c "INSERT INTO sensores_nivel (codigo, embalse_id, tipo, unidad, rango_min, rango_max, salto_maximo) SELECT 'LJ-NIV-02', id, 'NIVEL', 'm', 40, 66, 0.4 FROM embalses WHERE codigo = 'EMB-LJ' ON CONFLICT (codigo) DO NOTHING"
+```
+
+Sin los dos primeros la verificación en dos pasos y las emergencias fallan (hallazgo de la prueba en teléfono real, `docs/10-movil/prueba-telefono-real.md`).
+
 ## 2.5 Registrar un dispositivo (ESP32) y verlo en vivo
 
 Guía completa: [dispositivos.md](dispositivos.md). Resumen: entre como ingeniero o administrador → **Dispositivos de campo → + Conectar un equipo** y siga el asistente (elige el equipo, descarga el programa del ESP32 ya configurado y espera la primera conexión en vivo). Si su base ya existía, ejecute antes `apps/api/database/03_dispositivos.sql`.
@@ -181,7 +196,7 @@ Los scripts están en `apps/api/database/`.
    Si el usuario `aquadam` ya existía, el script **no** le cambia la clave (ver «Problemas frecuentes»).
 2. Clic derecho en **Databases** → *Refresh*. Debe aparecer `aquadam`.
 3. **`01_estructura.sql`** — clic derecho en **aquadam** → *Query Tool* → abrir → **F5**. Crea las 15 tablas, restricciones, índices y el disparador de auditoría.
-4. **`02_datos_referencia.sql`** — en el mismo Query Tool de `aquadam` → abrir → **F5**. La tabla final debe mostrar: 15 tablas, 5 roles, 2 embalses, 8 umbrales, 5 compuertas, 8 sensores, 5 zonas.
+4. **`02_datos_referencia.sql`** — en el mismo Query Tool de `aquadam` → abrir → **F5**. La tabla final debe mostrar: 15 tablas, 5 roles, 2 embalses, 8 umbrales, 5 compuertas, 9 sensores, 5 zonas.
 
 Alternativa con psql (los tres pasos de una vez). `psql` busca los archivos en la carpeta actual, así que primero entre en `apps\api\database`. En Windows `psql` no suele estar en el PATH: use la ruta completa.
 
@@ -306,6 +321,28 @@ Para la variante "ACK perdido" use `{"sinAck":true}`: la maniobra pasa a manual 
 Restablecer: `{"actuadorCaido":false,"sinAck":false}`.
 
 Los fallos inyectados quedan en `apps/simulator/out/fallos.csv` y `actuador.csv`: son la fuente de datos para MTTF, MTTR y MTBF.
+
+### 4.3 e2e de la web contra la API real y PostgreSQL
+
+Prueba lo que el modo demo no puede: la web, la API y la base reales juntas (TC-1238 a TC-1241). Necesita una base de pruebas con los scripts SQL 01 a 05 cargados y los usuarios del seed:
+
+```powershell
+docker compose -f infra/compose.test.yml up -d
+```
+
+Cargue los 5 scripts de `apps/api/database` (01 a 05) en la base `aquadam_test` y los usuarios con `SEED_PASSWORD` (una clave de al menos 12 caracteres, solo de prueba):
+
+```powershell
+$env:DATABASE_URL = "postgresql://aquadam:test-only-password@localhost:55432/aquadam_test"; $env:SEED_PASSWORD = "una-clave-de-prueba-123"; pnpm --filter @aquadam/api exec tsx prisma/seed.ts
+```
+
+Levante la API compilada (`pnpm --filter @aquadam/api build`) en el puerto 3000 con `WEB_ORIGIN=http://localhost:4201` y esa misma base, y ejecute:
+
+```powershell
+$env:E2E_SEED_PASSWORD = "una-clave-de-prueba-123"; pnpm test:e2e:api
+```
+
+En el CI lo hace el trabajo `e2e-api` de `.github/workflows/ci.yml` (todavía sin ejecutar en GitHub: no bloquea hasta su primera ejecución verde). La base de pruebas pierde sus tablas al detenerse el contenedor: hay que volver a cargar los scripts.
 
 ## 5. Problemas frecuentes
 

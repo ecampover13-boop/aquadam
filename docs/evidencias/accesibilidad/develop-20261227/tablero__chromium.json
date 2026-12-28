@@ -1,0 +1,8 @@
+{
+  "pantalla": "tablero",
+  "navegador": "chromium",
+  "url": "http://localhost:4200/consola/tablero",
+  "version": "develop-20261227",
+  "reglasAprobadas": 31,
+  "violaciones": []
+}

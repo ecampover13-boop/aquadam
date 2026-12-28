@@ -16,8 +16,9 @@
   --linea: #b9bfbd;
   --linea-suave: #d3d7d5;
   --tinta: #1f2a2c;
-  --tinta-2: #56625f;
-  --tinta-3: #7d8886;
+  /* WCAG 2.1 AA (RNF-07): texto secundario con contraste mínimo de 4,5:1 sobre planta, panel y acento suave (medido con axe, TC-1235 a TC-1237) */
+  --tinta-2: #46524f;
+  --tinta-3: #596562;
   --agua: #6e8fa0;
   --agua-fondo: #c9d6dc;
   --accion: #2f5e73;
@@ -47,7 +48,7 @@
   --linea-suave: #323b3e;
   --tinta: #dde3e3;
   --tinta-2: #a2adad;
-  --tinta-3: #7c8787;
+  --tinta-3: #929d9d;
   --agua: #7ea1b3;
   --agua-fondo: #2d3f48;
   --accion: #7fb1c7;
@@ -246,3 +247,8 @@ body.modo-traza [data-req]::after {
 .aq-popup { display:flex; flex-direction:column; gap:3px; font-size:13px; }
 .aq-popup-t { font-size:15px; }
 .aq-popup-ver { margin-top:6px; }
+
+/* WCAG 2.1 AA: un enlace dentro de un texto no puede distinguirse solo por el color (atribución de Leaflet) */
+.leaflet-control-attribution a {
+  text-decoration: underline;
+}

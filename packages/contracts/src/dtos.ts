@@ -283,7 +283,9 @@ export type EventoTiempoReal =
   | { tipo: 'MANIOBRA'; maniobraId: string; compuertaId: string; estado: EstadoManiobra; ts: string }
   | { tipo: 'COMPUERTA'; compuertaId: string; aperturaPct: number; estado: EstadoCompuerta; ts: string }
   | { tipo: 'ALERTA'; alertaId: string; zonaId: string; estado: EstadoAlerta; ts: string }
-  | { tipo: 'SENSOR'; sensorId: string; estado: EstadoSensor; ts: string };
+  | { tipo: 'SENSOR'; sensorId: string; estado: EstadoSensor; ts: string }
+  /** H-04: la apertura física confirmada a mano violó RN-02 (límite sin evacuación) o RN-04 (paso máximo). */
+  | { tipo: 'APERTURA_FUERA_DE_REGLA'; maniobraId: string; compuertaId: string; aperturaPct: number; motivos: string[]; ts: string };
 
 // ── Dispositivos de campo (RF-15) ────────────────────────────
 export interface CanalDispositivoDto {

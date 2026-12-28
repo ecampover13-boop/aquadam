@@ -109,4 +109,4 @@ State 5: <AutorizarE(1,u2) line 62, col 5 to line 69, col 88 of module GateContr
 4213 states generated, 2078 distinct states found, 1468 states left on queue.
 The depth of the complete state graph search is 5.
 Finished at (fecha)
-Trace exploration spec path: .\GateControlEmergencia_TTrace_1798158769.tla
+Trace exploration spec path: .\GateControlEmergencia_TTrace_1798312690.tla

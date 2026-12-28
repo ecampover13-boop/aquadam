@@ -1,0 +1,8 @@
+{
+  "pantalla": "compuertas",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/consola/compuertas",
+  "version": "develop-20261227",
+  "reglasAprobadas": 28,
+  "violaciones": []
+}

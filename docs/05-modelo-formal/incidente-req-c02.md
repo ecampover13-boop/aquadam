@@ -24,6 +24,7 @@ Se mantienen RN-06 (autorizador distinto del solicitante), RN-05 (simulación vi
 | `c02-seguridad` | Regla revisada, tope de 80 %, segregación, vigencia, una maniobra activa por compuerta, compuerta en maniobra, paso de emergencia, apertura solo al cerrar, fuera de servicio | Ok | **Se cumple** | 1 976 848 estados distintos |
 | `c02-mutante-sin-tope` | Si se quita el tope de 80 %, la propiedad del tope lo detecta | Violación | **Violada** (la prueba detecta el error) | contraejemplo corto |
 | `c02-mutante-sin-declaracion` | Si no se vuelve a comprobar que la emergencia siga declarada, la regla revisada lo detecta | Violación | **Violada**: se levanta la emergencia después de solicitar y la maniobra se autoriza igual | 6 estados |
+| `c02-vivacidad` | Con las emergencias, ¿toda ejecución sigue terminando (P-08)? | Ok | **Se cumple** en 1 976 848 estados distintos, con equidad del tiempo, el vigilante, el operador y el actuador: la apertura de emergencia no rompe la vivacidad de RN-14 |
 | `c02-meta-paso-actual` | Con RN-04 (paso de 20 puntos) ¿se llega a 80 % desde cerrada en **una** maniobra? | Ok (inalcanzable) | **Inalcanzable**: la meta de REQ-C02 choca con RN-04 (contradicción 2) | 1 976 848 estados |
 | `c02-meta-paso-relajado` | Con el paso de emergencia en 80 puntos | Violación (alcanzable) | **Alcanzable** en 7 estados: declarar, solicitar 80 %, simular, autorizar por otra persona, iniciar, ejecutar | contraejemplo de 7 estados |
 

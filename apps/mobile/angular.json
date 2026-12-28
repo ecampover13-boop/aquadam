@@ -80,6 +80,7 @@
           "builder": "@angular/build:karma",
           "options": {
             "polyfills": ["zone.js", "zone.js/testing"],
+            "karmaConfig": "karma.conf.js",
             "tsConfig": "tsconfig.spec.json",
             "fileReplacements": [{ "replace": "src/environments/environment.ts", "with": "src/environments/environment.mock.ts" }],
             "inlineStyleLanguage": "scss",

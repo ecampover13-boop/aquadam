@@ -5,7 +5,7 @@ name: aquadam-servidor
 
 services:
   db:
-    image: postgis/postgis:16-3.4
+    image: ${POSTGIS_IMAGE:-postgis/postgis:16-3.4}
     environment:
       POSTGRES_DB: aquadam
       POSTGRES_USER: aquadam
@@ -76,10 +76,11 @@ services:
     restart: unless-stopped
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.28-alpine
     ports: ["8080:80"]
     volumes:
       - ./docker/nginx.servidor.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/cabeceras-seguridad.conf:/etc/nginx/snippets/cabeceras-seguridad.conf:ro
       # La web compilada en el equipo (pnpm servidor la compila antes de levantar).
       - ../apps/web/dist/web/browser:/usr/share/nginx/html:ro
     depends_on: [api]

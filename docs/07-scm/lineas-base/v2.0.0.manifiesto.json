@@ -1,0 +1,181 @@
+{
+  "ref": "v2.0.0",
+  "commit": "b6f05df9bd91304e4db502fa1d632bf5b9b5cfa2",
+  "fecha": "2026-12-24T21:47:12-05:00",
+  "inventarioDe": "inventario vigente al generar el manifiesto",
+  "elementos": {
+    "CI-CLN-02": {
+      "archivos": 2,
+      "sha256": "d2507145ffadc075e267475b2f298a7a9fc12753830901bdacd74e5c92131ed8"
+    },
+    "CI-TST-05": {
+      "archivos": 28,
+      "sha256": "57d5d5b734b8a1644fb7d7197182edacd93dd70549f725e8123468b7cbc1c5a9"
+    },
+    "CI-COD-01": {
+      "archivos": 34,
+      "sha256": "2450d1a4239ed454672ea81164fe121873066b31e5b3e708fb5fcc827016a349"
+    },
+    "CI-COD-02": {
+      "archivos": 21,
+      "sha256": "8346a17bc160b240eafcc2bc968130365f3b3dcb369814318cf1eddfe85a6dae"
+    },
+    "CI-COD-03": {
+      "archivos": 29,
+      "sha256": "63e455f99d949405ae3f621e5f65331f59c34d87f32f55aa14e1148c9ed75f52"
+    },
+    "CI-COD-04": {
+      "archivos": 32,
+      "sha256": "711313fd182646ec9c6971cd569c4cd2af4f18e08b5fe44aa46628e6fb3c39fc"
+    },
+    "CI-DB-01": {
+      "archivos": 1,
+      "sha256": "6371ee32157de1a530f7fed3c43f07bf2c73c0c50e78343a71d2e3e4265c058d"
+    },
+    "CI-DB-02": {
+      "archivos": 2,
+      "sha256": "87886884f70432253f9ac3e06ce1182215d815235c5e802ce63000a301341ba6"
+    },
+    "CI-DB-03": {
+      "archivos": 8,
+      "sha256": "f10e12ac521f4a1a4aab0da0c5ea0010547d3ffc1c868d7917d28f4fc48714c7"
+    },
+    "CI-CON-01": {
+      "archivos": 8,
+      "sha256": "0133c8bd5fa136b7a0ad70f85f4080db6e2f48482cbcf74537e9e16efcb142f1"
+    },
+    "CI-COD-07": {
+      "archivos": 61,
+      "sha256": "cd9a68f715494d39e6e2c4f1693783230dcbcd9656184871a10f23259064155a"
+    },
+    "CI-COD-05": {
+      "archivos": 17,
+      "sha256": "fecad0e100d5e2d3860b4d4aa1eea100113b1a803210928a32487a69416ffa1a"
+    },
+    "CI-COD-06": {
+      "archivos": 83,
+      "sha256": "785db51cbfd557875aec3ee863a6c7920c6baffa1b31f5b5c2501058c7df7b94"
+    },
+    "CI-SIM-01": {
+      "archivos": 9,
+      "sha256": "a8e7bafa1020bbe2f00ec7173a613e4fe6c7f82683292ec64ee77497058a4cb1"
+    },
+    "CI-FW-01": {
+      "archivos": 1,
+      "sha256": "b10b6b48395ef8271e735c16cbff2a3fa06ac37e8a20ea65c9d9aa53a4c5b230"
+    },
+    "CI-TST-02": {
+      "archivos": 7,
+      "sha256": "d444410ff7bda4d8793033a5e76b4dbd8a4c8a0c6468cdf8258e90fb2095dead"
+    },
+    "CI-TST-03": {
+      "archivos": 3,
+      "sha256": "e183ec29590a67dfd1214d1280f49b1750054462dbb0530e6c534d4db893e03c"
+    },
+    "CI-TST-04": {
+      "archivos": 11,
+      "sha256": "734b0603c167fcf37c070daef5bae65fa59842ff62a1e5bb01129c674bd8ad54"
+    },
+    "CI-CFG-03": {
+      "archivos": 1,
+      "sha256": "e3c4224a313e9a8af4e87a286d449dbf5767e952430008e628cbbc1e4dfbca7a"
+    },
+    "CI-SCM-01": {
+      "archivos": 4,
+      "sha256": "4bcb077ea0bb0deb88cc6816506a5c59016ed31e25011e26b8542f2cefbcf9fc"
+    },
+    "CI-SCM-02": {
+      "archivos": 1,
+      "sha256": "347715dba4995a379b9eb0826248b48715968d1dc4de6e4644e96427da707be1"
+    },
+    "CI-SCM-03": {
+      "archivos": 9,
+      "sha256": "23031dd7051f1ab94237a9c50fa827882aae76d63477aea52d0cd5fdf95b00c4"
+    },
+    "CI-TRZ-01": {
+      "archivos": 4,
+      "sha256": "67fac48742cb2b27fe80124f2f6bcada0069dc082e2dbe96664eca6761484d0c"
+    },
+    "CI-MOD-03": {
+      "archivos": 2,
+      "sha256": "5b8ae283bdd5bbd7ec409cd1825a00b9f33af15822ff57a9478c6f01328bcc37"
+    },
+    "CI-MET-01": {
+      "archivos": 9,
+      "sha256": "387c78ad10d36abe200b3538bc7324dd683be11532b921779c451aa009973996"
+    },
+    "CI-HER-01": {
+      "archivos": 5,
+      "sha256": "f0c19e211c5980e4fbba033a5eca96420ef87c4231c83c81c5ca02f9f1de7b24"
+    },
+    "CI-CNF-02": {
+      "archivos": 8,
+      "sha256": "f5ebcaa89601ad292164fb466eae91bca8f23873b6dcd06a328e34e58e720bcb"
+    },
+    "CI-CFG-02": {
+      "archivos": 9,
+      "sha256": "695536f5df076424c68be69db1a16535acc851d96f6c60bffb367d77fe7bd35f"
+    },
+    "CI-REQ-01": {
+      "archivos": 1,
+      "sha256": "9cd17472edcf1172517c06ca77bab84e3e190cd517162c4126f6f5ed86c7910a"
+    },
+    "CI-ARQ-01": {
+      "archivos": 1,
+      "sha256": "93e7417f25a927df8a133a8b8cc2a062ab96738631939866b525c9c2037421c0"
+    },
+    "CI-SEG-01": {
+      "archivos": 1,
+      "sha256": "4617f0e11f9919407dd4d47e9e9e205ab78b761c8c7666664ba0dcda7cedbfcf"
+    },
+    "CI-CNF-01": {
+      "archivos": 6,
+      "sha256": "53156e297de5a0bcbde38fd06ba04d024a1b1ac448868dfb45ee4f26693c852b"
+    },
+    "CI-ESP-01": {
+      "archivos": 1,
+      "sha256": "f4a82ac68996f3320bfe66f2532a59b466a4a4df45abc8e3fe7b8381246e19fd"
+    },
+    "CI-MOD-01": {
+      "archivos": 27,
+      "sha256": "6286f66d7853d13e3693141cee54fbb8f8c5be32e2781edd24953cb9c3925b97"
+    },
+    "CI-MOD-02": {
+      "archivos": 29,
+      "sha256": "544e63cd970a76de4f8e72ae60d48f6498d33dafe8323998dc278a1c025dbd66"
+    },
+    "CI-CLN-01": {
+      "archivos": 2,
+      "sha256": "90c56b5d604537033edaa2dc16fc84d544fe999408fcbd735f6892bab4fbf958"
+    },
+    "CI-EVD-01": {
+      "archivos": 21,
+      "sha256": "1ab05dd1d27e6e73cd787780eab4587b3346bd2fbe41c51d9f18cad1d17ea21e"
+    },
+    "CI-CUM-01": {
+      "archivos": 1,
+      "sha256": "35bbcb64a1660a32c2a5b57838685499029d1168821bdb08493e14b65e6648a8"
+    },
+    "CI-DOC-02": {
+      "archivos": 1,
+      "sha256": "7bd2400d2f6561cc8c305726ed1b6a44ecc50dc8c7939d002381dcbf7629d360"
+    },
+    "CI-DOC-01": {
+      "archivos": 8,
+      "sha256": "dbd112ffee227ac820c0e033d4a1356794798863f76628ca00770ac175b70a46"
+    },
+    "CI-CFG-04": {
+      "archivos": 1,
+      "sha256": "a9ae4f4d3806c47d208e809ab09b11bfa42c793db726ce936f7075a4cd98a6f4"
+    },
+    "CI-CFG-05": {
+      "archivos": 12,
+      "sha256": "f7e5f29591fab76c1d532b1b2a907d525648ed5e407884387742e0e430591dd7"
+    },
+    "CI-CFG-01": {
+      "archivos": 1,
+      "sha256": "ef2eb7ebb915d2ff861415e6abecc5ff95d974e2ea45b7e5fcd5d0c07f6899f6"
+    }
+  },
+  "sha256Global": "83ce718dfae28280e02c4e40073d7fdb0b586779b942b5ce245a2f2ee8ce9153"
+}

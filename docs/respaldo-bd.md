@@ -23,7 +23,7 @@ Resultado esperado: `Restauración verificada: 20/20 tablas, ~N filas`.
 ## Automatizarlo en Windows (diario, 02:00)
 
 ```powershell
-schtasks /Create /SC DAILY /ST 02:00 /TN "AquaDam respaldo BD" /TR "cmd /c cd /d C:\Users\campo\Documents\programas\aquadam-control && pnpm respaldo"
+schtasks /Create /SC DAILY /ST 02:00 /TN "AquaDam respaldo BD" /TR "cmd /c cd /d <carpeta del proyecto> && pnpm respaldo"
 ```
 
 Quitarlo: `schtasks /Delete /TN "AquaDam respaldo BD" /F`. El equipo debe estar encendido a esa hora y Docker en marcha.

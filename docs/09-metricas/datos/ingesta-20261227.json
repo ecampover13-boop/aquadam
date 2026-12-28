@@ -1,0 +1,19 @@
+{
+  "requisito": "RNF-06",
+  "umbral": "p95 de la ingesta firmada menor a 200 ms",
+  "fecha": "2026-12-27",
+  "correccion": "La primera versión de este archivo rotulaba como 1, 5, 10 y 20 dispositivos unas corridas hechas con --vu 1, y la herramienta usa min(--vu, --vuIngesta): todas tenían 1 dispositivo. Se midió de nuevo con --vu y --vuIngesta iguales y esta es la versión vigente",
+  "metodo": "node infra/carga/carga.mjs --url <url> --vu N --vuIngesta N --seg 10 --sensor RC-NIV-01, con AQUADAM_INGEST_SECRET igual al INGEST_HMAC_SECRET de la API de medición. Cada petición lleva una lectura firmada",
+  "entorno": "API compilada (dist) con NODE_ENV=evaluation y RATE_LIMIT_POR_MIN=100000 contra PostgreSQL de pruebas (infra/compose.test.yml). Directo: generador contra la API. Con nginx: contenedor nginx:1.28-alpine con la configuración real (infra/docker/nginx.servidor.conf, solo cambia el destino hacia la API del equipo) en Docker Desktop. Generador, API y base en el mismo equipo. Secretos de prueba propios, no los del servidor",
+  "resultados": [
+    { "ruta": "directo", "remitentesSimultaneos": 1, "peticiones": 220, "errores": 0, "p50Ms": 45.7, "p95Ms": 49.6, "p99Ms": 58.4, "cumple": true },
+    { "ruta": "directo", "remitentesSimultaneos": 5, "peticiones": 811, "errores": 0, "p50Ms": 59.9, "p95Ms": 88.2, "p99Ms": 102.1, "cumple": true },
+    { "ruta": "directo", "remitentesSimultaneos": 10, "peticiones": 646, "errores": 0, "p50Ms": 151.6, "p95Ms": 225.4, "p99Ms": 257.2, "cumple": false },
+    { "ruta": "directo", "remitentesSimultaneos": 20, "peticiones": 605, "errores": 0, "p50Ms": 270.3, "p95Ms": 696.4, "p99Ms": 919.3, "cumple": false },
+    { "ruta": "con nginx", "remitentesSimultaneos": 1, "peticiones": 113, "errores": 0, "p50Ms": 90.1, "p95Ms": 103.3, "p99Ms": 134.9, "cumple": true },
+    { "ruta": "con nginx", "remitentesSimultaneos": 5, "peticiones": 352, "errores": 0, "p50Ms": 140.2, "p95Ms": 188.7, "p99Ms": 211.8, "cumple": true },
+    { "ruta": "con nginx", "remitentesSimultaneos": 10, "peticiones": 313, "errores": 0, "p50Ms": 318.9, "p95Ms": 457.3, "p99Ms": 511.8, "cumple": false },
+    { "ruta": "con nginx", "remitentesSimultaneos": 20, "peticiones": 318, "errores": 0, "p50Ms": 629.5, "p95Ms": 1049.5, "p99Ms": 1541.9, "cumple": false }
+  ],
+  "lecturaHonesta": "La ingesta cumple p95 < 200 ms hasta 5 remitentes simultáneos (88 ms directo, 189 ms con nginx) y NO cumple con 10 o más (225 a 1050 ms). La capacidad medida es de 60 a 80 peticiones por segundo directo y de 5 a 35 con nginx en Docker Desktop; el salto con nginx se debe en buena parte al paso de Docker Desktop hacia el equipo y no se puede atribuir a nginx solo. La carga real del sistema es de 9 sensores que envían cada 30 s por defecto (menos de 1 petición por segundo, normalmente 1 remitente a la vez), muy por debajo del punto donde deja de cumplir; el RNF-06 no fija cuántos remitentes simultáneos debe soportar. Falta: medir lotes de varias lecturas por petición y buscar por qué una escritura tarda unos 45 ms con un solo remitente"
+}

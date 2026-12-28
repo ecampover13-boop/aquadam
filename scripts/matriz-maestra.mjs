@@ -54,7 +54,7 @@ export function recoger() {
   const cat = leer('docs/01-requisitos/catalogo-requisitos.md');
   const requisitos = [];
   for (const l of cat.split('\n')) {
-    const m = l.match(/^\| \**(RF-\d\d|RN-\d\d|RNF-\d\d|REQ-C\d\d)\** \| ([^|]+)\|/) ?? l.match(/^### (REQ-C\d\d) \/ [A-Z0-9-]+ — (.+)$/);
+    const m = l.match(/^\| \**(RF-\d\d|RN-\d\d|RNF-\d\d|REQ-C\d\d|RFC-\d\d\d)\** \| ([^|]+)\|/) ?? l.match(/^### (REQ-C\d\d) \/ [A-Z0-9-]+ — (.+)$/);
     if (m && !requisitos.some((r) => r.id === m[1])) {
       requisitos.push({ id: m[1], nombre: m[2].trim().replace(/\*\*/g, ''), diferido: /Pendiente|diferid/i.test(l) });
     }
@@ -100,13 +100,13 @@ export function recoger() {
       for (const l of t.split('\n')) {
         const m = l.match(/\[(TC-\d{3,4})\]((?:\[[A-Za-z0-9-]+\])*)/);
         if (!m) continue;
-        for (const r of m[2].matchAll(/\[((?:RF|RN|RNF)-\d\d|REQ-C\d\d)\]/g)) {
+        for (const r of m[2].matchAll(/\[((?:RF|RN|RNF)-\d\d|REQ-C\d\d|RFC-\d{3})\]/g)) {
           (pruebas[r[1]] ??= new Set()).add(m[1]);
           (archivosPorReq[r[1]] ??= new Set()).add(f);
         }
       }
     } else {
-      for (const r of t.matchAll(/@req (?:[A-Za-z]+ )?((?:RF|RN|RNF)-\d\d|REQ-C\d\d)/g)) (archivosPorReq[r[1]] ??= new Set()).add(f);
+      for (const r of t.matchAll(/@req (?:[A-Za-z]+ )?((?:RF|RN|RNF)-\d\d|REQ-C\d\d|RFC-\d{3})/g)) (archivosPorReq[r[1]] ??= new Set()).add(f);
     }
   }
 
@@ -116,7 +116,7 @@ export function recoger() {
   for (const [ci, fs] of asignar(archivos, inventario).porCI) for (const f of fs) dueño.set(f, ci);
 
   // 7. Versión: primer tag en el que ya existe una prueba o código del requisito
-  const tags = ['v0.1.0', 'v0.2.0'];
+  const tags = ['v0.1.0', 'v0.2.0', 'v1.0.0', 'v2.0.0'];
   const primerTag = (id) => tags.find((t) => git('grep', '-q', '-E', `(\\[${id}\\]|@req ([A-Za-z]+ )?${id}([^0-9A-Za-z-]|$))`, t, '--', 'apps', 'packages', 'tests').status === 0) ?? null;
 
   // 8. Métricas

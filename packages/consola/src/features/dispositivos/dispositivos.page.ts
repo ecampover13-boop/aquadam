@@ -154,7 +154,7 @@ export const INTERVALOS_RAPIDOS = [10, 30, 60, 300, 900, 3600];
     .error { color:var(--critico); }
     .resumen { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
     .chip { padding:2px 10px; border:1px solid var(--linea); border-radius:999px; font-size:var(--t-sm); }
-    .chip.ok { border-color:var(--ok, #2e7d32); } .chip.mal { border-color:var(--critico); color:var(--critico); }
+    .chip.ok { border-color:var(--ok, #276b2b); } .chip.mal { border-color:var(--critico); color:var(--critico); }
     .vacio { padding:14px; border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel); }
     .sitio { margin-bottom:18px; } .sitio h2 { font-size:var(--t-lg, 1.1rem); margin:0 0 8px; }
     .disp { border:1px solid var(--linea); border-radius:var(--radio); background:var(--panel); padding:12px; margin-bottom:8px; }
@@ -162,7 +162,7 @@ export const INTERVALOS_RAPIDOS = [10, 30, 60, 300, 900, 3600];
     .disp header { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .id { display:flex; flex-direction:column; } .id code { color:var(--tinta-3); }
     .estado { padding:2px 10px; border-radius:999px; border:1px solid var(--linea); font-size:var(--t-sm); }
-    .estado[data-conexion='EN_LINEA'] { border-color:var(--ok, #2e7d32); color:var(--ok, #2e7d32); }
+    .estado[data-conexion='EN_LINEA'] { border-color:var(--ok, #276b2b); color:var(--ok, #276b2b); }
     .estado[data-conexion='SIN_SENAL'] { border-color:var(--critico); color:var(--critico); }
     dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px 12px; margin:10px 0; }
     dt { color:var(--tinta-3); font-size:var(--t-xs); } dd { margin:0; }

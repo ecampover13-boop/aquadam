@@ -27,7 +27,7 @@ export class CompuertasController {
 
   @Get()
   @RequierePermiso('LECTURAS_VER')
-  async listar(@Query('embalseId') embalseId: string | undefined, @ActorActual() actor: Actor): Promise<CompuertaDto[]> {
+  async listar(@Query('embalseId', new ParseUUIDPipe({ optional: true })) embalseId: string | undefined, @ActorActual() actor: Actor): Promise<CompuertaDto[]> {
     return this.consultar.listar(actor, embalseId);
   }
 

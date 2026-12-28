@@ -1,0 +1,8 @@
+{
+  "pantalla": "dispositivos",
+  "navegador": "firefox",
+  "url": "http://localhost:4200/consola/dispositivos",
+  "version": "develop-20261227",
+  "reglasAprobadas": 24,
+  "violaciones": []
+}

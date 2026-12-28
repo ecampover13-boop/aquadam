@@ -48,6 +48,18 @@
     "cumple": true
   },
   {
+    "nombre": "c02-vivacidad",
+    "que": "P-08 sobre el modelo extendido: con las emergencias de REQ-C02, toda ejecución sigue terminando (vivacidad de RN-14 con equidad del vigilante, el operador y el actuador)",
+    "esperado": "ok",
+    "resultado": "ok",
+    "detalle": "",
+    "generados": 8736504,
+    "distintos": 1976848,
+    "profundidad": 22,
+    "pasosContraejemplo": 0,
+    "cumple": true
+  },
+  {
     "nombre": "c02-meta-paso-actual",
     "que": "Con RN-04 (paso de 20 puntos) la meta de REQ-C02 (cerrada a 80 % en una maniobra) es inalcanzable: segunda contradicción",
     "esperado": "ok",
