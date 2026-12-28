@@ -55,7 +55,7 @@ import { EtiquetaPipe, HaceCuantoPipe, NumPipe } from '../../shared/formato';
         <h2>Zonas de riesgo y rutas de evacuación</h2>
         <p>Toque una zona para ver por dónde evacuar.</p>
         <div class="mapa-grid">
-          <aq-mapa-zonas [zonas]="zonas()" [alto]="380" [seleccionada]="zonaSel()?.id ?? null" (zonaClic)="seleccionar($event)" />
+          <aq-mapa-zonas [zonas]="zonas()" [embalses]="semaforos()" [alto]="380" [seleccionada]="zonaSel()?.id ?? null" (zonaClic)="seleccionar($event)" />
           <aside class="detalle-zona">
             @if (zonaSel(); as z) {
               <h3>{{ z.nombre }}</h3>

@@ -173,6 +173,7 @@ export class MockPublicoAdapter extends PublicoPort {
         embalseId: e.embalse.id, nombre: e.embalse.nombre, rio: e.embalse.rio, semaforo: e.semaforo, nivelActualM: e.nivelActualM,
         porcentajeLlenado: e.nivelActualM === null ? null : Math.round(((e.nivelActualM - e.embalse.nivelMinOperacionM) / (e.embalse.cotaCoronacionM - e.embalse.nivelMinOperacionM)) * 1000) / 10,
         actualizadoEn: iso(e.ultimaLectura), mensaje: mensajePublico(e.semaforo, e.sinDatos),
+        latitud: e.embalse.latitud, longitud: e.embalse.longitud,
       })),
     );
   }

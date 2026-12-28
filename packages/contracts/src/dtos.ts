@@ -97,6 +97,9 @@ export interface SemaforoPublicoDto {
   porcentajeLlenado: number | null;
   actualizadoEn: string | null;
   mensaje: string;
+  /** Ubicación de la presa, para dibujarla en el mapa público junto a las zonas de riesgo (RF-11). */
+  latitud: number;
+  longitud: number;
 }
 
 export interface SensorDto {
