@@ -2,13 +2,14 @@ import { exigirPermiso } from '../../../../shared-kernel/application/autorizacio
 import { ejecutarAuditado } from '../../../../shared-kernel/application/ejecutar-auditado';
 import { DomainError } from '../../../../shared-kernel/domain/domain-error';
 import type { Actor } from '../../../../shared-kernel/domain/actor';
+import { AperturaPct } from '../../domain/model/apertura-pct';
 import { Maniobra } from '../../domain/model/maniobra';
 import type { SolicitarManiobra, SolicitarManiobraCmd } from '../ports/in';
 import { cargarCompuerta, datosAuditoria, publicar, type GateControlDeps } from './deps';
 
 /**
  * P2-1 Solicitar maniobra.
- * @req RF-06 @req RN-02 @req RN-03 @req RN-04 @req RN-08 @req RN-13 @req REQ-C02
+ * @req RF-06 @req RN-02 @req RN-03 @req RN-04 @req RN-08 @req RN-13 @req REQ-C02 @req H-05
  */
 export class SolicitarManiobraService implements SolicitarManiobra {
   constructor(private readonly d: GateControlDeps) {}
@@ -18,8 +19,17 @@ export class SolicitarManiobraService implements SolicitarManiobra {
     await this.d.mfa.exigirVerificado(actor); // RFC-001
 
     // Idempotencia: un reintento de red con la misma clave devuelve la misma maniobra, no crea otra.
+    // @req H-05: si la clave se repite con OTRA compuerta u OTRA apertura no es un reintento: se responde conflicto
+    // en vez de entregar una maniobra distinta de la que se pidió.
     const previa = await this.d.maniobras.porIdempotencyKey(cmd.idempotencyKey);
-    if (previa) return previa;
+    if (previa) {
+      if (previa.compuertaId !== cmd.compuertaId || !previa.aperturaObjetivo.igualA(AperturaPct.de(cmd.aperturaObjetivoPct))) {
+        throw new DomainError('IDEMPOTENCIA_CONFLICTO', 'La clave de idempotencia ya se usó para otra solicitud', {
+          maniobraId: previa.id,
+        });
+      }
+      return previa;
+    }
 
     const ctx = { actor, accion: 'MANIOBRA_SOLICITAR', entidad: 'Compuerta', entidadId: cmd.compuertaId };
     const maniobra = await ejecutarAuditado(this.d, ctx, async () => {

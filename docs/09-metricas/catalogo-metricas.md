@@ -57,10 +57,10 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-11 | 100 % (8 de 8) | 100 % | Cumple | derivada | 5 defectos en el motor Cleanroom y 3 en el modelo formal |
 | M-12 | 0.99997 | ≥ 0.9999 | Cumple | derivada | 100 000 corridas, 0 fallos |
 | M-13 | 100 % (19 de 19) | 100 % | Cumple | derivada | Hasta 24 475 156 estados explorados |
-| M-14 | 1 (H-05) | 0 | **No cumple** | derivada | H-05: la idempotencia no compara parámetros; aplazada |
+| M-14 | 1 (H-05) | 0 | **No cumple** | derivada | H-05: la idempotencia no compara parámetros; aplazada. **Corregida el 2026-12-28 (SC-045): hoy 0, cumple** |
 | M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo. Tras SC-027 (2026-12-26): 66.8 ms, cumple |
 
-**Balance: 7 cumplen, 6 no cumplen, 2 sin datos.**
+**Balance: 7 cumplen, 6 no cumplen, 2 sin datos.** (Medición publicada de `v2.0.0`. Hoy en `develop`: M-05, M-14 y M-15 cumplen; no cumplen M-02, M-03 y M-04; sin datos M-01 y M-06.)
 
 **Actualización 2026-12-26 (SC-029):** con el segundo sensor de nivel de EMB-LJ, M-05 pasa de 99.291 % a 99.953 % (el peor embalse pasa a ser EMB-RC) y **cumple**; con M-15 de SC-027, son 9 cumplen, 4 no cumplen y 2 sin datos (`resultados/metricas-post-rnf-05.json`). Todo es simulado.
 
@@ -70,10 +70,10 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
 |---|---|---|---|
-| M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | Pendiente (SC-012) |
+| M-03 | Cambiar la meta (por ejemplo a ≤ 15 % con justificación) o reducir la pérdida de ACK del escenario | Responsable del proyecto | **Decidido el 2026-12-28 (SC-046): se mantiene la meta de 10 % y M-03 queda «No cumple», declarado.** No se cambió la meta ni el escenario para aprobar la métrica |
 | M-05 | Segundo sensor de nivel en EMB-LJ (SC-029, hecho) | Responsable del proyecto | Hecha: 99.996 % en EMB-LJ y 99.953 % en EMB-RC |
 | M-04 | Repuestos y plan de mantenimiento del piezómetro y del sensor RC-NIV-02 | Responsable de confiabilidad | Propuesta |
-| M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | Pendiente (SC-011) |
+| M-14 | Aceptar, corregir o declarar H-05 antes de `v1.0.0` | Responsable del proyecto | **Hecho**: corregida el 2026-12-28 (SC-045; cierra SC-011) |
 | M-15 | Caché de 3 s del semáforo en nginx (SC-027) y compresión gzip (SC-031, hechas; los paquetes de JavaScript bajan 66 a 71 %) | Desarrollador backend | Hecha |
 | M-02 | No priorizar por este valor solo; repetir con más réplicas | Responsable de confiabilidad | Declarado |
 

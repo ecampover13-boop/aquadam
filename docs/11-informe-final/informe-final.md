@@ -28,14 +28,14 @@ AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una repres
 - De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
-- Pruebas ejecutadas el 2026-12-27 en `develop`: 188 de dominio y aplicación, 87 de herramientas, 11 del simulador, 29 de web y 15 de móvil, es decir 330 unitarias aprobadas y 0 fallidas, más 30 de integración con PostgreSQL real. El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad), 5 e2e web contra la API real y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
+- Pruebas ejecutadas el 2026-12-27 en `develop`: 189 de dominio y aplicación, 87 de herramientas, 11 del simulador, 29 de web y 15 de móvil, es decir 331 unitarias aprobadas y 0 fallidas, más 30 de integración con PostgreSQL real. El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad), 5 e2e web contra la API real y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
 - Un incidente impuesto (REQ-C02), con la contradicción demostrada con el modelo, y un cambio de emergencia (RFC-001, MFA), ambos con la cadena completa hasta la línea base `v2.0.0` y la integración continua de GitHub en verde.
 
 **Qué NO se demuestra (declarado, no escondido)**
 - Que el APK de **liberación** firmado funcione: la prueba del 2026-12-26 se hizo con el APK de depuración, en un solo teléfono (sección 16.3).
 - Disponibilidad de 30 días y usabilidad (SUS): no hay datos. Las pruebas del APK se hicieron en 2 dispositivos (un Xiaomi físico con Android 16 y un emulador con Android API 37), no en una matriz de modelos físicos. Un servidor en la nube no se pudo poner en marcha: la cuenta de Oracle Cloud, la red y la llave de acceso quedaron creadas, pero la región de Santiago no tenía máquinas ARM gratuitas libres el 2026-12-28 (error «Out of capacity» en los 3 dominios de fallos y con 1 y 2 núcleos).
 - Pruebas de seguridad dinámicas (ZAP) ni pruebas de integración de la API más allá de la regla RN-03.
-- Comportamiento de sensores y actuador reales: todo es simulado, y 6 de las 15 métricas no cumplen su umbral (sección 13).
+- Comportamiento de sensores y actuador reales: todo es simulado. En la medición publicada 6 de las 15 métricas no cumplían su umbral; hoy en `develop` no cumplen 3 (M-02, M-03 y M-04) y 2 no tienen datos (sección 13).
 - Un modelo propio de la MFA (sección 9).
 
 **Dictamen:** certificado **con reservas** para las reglas de seguridad de la maniobra; **no certificado** para disponibilidad, rendimiento y operación en campo; **no demostrado** para usabilidad y Android (sección 16).
@@ -137,7 +137,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 |---|---|---|---|---|
 | M-01 disponibilidad de la API (99.5 % mensual) | Sin 30 días de datos | API | No demostrado | Dejar corriendo `pnpm disponibilidad` y reportar la medición corta como parcial |
 | M-02 MTTF (48 h o más) | 38.7 h | RC-QIN-01, entrada 60 h, 18 fallos | **No cumple**, dentro del ruido estadístico (24 %) | Repetir con réplicas; no cambiar el umbral |
-| M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | Decisión pendiente del responsable: bajar la pérdida de ACK (8 %) o justificar otro umbral |
+| M-03 apertura manual (10 % o menos) | 10.8 % medido, 11.68 % esperado | Canal remoto del actuador | **No cumple** | **Decisión del responsable (2026-12-28, SC-046): se mantiene la meta de 10 % y se declara que no se cumple**; no se subió la meta ni se bajó la pérdida de ACK (8 %) del escenario para aprobar la métrica. La mejora real sería reintentar la confirmación del actuador, que no se hizo por tocar el flujo crítico a pocas horas de la entrega |
 | M-04 MTTR (60 min o menos) | 114.6 min (también 90 y 76) | RC-PZM-01, RC-NIV-02 y RC-QIN-01: 3 de 9 sensores | **No cumple** | Repuestos y plan de mantenimiento |
 | M-05 disponibilidad de la función de nivel (99.5 %) | 99.953 % (EMB-RC, el peor) | EMB-LJ pasó de 99.291 % a 99.996 % con el segundo sensor (SC-029) | **Cumple** desde 2026-12-26 (simulado). En `v2.0.0` era 99.291 %, No cumple | Falta comprobar la independencia de los dos sensores en equipo real: no cubre causas comunes (corte eléctrico, tormenta, red) |
 
@@ -159,7 +159,7 @@ Si en el paso 2 se pidiera 60 % sin evacuación, el sistema lo rechaza con `APER
 
 - **Qué se hizo:** 7 requisitos formalizados: 6 de los 10 críticos (RF-06, RN-02, RN-03, RN-05, RN-06, RN-14) y REQ-C01. Quedan sin formalizar RF-01, RF-02, RF-10 y RN-08 con estado, 8 operaciones con precondición y postcondición, invariantes y restricciones.
 - **Matriz:** Requisito → Operación → Precondición → Postcondición → Invariante → Restricción → Evidencia, en la sección 5 del documento.
-- **Ambigüedades detectadas (6):** H-01 y H-03 corregidas en el código y el catálogo; H-02 y H-06 resueltas; **H-04** (la confirmación manual no aplica RN-02 ni RN-04) es una decisión de diseño declarada; **H-05** (la idempotencia no compara parámetros) sigue **aplazada**, con riesgo bajo.
+- **Ambigüedades detectadas (6):** H-01 y H-03 corregidas en el código y el catálogo; H-02 y H-06 resueltas; **H-04** (la confirmación manual no aplica RN-02 ni RN-04) es una decisión de diseño declarada; **H-05** (la idempotencia no comparaba parámetros) se **corrigió el 2026-12-28** (SC-045): con la misma clave y otra compuerta u otra apertura se responde `IDEMPOTENCIA_CONFLICTO` (409); prueba TC-1256.
 - **Evidencia:** `docs/04-especificacion/especificacion-formal.md`.
 
 ## 9. Modelado y verificación (fase 5)
@@ -208,8 +208,8 @@ Catálogo de 15 métricas con fórmula, unidad, fuente, umbral, naturaleza del d
 
 | Resultado en `v2.0.0` | Métricas |
 |---|---|
-| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 %. **Desde 2026-12-26 también M-15** (p95 66.8 ms con 200 usuarios, SC-027) **y M-05** (99.953 %, SC-029): 9 cumplen en `develop` |
-| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %, corregida en `develop`); M-14 hallazgo H-05 sin decisión; M-15 latencia p95 481 ms con 200 usuarios (meta 300) en `v2.0.0`, corregida en `develop` |
+| **Cumplen (7)** | M-07 trazabilidad 100 %; M-08 arquitectura 0 violaciones; M-09 recuperación 2.795 s; M-10 cobertura 91.76 %; M-11 detección de defectos 100 %; M-12 confiabilidad 0.99997; M-13 modelo 100 %. **Desde 2026-12-26 también M-15** (p95 66.8 ms con 200 usuarios, SC-027) **y M-05** (99.953 %, SC-029): 9 cumplen en `develop`, y con M-14 en 0 tras corregir H-05 (SC-045), 10 |
+| **No cumplen (6)** | M-02 MTTF 38.7 h (meta 48); M-03 apertura manual 10.8 % (meta 10 %); M-04 MTTR 114.6 min (meta 60); M-05 disponibilidad de nivel 99.291 % (meta 99.5 %, corregida en `develop`); M-14 hallazgo H-05 sin decisión (corregido después, SC-045: hoy 0); M-15 latencia p95 481 ms con 200 usuarios (meta 300) en `v2.0.0`, corregida en `develop` |
 | **Sin datos (2)** | M-01 disponibilidad de 30 días; M-06 tiempo de evacuación |
 
 **Cómo leerlo:** lo que depende de código verificable cumple; lo que depende de la operación real o de datos simulados no cumple o no tiene datos. M-02 a M-05 son simuladas; M-15 se midió con generador y servidor en el mismo PC. **No se ocultó ningún incumplimiento ni se cambiaron umbrales para aprobar.** Antes y después del cambio de emergencia: `docs/08-cambio-emergencia/rfc-001-mfa.md`, sección 9.
@@ -228,11 +228,11 @@ Pruebas = identificadores TC distintos asignados a la fila en la matriz. M = mé
 |---|---|---|---|---|---|---|
 | RF-01 Autenticación | R-04, R-05, R-18 | no | no | 17 (TC-310, TC-311, TC-313) | ninguna | Solo pruebas |
 | RF-02 Autorización | R-06, R-18 | no | no | 10 (TC-1013, TC-1023, TC-1155) | ninguna | Solo pruebas |
-| RF-06 Maniobra de compuertas | R-01, R-02, R-03 | por sus reglas hijas | P-04 | 74 (TC-100, TC-115, TC-122) | M-11, M-12, M-13 cumplen; M-14 y M-03 no | Completa |
+| RF-06 Maniobra de compuertas | R-01, R-02, R-03 | por sus reglas hijas | P-04 | 74 (TC-100, TC-115, TC-122) | M-11, M-12, M-13 y M-14 cumplen; M-03 no | Completa |
 | RF-10 Auditoría | R-07 | no | no | 10 (TC-200, TC-201, TC-202) | ninguna | Solo pruebas |
 | RN-02 Límite de 40 % sin evacuación | R-01, R-19 | OP-1, OP-3, OP-4, INV-01 a INV-06 | P-01 | 27 (TC-1158, TC-1159, TC-1162) | M-11, M-12, M-13 cumplen | Completa |
 | RN-03 Una maniobra activa por compuerta | R-10 | OP-1, INV-02 | P-03 | 2 (TC-114, TC-054), más TC-1193 y TC-1194 en `develop` | M-13 cumple | Parcial hasta línea base (14.2) |
-| RN-05 Simulación vigente | R-02 | OP-3, INV-05 | vigencia y mutante | 8 (TC-1161, TC-1151, TC-021) | M-11 a M-13 cumplen; M-14 no | Completa |
+| RN-05 Simulación vigente | R-02 | OP-3, INV-05 | vigencia y mutante | 8 (TC-1161, TC-1151, TC-021) | M-11 a M-14 cumplen | Completa |
 | RN-06 Segregación de funciones | R-02 | OP-3, OP-8, INV-04 | P-02 y mutante | 10 (TC-1160, TC-113, TC-117) | M-11 a M-13 cumplen | Completa |
 | RN-08 Cada transición se audita | R-07 | no | no | 3 (TC-1154, TC-1158, TC-100) | ninguna | Solo pruebas |
 | RN-14 Recuperación ante fallo del actuador | R-03 | OP-5 a OP-7, INV-03, INV-06, INV-07 | P-06 y P-08 | 5 (TC-120, TC-121, TC-032) | M-11 a M-13 cumplen; M-03 no | Completa |
@@ -257,7 +257,7 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 
 | Conjunto | Ejecutadas | Aprobadas | Fallidas | Fecha y versión |
 |---|---|---|---|---|
-| Dominio y aplicación | 188 | 188 | 0 | 2026-12-26, `develop` |
+| Dominio y aplicación | 189 | 189 | 0 | 2026-12-28, `develop` |
 | Herramientas de medición | 87 | 87 | 0 | 2026-12-27, `develop` |
 | Simulador | 11 | 11 | 0 | 2026-12-24, `develop` |
 | Web unitarias | 29 | 29 | 0 | 2026-12-28, `develop` |
@@ -266,9 +266,9 @@ Versión de todas las filas en la matriz: `v0.1.0` es el primer tag que ya conti
 | e2e web (3 navegadores) | 41 | 41 | 0 | 2026-12-27, `develop` (35 de `v2.0.0` y 6 de accesibilidad con axe) |
 | e2e web contra la API real y PostgreSQL | 5 | 5 | 0 | 2026-12-27, `develop`, en local (en el CI de GitHub aún no se ejecutó) |
 | e2e móvil (Pixel 7 en Chromium) | 4 | 4 | 0 | idem |
-| **Total** | **410** | **410** | **0** | |
+| **Total** | **411** | **411** | **0** | |
 
-Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **384 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 410 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
+Los ejecutores muestran solo aprobadas y fallidas; no informan omitidas. Los **385 identificadores TC distintos** (cuenta: `git grep -ohE "TC-[0-9]{3,4}"` sobre `apps`, `packages`, `infra`, `scripts` y `tests`) del repositorio son nombres de casos: varias pruebas comparten identificador y no hay equivalencia uno a uno entre los 361 y las 411 pruebas ni con las 188 de dominio. Esa relación exacta no se calculó. Informes de resultados: `apps/api/reports/` (JUnit) y `docs/evidencias/`.
 
 ### 14.4 Cadena de trazabilidad
 
@@ -318,7 +318,7 @@ Criterio del curso: una afirmación sin evidencia se considera no demostrada.
 | 2 | La certificación Cleanroom incluye las emergencias (segunda campaña) pero no la MFA | Las cifras valen para el dominio con un uso supuesto |
 | 3 | La MFA no tiene modelo formal (la cubren 25 pruebas, sección 9 y 4 contra la base real); se probó con una aplicación autenticadora real el 2026-12-26 | R-18 baja a Medio, no a Bajo |
 | 4 | RF-01, RF-02, RF-10 y RN-08 son críticos pero no están formalizados | Se apoyan solo en pruebas |
-| 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5) y H-05 está aplazada | M-14 no cumple |
+| 5 | H-04 es una decisión de diseño con control compensatorio (sección 16.5); H-05 se corrigió el 2026-12-28 (SC-045) | M-14 cumple (0 hallazgos sin decidir) |
 | 6 | Pruebas de integración de la API contra PostgreSQL: 25 casos (RN-03, MFA, emergencias, inicio de sesión, alertas y lecturas); no cubren maniobras de punta a punta con la API HTTP, reportes ni dispositivos | Lo no cubierto se apoya en el SQL y en el sistema completo manual de `v0.1.0` y en la prueba en teléfono real |
 | 7 | Todo dato de sensores y actuador es simulado; el ESP32 real no se probó | Ninguna afirmación sobre equipos reales |
 
@@ -368,7 +368,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 1. Las reglas que protegen a las personas aguas abajo están **especificadas, modeladas, probadas y certificadas**, y las cuatro fuentes se comprobaron entre sí.
 2. La cadena de evidencia se puede recorrer en ambos sentidos: de un requisito a sus pruebas, y de una prueba, un commit o una línea base a su requisito, con comandos que cualquiera puede repetir.
 3. Los dos cambios impuestos se trataron con el proceso completo, y el análisis con el modelo **encontró contradicciones reales** antes de escribir código.
-4. Lo que depende del mundo real (operación de 30 días, personas, Android, sensores) no se pudo demostrar y se declara así. No se maquillaron resultados: 6 métricas no cumplen y están publicadas.
+4. Lo que depende del mundo real (operación de 30 días, personas, Android, sensores) no se pudo demostrar y se declara así. No se maquillaron resultados: en la medición publicada 6 métricas no cumplían y están publicadas; las que hoy cumplen se corrigieron con cambios registrados, y las que siguen sin cumplir (M-02, M-03, M-04) se declaran.
 5. Con más tiempo, el orden de trabajo sería: SUS con personas, servidor en la nube con capacidad disponible, APK de liberación probado en más teléfonos físicos, pruebas con la base real de reportes y dispositivos, e2e contra la API real en el CI, migrar Zod y Prisma, y medición de 30 días.
 
 ## 18. Anexos y evidencias
