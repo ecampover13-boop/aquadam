@@ -78,6 +78,25 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 | M-03 y H-05 | Decisión pendiente | Son del responsable (`docs/09-metricas/catalogo-metricas.md`) |
 | Prisma 7 | Sin migrar: Prisma 6 funciona con 2 overrides declarados y `pnpm audit` da 0 vulnerabilidades | `docs/02-seguridad/dependencias-vulnerables.md` |
 
+## 6 bis. Dónde está publicada la página (2026-12-27)
+
+| Opción | Estado | Qué es en realidad |
+|---|---|---|
+| Túnel de Cloudflare (`pnpm servidor`) | **En uso** | El servidor corre en el equipo del responsable y Cloudflare lo expone con una dirección `trycloudflare.com` que **cambia en cada arranque** y deja de funcionar si el equipo se apaga o duerme. No es una nube propia. |
+| AWS | Bloqueada | La cuenta no está habilitada |
+| Un servidor en la nube (máquina virtual con Docker) | **Pendiente, requiere cuenta y posible tarjeta del responsable** | El mismo `infra/compose.servidor.yml` corre en cualquier máquina Linux con Docker (nginx, API, PostgreSQL con PostGIS y simulador). Opciones con nivel gratuito: Oracle Cloud «Always Free» (pide tarjeta para verificar), o una máquina pequeña de Hetzner, DigitalOcean o similar (de pago, unos 5 dólares al mes). |
+
+Pasos para pasar a un servidor en la nube (los hace el responsable porque crear la cuenta y pagar son suyos; después se puede pedir ayuda con los comandos):
+
+1. Crear la cuenta y una máquina virtual con Ubuntu 22.04 o 24.04, 2 GB de memoria como mínimo, con los puertos 22 (SSH) y 80 abiertos.
+2. Conectarse por SSH e instalar Docker (`curl -fsSL https://get.docker.com | sh`).
+3. Copiar el proyecto a la máquina (`git clone` del repositorio una vez subido `develop`) y compilar la web ahí o copiar `apps/web/dist/web/browser`.
+4. Crear `.servidor.env` en la máquina (lo genera `pnpm servidor` la primera vez; los secretos no se suben a git) y levantar con `docker compose -p aquadam-servidor -f infra/compose.servidor.yml --env-file .servidor.env up -d --build`.
+5. Para HTTPS, poner delante un proxy con certificado (por ejemplo Caddy o un túnel de Cloudflare con dominio propio). Sin HTTPS el APK de depuración sí funciona (acepta HTTP) pero un navegador moderno marcará la página como no segura.
+6. Anotar la dirección pública y usarla en la app móvil (Acceso del personal → Servidor).
+
+**Límite honesto:** hasta que eso se haga, la página «en la nube» es un túnel hacia un equipo local y debe declararse así en la defensa.
+
 ## 7. Antes de la defensa
 
 - Servidor del usuario: `docker ps` debe mostrar `aquadam-servidor-{api,db,nginx,simulador}-1`, y `http://localhost:8080` debe abrir la consola.
