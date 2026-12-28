@@ -19,11 +19,11 @@
 | Dato | Valor |
 |---|---|
 | Archivo | `app-release.apk` (no se versiona) |
-| SHA-256 | `e722718ac8e0220dcc2c6710ce9c02d8bde114f131a79fb3db6b43df5c621ce2` (`Get-FileHash`, responsable) |
-| Compilación | 2026-12-28, desde `develop` con las correcciones SC-040 a SC-042 (tiempo `hace` no negativo, mapa completo, presas en el mapa público). `pnpm mobile:apk:release` con la firma por variables de entorno (`AQUADAM_KEYSTORE*`), sin servidor fijo: la dirección se escribe en la pantalla de acceso |
+| SHA-256 | `d19ac54f82e80a889e21c2ad4017086a7d3097bb7d280ceb49ce08447278c916` (`Get-FileHash`, responsable) |
+| Compilación | 2026-12-28, desde `develop` con las correcciones SC-040 a SC-043 (tiempo `hace` no negativo, mapa completo, presas en el mapa público, versión mostrada 2.1.0). `pnpm mobile:apk:release` con la firma por variables de entorno (`AQUADAM_KEYSTORE*`), sin servidor fijo: la dirección se escribe en la pantalla de acceso |
 | Verificación de firma | `apksigner verify --verbose`: esquema v2 verificado (true), 1 firmante; v1, v3 y v4 no aplican |
 | Llave | Generada por el responsable fuera del repositorio; clave y copia de respaldo en poder del responsable |
 
-La huella anterior de este APK (7401d77d…, sin las correcciones SC-040 a SC-042) quedó reemplazada. La huella del APK de depuración de la sección anterior corresponde a la compilación previa a esas correcciones.
+Las huellas anteriores de este APK (7401d77d… y e722718a…, sin las correcciones SC-040 a SC-043) quedaron reemplazadas. La huella del APK de depuración de la sección anterior corresponde a la compilación previa a esas correcciones.
 
-Pendiente: anotar el modelo del teléfono y el resultado de la prueba con esta versión.
+Este es el APK final de liberación de la entrega. Se probó en el Xiaomi (Android 16) y en el emulador (Android API 37) antes de la corrección de la versión mostrada; la compilación final se instaló en ambos dispositivos (`dumpsys package`: `versionName=2.1.0`, `versionCode=3`) y el menú del emulador muestra «v2.1.0».

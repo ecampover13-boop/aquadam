@@ -7,5 +7,5 @@ export const environment = {
   adaptadores: 'http' as 'http' | 'mock',
   apiUrl: '/api/v1',
   tiempoRealUrl: '/tiempo-real',
-  version: '0.1.0',
+  version: '2.1.0',
 };

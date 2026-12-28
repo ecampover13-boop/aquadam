@@ -61,7 +61,8 @@ $env:AQUADAM_KEYSTORE = "$env:USERPROFILE\claves\aquadam-release.jks"; $env:AQUA
 
 ## Estado al 2026-12-28
 - Huella del APK de depuración y del APK de liberación firmado registradas en `docs/evidencias/apk/v2.1.0/`. La firma de liberación se verificó con `apksigner` (esquema v2, 1 firmante).
-- Pendiente: instalar en un segundo teléfono.
+- APK de liberación firmado probado en el mismo Xiaomi (portal público, mapa con presas, inicio de sesión): ver `prueba-telefono-real.md`.
+- Instalado también en el emulador de Android Studio (Android API 37), con el portal, el mapa, el inicio de sesión, el tablero y las compuertas correctos: ver `prueba-telefono-real.md`. No hay un segundo teléfono físico.
 
 ## Límites
 - El APK de depuración usa la clave de depuración de Android; el de liberación solo existe firmado después del paso 4.
