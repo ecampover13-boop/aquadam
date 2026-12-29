@@ -1,0 +1,131 @@
+{
+  "resumen": {
+    "metrica": "M-06",
+    "naturaleza": "simulacro (una sola persona en los dos papeles)",
+    "generado": "2026-12-29T23:48:21.382Z",
+    "alertas": 11,
+    "confirmadas": 10,
+    "sinConfirmar": 1,
+    "zonasDistintas": 1,
+    "segundos": {
+      "min": 3.96,
+      "mediana": 4.8934999999999995,
+      "p95": 11.290149999999999,
+      "max": 12.052
+    },
+    "p95Minutos": 0.18816916666666664,
+    "metaMinutos": 45
+  },
+  "alertas": [
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:38:40.956",
+      "confirmada": "2026-12-29T23:38:53.008",
+      "cerrada": "2026-12-29T23:39:01.941",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 12.052
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:39:34.680",
+      "confirmada": "2026-12-29T23:39:45.039",
+      "cerrada": "2026-12-29T23:39:46.195",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 10.359
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:45:13.978",
+      "confirmada": "2026-12-29T23:45:19.476",
+      "cerrada": "2026-12-29T23:45:21.053",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 5.498
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:45:26.069",
+      "confirmada": "2026-12-29T23:45:30.870",
+      "cerrada": "2026-12-29T23:45:33.496",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.801
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:45:38.247",
+      "confirmada": "2026-12-29T23:45:43.104",
+      "cerrada": "2026-12-29T23:45:46.407",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.857
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:45:47.565",
+      "confirmada": "2026-12-29T23:45:51.525",
+      "cerrada": "2026-12-29T23:45:52.328",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 3.96
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:45:55.673",
+      "confirmada": "2026-12-29T23:46:00.603",
+      "cerrada": "2026-12-29T23:46:02.106",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.93
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:46:07.816",
+      "confirmada": "2026-12-29T23:46:12.620",
+      "cerrada": "2026-12-29T23:46:16.305",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.804
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:46:17.678",
+      "confirmada": "2026-12-29T23:46:22.506",
+      "cerrada": "2026-12-29T23:46:26.095",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.828
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-29T23:46:33.741",
+      "confirmada": "2026-12-29T23:46:39.070",
+      "cerrada": "2026-12-29T23:47:04.325",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 5.329
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "EMITIDA",
+      "emitida": "2026-12-29T23:47:22.106",
+      "confirmada": null,
+      "cerrada": null,
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": null
+    }
+  ]
+}
