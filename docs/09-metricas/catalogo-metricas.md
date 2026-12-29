@@ -68,6 +68,18 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 **Actualización 2026-12-26 (SC-027):** el balance de arriba es el de la línea base. Tras la caché de nginx para el semáforo, M-15 pasa a 66.8 ms y **cumple**: 8 cumplen, 5 no cumplen, 2 sin datos (resultados/metricas-post-rnf-06.json).
 
+### 3.1 Réplicas adicionales de M-02, M-03 y M-04 (2026-12-29, SC-052)
+
+Las tres siguen siendo **simuladas**. Los valores de la tabla anterior vienen de una sola ventana de 720 h; para saber cuánto pesa el azar se repitió la campaña con **30 réplicas nuevas**, con las semillas consecutivas 20261207 a 20261236 (fijadas de antemano; no se descartó ninguna). Datos y guion en `docs/03-confiabilidad/datos/replicas-30-m02-m03-m04.{mjs,json}` (`node docs/03-confiabilidad/datos/replicas-30-m02-m03-m04.mjs`).
+
+| ID | Media de 30 réplicas | IC 95 % de la media | Meta | Réplicas que cumplen | Veredicto |
+|---|---|---|---|---|---|
+| M-02 (menor MTTF de un sensor) | 47.1 h (mín. 33.1, máx. 71.3) | 43.7 a 50.6 h | ≥ 48 h | 12 de 30 | **Inconcluso**: la meta cae dentro del intervalo; la estimación puntual queda un poco por debajo |
+| M-03 (órdenes con SIN_ACK o DESVIO) | 11.73 % (mín. 9.7, máx. 13.8) | 11.40 a 12.07 % | ≤ 10 % | 1 de 30 | **No cumple**, coherente con el valor esperado de 11.68 % |
+| M-04 (mayor MTTR de un sensor) | 139.5 min (mín. 63.2, máx. 319.3) | 115.9 a 163.1 min | ≤ 60 min | 0 de 30 | **No cumple** |
+
+Lectura: las réplicas confirman M-03 y M-04 como «No cumple» y muestran que la medición única de M-02 (38.7 h) era pesimista, pero sin llegar a demostrar que cumpla. La tabla de resultados de arriba no se modificó: el valor oficial de cada métrica sigue siendo el de la medición única y estas réplicas lo complementan.
+
 ## 4. Decisiones que salen de las métricas
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
