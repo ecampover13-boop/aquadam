@@ -35,6 +35,20 @@ El APK instalado es el de liberación firmado; su SHA-256 coincide con el regist
 | Emulador | Resultado |
 |---|---|
 | Android 14 (API 34, WebView 113.0.5672.136) | Carga. Con la dirección `http://localhost:8080` (con `adb reverse tcp:8080`) la prueba de conexión dice «Conectado» y el estado público muestra los embalses con datos en vivo. Capturas en `android14/`. |
-| Android 10 (API 29, WebView 74.0.3729.185) | La app abre pero la pantalla queda en blanco (`android10-webview74-pantalla-en-blanco.png`). Causa probable: el WebView de la imagen es de 2019 y la consola es Angular 20. Sin Play Store no se pudo actualizar el WebView; **no se verificó Android 10**. |
+| Android 10 (API 29, WebView 74.0.3729.185, imagen de fábrica) | La app abre pero la pantalla queda en blanco (`android10-webview74-pantalla-en-blanco.png`). Causa: el WebView de la imagen es de 2019 y la consola es Angular 20. |
+| **Android 10 (API 29) con WebView actualizado a 113.0.5672.136** (2026-12-29) | **Funciona.** Con la misma versión de Android 10 (`google/sdk_gphone_x86_64`, build QSR1.211112.011): la app abre, la prueba de conexión a `http://localhost:8080` dice «Conectado» y el estado público muestra los dos embalses con datos en vivo. Capturas en `android10/`. |
 
 Observación menor: al enviar el formulario de acceso vacío, el mensaje del campo contraseña sale en inglés («Too small: expected string to have >=1 characters»).
+
+### Cómo se actualizó el WebView en el emulador de Android 10 (2026-12-29)
+
+Un teléfono real con Android 10 recibe el WebView nuevo desde Play Store; la imagen del emulador no tiene Play Store. Para reproducir esa situación se copió, sin descargar nada de terceros, el WebView del emulador de Android 14 (misma arquitectura x86_64, `minSdk=29`) y se instaló en el de Android 10:
+
+| Archivo | Paquete | SHA-256 | Firmante |
+|---|---|---|---|
+| `WebViewGoogle-113.apk` | `com.google.android.webview` 113.0.5672.136 | `754295f8dbba6965a7edd1efffc7b75079c724ba0322d475d717ca0a7e8a5198` | CN=webview, O=Google Inc. |
+| `TrichromeLibrary-113.apk` | `com.google.android.trichromelibrary` 113.0.5672.136 | `a4ab0a2ec168f53b4ebaddec3f025a915a9e39427c2b838ec0847c4faf056770` | CN=Android, O=Google Inc. |
+
+Se instaló primero la biblioteca y después el WebView (`adb install`); `dumpsys webviewupdate` pasó de 74.0.3729.185 a 113.0.5672.136. El APK probado es el de liberación 2.1.0 y su SHA-256 coincide con el registrado arriba (`d19ac54f…c916`).
+
+**Límites de esta prueba de Android 10:** es un emulador, no un teléfono físico; el WebView 113 se instaló a mano, así que representa a un teléfono con el WebView actualizado y no a uno que nunca lo actualizó; solo se probaron las pantallas públicas y la conexión al servidor (no se inició sesión de personal, porque eso exige las credenciales del servidor y no se adivinan); no se probó otra marca.
