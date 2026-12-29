@@ -1,0 +1,261 @@
+{
+  "parametros": {
+    "semillas": "20261207..20261236",
+    "replicas": 30,
+    "horas": 720,
+    "ordenes": 1000
+  },
+  "M02": {
+    "n": 30,
+    "media": 47.13,
+    "sd": 9.27,
+    "ic95": [
+      43.67,
+      50.59
+    ],
+    "min": 33.07,
+    "mediana": 47.08,
+    "max": 71.28
+  },
+  "M03": {
+    "n": 30,
+    "media": 11.73,
+    "sd": 0.89,
+    "ic95": [
+      11.4,
+      12.07
+    ],
+    "min": 9.7,
+    "mediana": 11.7,
+    "max": 13.8
+  },
+  "M04": {
+    "n": 30,
+    "media": 139.53,
+    "sd": 63.16,
+    "ic95": [
+      115.94,
+      163.11
+    ],
+    "min": 63.17,
+    "mediana": 115.92,
+    "max": 319.33
+  },
+  "cumplen": {
+    "M02_ge_48h": 12,
+    "M03_le_10pct": 1,
+    "M04_le_60min": 0
+  },
+  "replicas": [
+    {
+      "semilla": 20261207,
+      "m02_mttf_min_h": 64.70757575757575,
+      "m04_mttr_max_min": 107.4,
+      "m03_manual_pct": 13.8,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261208,
+      "m02_mttf_min_h": 54.447435897435895,
+      "m04_mttr_max_min": 91.5,
+      "m03_manual_pct": 11.799999999999999,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261209,
+      "m02_mttf_min_h": 43.9125,
+      "m04_mttr_max_min": 65.33333333333333,
+      "m03_manual_pct": 11,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261210,
+      "m02_mttf_min_h": 33.102380952380955,
+      "m04_mttr_max_min": 145,
+      "m03_manual_pct": 9.700000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261211,
+      "m02_mttf_min_h": 65.06212121212121,
+      "m04_mttr_max_min": 186.33333333333334,
+      "m03_manual_pct": 10.9,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261212,
+      "m02_mttf_min_h": 54.776923076923076,
+      "m04_mttr_max_min": 135,
+      "m03_manual_pct": 11.600000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261213,
+      "m02_mttf_min_h": 54.90641025641026,
+      "m04_mttr_max_min": 226.33333333333334,
+      "m03_manual_pct": 11.200000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261214,
+      "m02_mttf_min_h": 50.72976190476191,
+      "m04_mttr_max_min": 104.6,
+      "m03_manual_pct": 12.4,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261215,
+      "m02_mttf_min_h": 47.093333333333334,
+      "m04_mttr_max_min": 91.33333333333333,
+      "m03_manual_pct": 10.6,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261216,
+      "m02_mttf_min_h": 43.604166666666664,
+      "m04_mttr_max_min": 173.5,
+      "m03_manual_pct": 12.7,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261217,
+      "m02_mttf_min_h": 71.285,
+      "m04_mttr_max_min": 113.5,
+      "m03_manual_pct": 13,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261218,
+      "m02_mttf_min_h": 43.765625,
+      "m04_mttr_max_min": 157.4,
+      "m03_manual_pct": 12,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261219,
+      "m02_mttf_min_h": 40.889215686274504,
+      "m04_mttr_max_min": 87.8235294117647,
+      "m03_manual_pct": 12.4,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261220,
+      "m02_mttf_min_h": 46.61222222222222,
+      "m04_mttr_max_min": 233.57142857142856,
+      "m03_manual_pct": 13.200000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261221,
+      "m02_mttf_min_h": 49.76428571428572,
+      "m04_mttr_max_min": 264,
+      "m03_manual_pct": 10.8,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261222,
+      "m02_mttf_min_h": 43.432291666666664,
+      "m04_mttr_max_min": 94.0625,
+      "m03_manual_pct": 12.7,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261223,
+      "m02_mttf_min_h": 33.32857142857143,
+      "m04_mttr_max_min": 63.166666666666664,
+      "m03_manual_pct": 11.1,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261224,
+      "m02_mttf_min_h": 43.748958333333334,
+      "m04_mttr_max_min": 134.85714285714286,
+      "m03_manual_pct": 12.6,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261225,
+      "m02_mttf_min_h": 36.92894736842105,
+      "m04_mttr_max_min": 319.3333333333333,
+      "m03_manual_pct": 11.600000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261226,
+      "m02_mttf_min_h": 33.06587301587302,
+      "m04_mttr_max_min": 79.625,
+      "m03_manual_pct": 11.3,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261227,
+      "m02_mttf_min_h": 36.53859649122807,
+      "m04_mttr_max_min": 81.36842105263159,
+      "m03_manual_pct": 11.1,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261228,
+      "m02_mttf_min_h": 39.25,
+      "m04_mttr_max_min": 115.92307692307692,
+      "m03_manual_pct": 11.4,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261229,
+      "m02_mttf_min_h": 50.56785714285714,
+      "m04_mttr_max_min": 152.5,
+      "m03_manual_pct": 12,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261230,
+      "m02_mttf_min_h": 40.88333333333333,
+      "m04_mttr_max_min": 143.66666666666666,
+      "m03_manual_pct": 11.799999999999999,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261231,
+      "m02_mttf_min_h": 49.530952380952385,
+      "m04_mttr_max_min": 113.85714285714286,
+      "m03_manual_pct": 11.700000000000001,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261232,
+      "m02_mttf_min_h": 47.07555555555555,
+      "m04_mttr_max_min": 248.5,
+      "m03_manual_pct": 10.8,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261233,
+      "m02_mttf_min_h": 43.78333333333333,
+      "m04_mttr_max_min": 112.66666666666667,
+      "m03_manual_pct": 11.5,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261234,
+      "m02_mttf_min_h": 49.951190476190476,
+      "m04_mttr_max_min": 93.5,
+      "m03_manual_pct": 10.8,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261235,
+      "m02_mttf_min_h": 54.052564102564105,
+      "m04_mttr_max_min": 107.5,
+      "m03_manual_pct": 12.2,
+      "sensoresSinFallos": 0
+    },
+    {
+      "semilla": 20261236,
+      "m02_mttf_min_h": 47.14222222222222,
+      "m04_mttr_max_min": 142.66666666666666,
+      "m03_manual_pct": 12.3,
+      "sensoresSinFallos": 0
+    }
+  ]
+}
