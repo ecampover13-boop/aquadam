@@ -72,7 +72,7 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 
 | Tema | Estado | Por qué |
 |---|---|---|
-| Prueba SUS | Sin hacer | Necesita 5 o más personas reales (`docs/12-usabilidad/protocolo-sus.md`) |
+| Prueba SUS | No se hizo | Sin nube no hubo servidor para participantes y no hubo participantes disponibles; necesita 5 o más personas reales (`docs/12-usabilidad/protocolo-sus.md`) |
 | 30 días de disponibilidad | Sin datos válidos | La medición de 4 horas se declara inválida |
 | ESP32 y AWS | Simulado / bloqueado | Sin hardware y con la cuenta bloqueada |
 | M-03 y H-05 | Decisión pendiente | Son del responsable (`docs/09-metricas/catalogo-metricas.md`) |
