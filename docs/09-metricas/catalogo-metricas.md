@@ -51,7 +51,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-03 | 10.8 % (IC 95 %: 9.0 a 12.9) | ≤ 10 % | **No cumple** | simulada | El valor esperado de los parámetros es 11.68 %: el escenario no puede cumplir la meta (SC-012) |
 | M-04 | 114.6 min (RC-PZM-01) | ≤ 60 min | **No cumple** | simulada | 3 de 8 sensores sobre 60 min: RC-NIV-02 (90.4), RC-QIN-01 (75.8), RC-PZM-01 (114.6) |
 | M-05 | 99.291 % (EMB-LJ) | ≥ 99.5 % | **No cumple** | simulada | Un solo sensor de nivel (tras SC-029: 99.953 %, cumple); con dos sería 99.995 % |
-| M-06 | Sin datos | ≤ 45 min | Sin datos | real | No hay alertas reales |
+| M-06 | Sin datos | ≤ 45 min | Sin datos | real | No hay alertas reales. Hay un simulacro del 2026-12-29 (sección 3.2): 0.19 min, no concluyente |
 | M-07 | 100 % (10 de 10) | 100 % | Cumple | derivada | 43 de 44 requisitos TRAZADO; REQ-C02 está DIFERIDO a propósito |
 | M-08 | 0 | 0 | Cumple | derivada | 4 árboles revisados |
 | M-09 | 2.795 s (base de datos) | ≤ 30 s | Cumple | real | API 1.54 s con 5 repeticiones; base 2.79 s con solo 3 |
@@ -79,6 +79,19 @@ Las tres siguen siendo **simuladas**. Los valores de la tabla anterior vienen de
 | M-04 (mayor MTTR de un sensor) | 139.5 min (mín. 63.2, máx. 319.3) | 115.9 a 163.1 min | ≤ 60 min | 0 de 30 | **No cumple** |
 
 Lectura: las réplicas confirman M-03 y M-04 como «No cumple» y muestran que la medición única de M-02 (38.7 h) era pesimista, pero sin llegar a demostrar que cumpla. La tabla de resultados de arriba no se modificó: el valor oficial de cada métrica sigue siendo el de la medición única y estas réplicas lo complementan.
+
+### 3.2 Simulacro de evacuación para M-06 (2026-12-29, SC-054)
+
+Se hizo en el servidor local, con una sola persona en los dos papeles (emitía, confirmaba y cerraba). Las horas las registró el servidor en `alertas_evacuacion`; se leyeron con `docs/09-metricas/datos/m06-simulacro.mjs` y los datos están en `docs/09-metricas/resultados/m06-simulacro-2026-12-29.json`.
+
+| Dato | Valor |
+|---|---|
+| Alertas emitidas / confirmadas / sin confirmar | 11 / 10 / 1 (la última quedó EMITIDA) |
+| Zonas distintas | 1 de 5 (Barrio El Vado); el plan era 2 rondas por zona y no se cumplió |
+| Tiempo emisión → confirmación | mínimo 4.0 s, mediana 4.9 s, **percentil 95 = 11.3 s (0.19 min)**, máximo 12.1 s |
+| Meta | ≤ 45 min |
+
+**Lectura (honesta):** el número queda muy por debajo de la meta, pero **no es concluyente**. Las confirmaciones tardaron segundos porque una sola persona hizo los dos papeles y confirmó sin una pausa de verificación; el simulacro mide la rapidez del sistema y de los clics, no el tiempo que tardaría una autoridad local en confirmar una evacuación, que es lo que la métrica quiere responder. No se descartó ni se repitió ningún intento. Por eso la tabla de resultados sigue en «Sin datos» para M-06: no hay alertas reales, y este simulacro no permite decir que el protocolo cumple 45 minutos. Para un dato útil haría falta otra persona como autoridad y pausas reales de verificación.
 
 ## 4. Decisiones que salen de las métricas
 
