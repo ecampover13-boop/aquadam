@@ -5,6 +5,8 @@ Fuente de los requisitos: `Proyecto_Final.docx` (secciones 5 a 15). Criterio apl
 
 Leyenda: ✅ cumple con evidencia · 🟡 cumple en parte (falta evidencia o completar) · ❌ no existe · ⚠ existe pero contradice lo exigido.
 
+> **DOCUMENTO HISTÓRICO (2026-12-24).** Esta auditoría es el contraste inicial con el curso, hecho antes de la línea base LB-1. Casi todo lo que marca como faltante (matriz de riesgos, Cleanroom, modelo formal, RFC de MFA, requisito contradictorio, informe final, tags y líneas base) se hizo después. **El estado vigente está en `docs/11-informe-final/informe-final.md` (sección 16, dictamen e incumplimientos) y en `docs/10-matriz/matriz-maestra.md`; la versión entregada es `v2.1.2`.** No se reescribe para conservar la trazabilidad de lo que se detectó entonces.
+
 ## 0. Veredicto
 
 **Hoy el proyecto NO cumple lo que pide el documento.** El *software* (sec. 14) está en buen estado: casi todos los RF y RNF mínimos están implementados y probados.
