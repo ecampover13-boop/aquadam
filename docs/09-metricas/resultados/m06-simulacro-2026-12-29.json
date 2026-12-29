@@ -2,7 +2,11 @@
   "resumen": {
     "metrica": "M-06",
     "naturaleza": "simulacro (una sola persona en los dos papeles)",
-    "generado": "2026-12-29T23:48:21.382Z",
+    "ventanaUtc": {
+      "desde": "2026-12-29",
+      "hasta": "2026-12-29T23:50:00"
+    },
+    "generado": "2026-12-29T23:55:58.931Z",
     "alertas": 11,
     "confirmadas": 10,
     "sinConfirmar": 1,
