@@ -46,7 +46,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 | ID | Valor | Umbral | Estado | Naturaleza | Lectura |
 |---|---|---|---|---|---|
-| M-01 | Sin datos | ≥ 99.5 % | Sin datos | real | No hay 30 días de operación; el monitor existe |
+| M-01 | Sin datos | ≥ 99.5 % | Sin datos | real | No hay 30 días de operación: el sistema no se subió a la nube y sin servidor no se pudo mantenerlo encendido; el monitor existe |
 | M-02 | 38.7 h (RC-QIN-01) | ≥ 48 h | **No cumple** | simulada | Con 18 fallos el error de un MTTF ronda 24 %: está dentro del ruido de una ventana. RC-NIV-02 observó 46.5 h |
 | M-03 | 10.8 % (IC 95 %: 9.0 a 12.9) | ≤ 10 % | **No cumple** | simulada | El valor esperado de los parámetros es 11.68 %: el escenario no puede cumplir la meta (SC-012) |
 | M-04 | 114.6 min (RC-PZM-01) | ≤ 60 min | **No cumple** | simulada | 3 de 8 sensores sobre 60 min: RC-NIV-02 (90.4), RC-QIN-01 (75.8), RC-PZM-01 (114.6) |
@@ -102,7 +102,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 | Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) se midió aparte el 2026-12-27 (`datos/ingesta-20261227.json`): cumple hasta 5 remitentes simultáneos (88 ms) y no cumple con 10 o más (225 ms); la carga real es de menos de 1 petición por segundo |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
-| Usabilidad | Ninguna (la prueba SUS exige usuarios) | **Sin datos** | Pendiente en el bloque 14 |
+| Usabilidad | Ninguna (la prueba SUS exige usuarios y un servidor al que ellos accedan) | **Sin datos** | No se hizo: sin nube no hubo servidor para participantes y no hubo participantes disponibles |
 | Compatibilidad y portabilidad | Ninguna | **Sin medición** | Hay pruebas e2e en Chromium, Firefox y móvil, pero no una métrica |
 
 **Lectura del perfil.** Las cualidades que dependen del código verificable (corrección, arquitectura, pruebas) están medidas y cumplen. Las que dependen de la operación real (disponibilidad, evacuación, usabilidad) no tienen datos de campo, y las que se midieron con datos simulados de confiabilidad **no cumplen** por motivos de diseño del escenario y de infraestructura. Es una imagen honesta: el producto es sólido donde se puede verificar y tiene riesgos declarados donde no.
