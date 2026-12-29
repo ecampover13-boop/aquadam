@@ -27,3 +27,14 @@
 Las huellas anteriores de este APK (7401d77d… y e722718a…, sin las correcciones SC-040 a SC-043) quedaron reemplazadas. La huella del APK de depuración de la sección anterior corresponde a la compilación previa a esas correcciones.
 
 Este es el APK final de liberación de la entrega. Se probó en el Xiaomi (Android 16) y en el emulador (Android API 37) antes de la corrección de la versión mostrada; la compilación final se instaló en ambos dispositivos (`dumpsys package`: `versionName=2.1.0`, `versionCode=3`) y el menú del emulador muestra «v2.1.0».
+
+## Pruebas en emuladores adicionales (2026-12-29)
+
+El APK instalado es el de liberación firmado; su SHA-256 coincide con el registrado arriba (`d19ac54f…c916`).
+
+| Emulador | Resultado |
+|---|---|
+| Android 14 (API 34, WebView 113.0.5672.136) | Carga. Con la dirección `http://localhost:8080` (con `adb reverse tcp:8080`) la prueba de conexión dice «Conectado» y el estado público muestra los embalses con datos en vivo. Capturas en `android14/`. |
+| Android 10 (API 29, WebView 74.0.3729.185) | La app abre pero la pantalla queda en blanco (`android10-webview74-pantalla-en-blanco.png`). Causa probable: el WebView de la imagen es de 2019 y la consola es Angular 20. Sin Play Store no se pudo actualizar el WebView; **no se verificó Android 10**. |
+
+Observación menor: al enviar el formulario de acceso vacío, el mensaje del campo contraseña sale en inglés («Too small: expected string to have >=1 characters»).
