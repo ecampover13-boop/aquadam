@@ -14,6 +14,8 @@ Elemento de configuración **CI-MET-01**. Resultados: `docs/09-metricas/resultad
 
 El proyecto no tiene equipos de campo ni usuarios reales. Por eso M-01 y M-06 quedan **«Sin datos»** y no se rellenan con una estimación.
 
+**Por qué se midieron simuladas:** el plan era medirlas sobre un servidor en la nube, pero no se logró. Oracle Cloud (Santiago) rechazó la creación de la máquina por falta de capacidad en todos los dominios de falla (SC-044, capturas en `docs/evidencias/nube/`), y la cuenta de AWS tuvo problemas en el registro: quedó bloqueada y las solicitudes al soporte siguen sin respuesta. Sin servidor ni equipos de campo, la campaña controlada del simulador es la única fuente disponible; sus resultados, favorables o no, se publican tal como salieron. Resultado de las simuladas: M-02, M-03 y M-04 **no cumplen**; M-05 **cumple**.
+
 ## 2. Catálogo
 
 Cada fila contesta: ¿qué pregunta responde?, ¿cómo se calcula?, ¿de dónde sale?, ¿cuál es el umbral y por qué?, ¿cómo se lee?, ¿qué decisión provoca?
