@@ -72,7 +72,7 @@ El informe es `docs/11-informe-final/informe-final.docx` (generado desde `inform
 
 | Tema | Estado | Por qué |
 |---|---|---|
-| Prueba SUS | Piloto hecho el 2026-12-29, **después** del informe (que, por estar congelado, todavía dice «no se hizo») | 6 estudiantes de TIC, media 72.9, intervalo del 95 % de 59.8 a 86.0: **no concluyente**; sin operadores reales (`docs/12-usabilidad/protocolo-sus.md`, sección 6) |
+| Prueba SUS | Piloto hecho el 2026-12-29 y el 2026-12-30 (el informe se actualizó después) | 11 estudiantes, media 80.0, intervalo del 95 % de 70.4 a 89.6: **cumple en la muestra**, sin operadores reales (`docs/12-usabilidad/protocolo-sus.md`, sección 6) |
 | 30 días de disponibilidad | Sin datos válidos | La medición de 4 horas se declara inválida |
 | ESP32 y AWS | Simulado / bloqueado | Sin hardware y con la cuenta bloqueada |
 | M-03 y H-05 | Decisión pendiente | Son del responsable (`docs/09-metricas/catalogo-metricas.md`) |

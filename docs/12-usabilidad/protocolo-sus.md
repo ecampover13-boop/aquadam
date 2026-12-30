@@ -1,6 +1,6 @@
 # Prueba de usabilidad SUS — protocolo (RNF-07)
 
-**Estado:** **piloto ejecutado el 2026-12-29** con 6 estudiantes de TIC (resultados en la sección 6). Supera los 5 participantes del protocolo, pero sin roles distintos, sin tareas guiadas registradas y sin la medición de la maniobra (ver límites).
+**Estado:** **piloto ejecutado el 2026-12-29 y el 2026-12-30** con 11 estudiantes (resultados en la sección 6). Supera los 5 participantes del protocolo, pero sin roles distintos, sin tareas guiadas registradas y sin la medición de la maniobra (ver límites).
 
 ## 1. Qué se mide y con quién
 
@@ -50,9 +50,9 @@ node scripts/sus.mjs docs/12-usabilidad/respuestas-sus.csv
 
 Cumple si la media es ≥ 70 (criterio de RNF-07; el promedio general de la industria es 68). Además, el ingeniero debe completar una maniobra en ≤ 4 pasos y < 90 s: medir la tarea 2. Si no, los comentarios libres de los participantes se convierten en hallazgos con ID y entran al plan de mejora.
 
-## 6. Resultados del piloto (2026-12-29, SC-056 y SC-057)
+## 6. Resultados del piloto (2026-12-29 y 2026-12-30, SC-056, SC-057 y SC-065)
 
-Cuestionario aplicado como Google Forms anónimo (sin correo ni nombre; solo semestre) a estudiantes de Ingeniería en TIC de la Universidad Técnica de Machala de 6.º semestre en adelante. La redacción se adaptó ligeramente a la del protocolo. Exportación original: `formulario-sus-exportado-2026-12-29.csv`; planilla para el script: `respuestas-sus.csv`; cálculo: `node scripts/sus.mjs docs/12-usabilidad/respuestas-sus.csv`. Primero hubo 4 respuestas (SC-056); más tarde, una quinta y una sexta (SC-057, enviadas a las 21:43 y 21:44, hora de Ecuador).
+Cuestionario aplicado como Google Forms anónimo (sin correo ni nombre; solo semestre) a estudiantes de Ingeniería en TIC de la Universidad Técnica de Machala de 6.º semestre en adelante. La redacción se adaptó ligeramente a la del protocolo. Exportación original: `formulario-sus-exportado-2026-12-29.csv`; planilla para el script: `respuestas-sus.csv`; cálculo: `node scripts/sus.mjs docs/12-usabilidad/respuestas-sus.csv`. Exportaciones originales: `formulario-sus-exportado-2026-12-29.csv` (6 respuestas) y `formulario-sus-exportado-2026-12-30.csv` (11 respuestas, que incluyen las 6 anteriores sin cambios). Primero hubo 4 respuestas (SC-056); luego 6 (SC-057); el 2026-12-30 la exportación llegó a 11 (SC-065: P7 y P8 de la noche del 12-29, y P9 a P11 del 12-30 entre las 13:25 y las 13:27, hora de Ecuador).
 
 | Participante | Semestre | Puntaje SUS |
 |---|---|---|
@@ -62,14 +62,19 @@ Cuestionario aplicado como Google Forms anónimo (sin correo ni nombre; solo sem
 | P4 | 6.º | 62.5 |
 | P5 | 6.º | 60.0 |
 | P6 | 6.º | 75.0 |
+| P7 | 8.º | 100.0 |
+| P8 | no indicado | 90.0 |
+| P9 | 6.º | 67.5 |
+| P10 | 6.º | 90.0 |
+| P11 | 6.º | 95.0 |
 
-**Media 72.9**, mediana 70.0, desviación 12.5, n = 6. Intervalo de confianza del 95 % (t de Student, 5 grados de libertad): **59.8 a 86.0**. Con 4 personas la media era 75.6. La media supera el criterio SUS ≥ 70 de RNF-07 y la mediana lo iguala, pero el intervalo incluye valores por debajo de 70. **No es concluyente**: es un piloto, y la conclusión honesta es «cumple de forma ajustada en la media, sin certeza estadística».
+**Media 80.0**, mediana 85.0, desviación 14.4, mínimo 60.0, máximo 100.0, n = 11; 7 de 11 puntajes son 70 o más. Intervalo de confianza del 95 % (t de Student, 10 grados de libertad): **70.4 a 89.6**, que excluye 70 por 0.4 puntos. Con 4 personas la media era 75.6 y con 6, 72.9: los datos se agregaron sin quitar ninguna respuesta. **Lectura:** en esta muestra se cumple el criterio SUS ≥ 70 de RNF-07, y el intervalo lo respalda de forma ajustada. No se generaliza a operadores de presa ni a otros roles: la muestra es de estudiantes, y el margen sobre el umbral es pequeño.
 
-**Observación sobre los datos.** Tres de los seis participantes (P2, P3 y P5) contestaron 1 (totalmente en desacuerdo) a «Pensé que el sistema era fácil de usar» y, a la vez, dieron respuestas favorables al resto (poca complejidad, buena integración, seguridad). Esa respuesta contradice las demás y se repite en 3 de 6, lo que sugiere un posible problema con la pregunta o con su escala en el formulario y no solo un descuido individual. **No se corrigió**: los puntajes usan las respuestas tal como se enviaron. Para dimensionar el efecto: si esas tres respuestas fueran 5, los puntajes serían P2 100, P3 95 y P5 70, y la media subiría a 77.9. Es solo un cálculo de sensibilidad, no el resultado.
+**Observación sobre los datos.** Tres de los once participantes (P2, P3 y P5) contestaron 1 (totalmente en desacuerdo) a «Pensé que el sistema era fácil de usar» y, a la vez, dieron respuestas favorables al resto (poca complejidad, buena integración, seguridad). Esa respuesta contradice las demás y se repite en 3 de 11, lo que sugiere un posible problema con la pregunta o con su escala en el formulario y no solo un descuido individual. **No se corrigió**: los puntajes usan las respuestas tal como se enviaron. Para dimensionar el efecto: si esas tres respuestas fueran 5, los puntajes serían P2 100, P3 95 y P5 70, y la media subiría a 82.7 (80.0 sin ajustar). Es solo un cálculo de sensibilidad, no el resultado.
 
 **Límites que se declaran:**
 
-- 6 participantes, todos de 6.º semestre, de una misma carrera y universidad, sin roles distintos (ingeniero, operador, administrador). No hubo operadores reales.
+- 11 participantes: 9 de 6.º semestre, 1 de 8.º y 1 que no indicó semestre; el formulario es anónimo y no permite saber si alguien contestó dos veces. Misma universidad y, por la difusión, la misma carrera, sin roles distintos (ingeniero, operador, administrador). No hubo operadores reales.
 - El formulario no registra qué tareas hicieron ni cuánto tiempo usaron el sistema, así que no se verificó que siguieran las tareas guiadas de la sección 2.
 - El criterio de que el ingeniero complete una maniobra en ≤ 4 pasos y < 90 s no se midió en esta prueba (hay una prueba automática, TC-913).
 - No se recogieron comentarios libres, por decisión del responsable, para mantener las preguntas cerradas.

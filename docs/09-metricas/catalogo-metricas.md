@@ -105,18 +105,18 @@ Se hizo en el servidor local, con una sola persona en los dos papeles (emitía, 
 
 **Lectura de la ronda 2:** cubre las 5 zonas, pero los 7 minutos de pausa fueron entre alertas, no entre emitir y confirmar, y los tiempos siguen siendo de segundos y la misma persona sigue en los dos papeles. Sigue sin ser concluyente para la meta de 45 minutos: demuestra que el flujo emitir, confirmar y cerrar funciona en todas las zonas y que el sistema no añade demora apreciable, no cuánto tardaría una autoridad real. M-06 se mantiene en «Sin datos» como dato real. Observación: en una prueba aparte contra el servidor real, el mapa de zonas se dibujó con tamaño cero hasta forzar un cambio de tamaño de la ventana; en la ronda las zonas cargaron. Es intermitente y no se corrigió el código.
 
-### 3.3 Piloto de usabilidad SUS (2026-12-29, SC-056 y SC-057)
+### 3.3 Piloto de usabilidad SUS (2026-12-29 y 2026-12-30, SC-056, SC-057 y SC-065)
 
-Cuestionario SUS anónimo (10 preguntas) contestado por 6 estudiantes de 6.º semestre de Ingeniería en TIC de la UTMACH. Datos en `docs/12-usabilidad/`.
+Cuestionario SUS anónimo (10 preguntas) contestado por 11 estudiantes de la UTMACH (9 de 6.º semestre, 1 de 8.º y 1 sin indicar). Datos en `docs/12-usabilidad/`.
 
 | Dato | Valor |
 |---|---|
-| Participantes | 6 (puntajes 65.0, 90.0, 85.0, 62.5, 60.0 y 75.0) |
-| Media / mediana | **72.9** / 70.0 |
-| Intervalo del 95 % | 59.8 a 86.0 |
+| Participantes | 11 (puntajes 65.0, 90.0, 85.0, 62.5, 60.0, 75.0, 100.0, 90.0, 67.5, 90.0 y 95.0) |
+| Media / mediana | **80.0** / 85.0 |
+| Intervalo del 95 % | 70.4 a 89.6 |
 | Criterio RNF-07 | SUS ≥ 70 |
 
-**Lectura (honesta):** la media supera el criterio por poco, la mediana lo iguala y el intervalo incluye valores por debajo de 70, así que no se puede afirmar que el sistema lo cumple. Tres de los seis participantes contradicen su propia respuesta sobre la facilidad de uso; se dejó sin corregir (detalle y cálculo de sensibilidad en `docs/12-usabilidad/protocolo-sus.md`, sección 6). No hubo operadores reales ni se registraron las tareas realizadas.
+**Lectura (honesta):** en la muestra de 11 estudiantes se cumple el criterio (media 80.0; 7 de 11 puntajes de 70 o más) y el intervalo del 95 % excluye 70 por 0.4 puntos, un margen pequeño. Tres de los once participantes contradicen su propia respuesta sobre la facilidad de uso; se dejó sin corregir (detalle y sensibilidad en `docs/12-usabilidad/protocolo-sus.md`, sección 6). No hubo operadores reales ni se registraron las tareas ni el tiempo de la maniobra, así que el resultado vale para esta muestra y no se extrapola.
 ## 4. Decisiones que salen de las métricas
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
@@ -151,7 +151,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 | Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) se midió aparte el 2026-12-27 (`datos/ingesta-20261227.json`): cumple hasta 5 remitentes simultáneos (88 ms) y no cumple con 10 o más (225 ms); la carga real es de menos de 1 petición por segundo |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
-| Usabilidad | SUS (RNF-07), piloto de 6 estudiantes de TIC | **Piloto: 72.9, no concluyente** | La media supera 70 y la mediana la iguala, pero el intervalo del 95 % va de 59.8 a 86.0. Sin operadores reales ni tareas verificadas (sección 3.3) |
+| Usabilidad | SUS (RNF-07), piloto de 11 estudiantes | **Piloto: 80.0, cumple en la muestra** | Media 80.0 y mediana 85.0; el intervalo del 95 % va de 70.4 a 89.6. Sin operadores reales ni tareas verificadas (sección 3.3) |
 | Compatibilidad y portabilidad | Ninguna | **Sin medición** | Hay pruebas e2e en Chromium, Firefox y móvil, pero no una métrica |
 
 **Lectura del perfil.** Las cualidades que dependen del código verificable (corrección, arquitectura, pruebas) están medidas y cumplen. Las que dependen de la operación real (disponibilidad, evacuación, usabilidad) no tienen datos de campo, y las que se midieron con datos simulados de confiabilidad **no cumplen** por motivos de diseño del escenario y de infraestructura. Es una imagen honesta: el producto es sólido donde se puede verificar y tiene riesgos declarados donde no.
