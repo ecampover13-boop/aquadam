@@ -107,16 +107,16 @@ Se hizo en el servidor local, con una sola persona en los dos papeles (emitía, 
 
 ### 3.3 Piloto de usabilidad SUS (2026-12-29, SC-056 y SC-057)
 
-Cuestionario SUS anónimo (10 preguntas) contestado por 5 estudiantes de 6.º semestre de Ingeniería en TIC de la UTMACH. Datos en `docs/12-usabilidad/`.
+Cuestionario SUS anónimo (10 preguntas) contestado por 6 estudiantes de 6.º semestre de Ingeniería en TIC de la UTMACH. Datos en `docs/12-usabilidad/`.
 
 | Dato | Valor |
 |---|---|
-| Participantes | 5 (puntajes 65.0, 90.0, 85.0, 62.5 y 60.0) |
-| Media / mediana | **72.5** / 65.0 |
-| Intervalo del 95 % | 55.2 a 89.8 |
+| Participantes | 6 (puntajes 65.0, 90.0, 85.0, 62.5, 60.0 y 75.0) |
+| Media / mediana | **72.9** / 70.0 |
+| Intervalo del 95 % | 59.8 a 86.0 |
 | Criterio RNF-07 | SUS ≥ 70 |
 
-**Lectura (honesta):** la media supera el criterio por poco, pero la mediana no y el intervalo incluye valores por debajo de 70, así que no se puede afirmar que el sistema lo cumple. Tres de los cinco participantes contradicen su propia respuesta sobre la facilidad de uso; se dejó sin corregir (detalle y cálculo de sensibilidad en `docs/12-usabilidad/protocolo-sus.md`, sección 6). No hubo operadores reales ni se registraron las tareas realizadas.
+**Lectura (honesta):** la media supera el criterio por poco, la mediana lo iguala y el intervalo incluye valores por debajo de 70, así que no se puede afirmar que el sistema lo cumple. Tres de los seis participantes contradicen su propia respuesta sobre la facilidad de uso; se dejó sin corregir (detalle y cálculo de sensibilidad en `docs/12-usabilidad/protocolo-sus.md`, sección 6). No hubo operadores reales ni se registraron las tareas realizadas.
 ## 4. Decisiones que salen de las métricas
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
@@ -151,7 +151,7 @@ Procedimiento: `pnpm metricas:calcular --etiqueta v1.0.0` al crear la línea bas
 | Eficiencia de desempeño | M-15 | **Cumple** (66.8 ms con 200 usuarios) | Medido en el mismo equipo; la ingesta firmada (meta p95 < 200 ms) se midió aparte el 2026-12-27 (`datos/ingesta-20261227.json`): cumple hasta 5 remitentes simultáneos (88 ms) y no cumple con 10 o más (225 ms); la carga real es de menos de 1 petición por segundo |
 | Mantenibilidad | M-08, M-10 | Cumple en las 2 | Arquitectura sin violaciones; cobertura mínima de 91.44 % |
 | Seguridad | Sin métrica automática en este catálogo | **Sin medición cuantitativa** | La evidencia es cualitativa: `docs/02-seguridad/matriz-riesgos.md` y el escaneo de secretos y dependencias del CI |
-| Usabilidad | SUS (RNF-07), piloto de 5 estudiantes de TIC | **Piloto: 72.5, no concluyente** | La media supera 70, pero la mediana es 65 y el intervalo del 95 % va de 55.2 a 89.8. Sin operadores reales ni tareas verificadas (sección 3.3) |
+| Usabilidad | SUS (RNF-07), piloto de 6 estudiantes de TIC | **Piloto: 72.9, no concluyente** | La media supera 70 y la mediana la iguala, pero el intervalo del 95 % va de 59.8 a 86.0. Sin operadores reales ni tareas verificadas (sección 3.3) |
 | Compatibilidad y portabilidad | Ninguna | **Sin medición** | Hay pruebas e2e en Chromium, Firefox y móvil, pero no una métrica |
 
 **Lectura del perfil.** Las cualidades que dependen del código verificable (corrección, arquitectura, pruebas) están medidas y cumplen. Las que dependen de la operación real (disponibilidad, evacuación, usabilidad) no tienen datos de campo, y las que se midieron con datos simulados de confiabilidad **no cumplen** por motivos de diseño del escenario y de infraestructura. Es una imagen honesta: el producto es sólido donde se puede verificar y tiene riesgos declarados donde no.
