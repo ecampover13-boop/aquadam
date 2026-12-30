@@ -1,0 +1,125 @@
+{
+  "resumen": {
+    "metrica": "M-06",
+    "naturaleza": "simulacro (una sola persona en los dos papeles)",
+    "ventanaUtc": {
+      "desde": "2026-12-29T23:50:00",
+      "hasta": "2999-01-01"
+    },
+    "generado": "2026-12-30T01:18:21.886Z",
+    "alertas": 10,
+    "confirmadas": 10,
+    "sinConfirmar": 0,
+    "zonasDistintas": 5,
+    "segundos": {
+      "min": 4.688,
+      "mediana": 6.2204999999999995,
+      "p95": 10.543899999999994,
+      "max": 12.937
+    },
+    "p95Minutos": 0.17573166666666656,
+    "metaMinutos": 45
+  },
+  "alertas": [
+    {
+      "zona": "Santa Rita",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:05:34.617",
+      "confirmada": "2026-12-30T00:05:40.849",
+      "cerrada": "2026-12-30T00:05:44.598",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 6.232
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:12:56.154",
+      "confirmada": "2026-12-30T00:13:01.210",
+      "cerrada": "2026-12-30T00:13:04.165",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 5.056
+    },
+    {
+      "zona": "Puerto Lindo",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:20:06.841",
+      "confirmada": "2026-12-30T00:20:13.557",
+      "cerrada": "2026-12-30T00:20:17.147",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 6.716
+    },
+    {
+      "zona": "La Esperanza",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:27:39.802",
+      "confirmada": "2026-12-30T00:27:47.421",
+      "cerrada": "2026-12-30T00:27:50.500",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 7.619
+    },
+    {
+      "zona": "San Gabriel (ribera)",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:34:13.591",
+      "confirmada": "2026-12-30T00:34:19.739",
+      "cerrada": "2026-12-30T00:34:22.377",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 6.148
+    },
+    {
+      "zona": "Santa Rita",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:42:08.597",
+      "confirmada": "2026-12-30T00:42:15.726",
+      "cerrada": "2026-12-30T00:42:17.031",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 7.129
+    },
+    {
+      "zona": "Barrio El Vado",
+      "estado": "CONFIRMADA",
+      "emitida": "2026-12-30T00:50:40.192",
+      "confirmada": "2026-12-30T00:50:45.495",
+      "cerrada": null,
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 5.303
+    },
+    {
+      "zona": "Puerto Lindo",
+      "estado": "CERRADA",
+      "emitida": "2026-12-30T00:57:56.933",
+      "confirmada": "2026-12-30T00:58:03.142",
+      "cerrada": "2026-12-30T00:58:04.794",
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 6.209
+    },
+    {
+      "zona": "La Esperanza",
+      "estado": "CONFIRMADA",
+      "emitida": "2026-12-30T01:07:29.989",
+      "confirmada": "2026-12-30T01:07:34.677",
+      "cerrada": null,
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 4.688
+    },
+    {
+      "zona": "San Gabriel (ribera)",
+      "estado": "CONFIRMADA",
+      "emitida": "2026-12-30T01:17:45.277",
+      "confirmada": "2026-12-30T01:17:58.214",
+      "cerrada": null,
+      "enviados": 0,
+      "entregados": 0,
+      "segundos": 12.937
+    }
+  ]
+}
