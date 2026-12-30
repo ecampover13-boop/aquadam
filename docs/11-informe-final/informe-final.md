@@ -498,7 +498,7 @@ La regla del curso pide declararlas. Ninguna cambia un dictamen:
 | 3 | Los commits de la matriz del paquete de `v2.1.2` dicen `3cfe08b` (`develop`) | La herramienta lee el `HEAD` de la carpeta de trabajo; el código es el mismo del tag | El tag `babcf0b` |
 | 4 | En GitHub, la ejecución del PR 15 falló en 2 pruebas e2e (TC-912, TC-910) por tiempo de espera y pasó en `main` y en el tag | Prueba inestable en el servidor de integración, sin causa confirmada | Pasan 41 de 41 en la verificación local del 2026-12-30 |
 | 5 | El tag `v2.0.0` se movió una vez (SC-020) | Se corrigió la integración continua después de crearlo | Está registrado; `v2.1.2` no se movió |
-| 6 | La guía de defensa (`guia-defensa.md`) quedó escrita para `v2.0.0` | Se congeló antes de las actualizaciones de este informe | Vale este informe; la guía debe leerse con esa reserva |
+| 6 | La guía de defensa (`guia-defensa.md`) estuvo escrita para `v2.0.0` | Se congeló unos días mientras el informe seguía cambiando | Resuelta el 2026-12-30 (SC-064): la guía ya apunta a `v2.1.2` y a las secciones 18.5 y 18.6 |
 
 ### 18.6 Cumplimiento del documento «Proyecto Final», punto por punto
 
@@ -519,7 +519,7 @@ Contraste con el documento del curso. Escala: **Cumple**, **Cumple con límites*
 | Sección 6 | Incidente de requisito contradictorio | **Cumple** | Sección 15; `docs/05-modelo-formal/incidente-req-c02.md`, sustentado con el modelo |
 | Sección 7 | Cambio de emergencia (cadena completa) | **Cumple con límites** | Sección 15; `docs/08-cambio-emergencia/rfc-001-mfa.md` |
 | Sección 8 | Matriz obligatoria | **Cumple** | `docs/10-matriz/matriz-maestra.md` y `.csv`; 18.5.2 |
-| Sección 9 | 16 entregables | **Cumple con límites** | 18.1; la defensa es oral y su guía (`guia-defensa.md`) está desactualizada respecto de este informe (18.5.4, punto 6) |
+| Sección 9 | 16 entregables | **Cumple** | 18.1; la defensa es oral y su guía (`guia-defensa.md`) está al día con este informe (SC-064) |
 | Sección 10 | Estructura del informe de 18 puntos | **Cumple** | Este documento |
 | Sección 12 | Reglas de validez (métricas con fuente, capturas contextualizadas, reconstruir líneas base) | **Cumple con límites** | Capturas con índice por versión en `docs/evidencias/e2e*/<versión>/indice.jsonl`; versión de cada evidencia en 16.6; las pruebas con base real son posteriores a `v2.0.0` |
 | 14.1 | Web funcional | **Cumple** | `apps/web`; 41 e2e en Chromium, Firefox y móvil emulado |
