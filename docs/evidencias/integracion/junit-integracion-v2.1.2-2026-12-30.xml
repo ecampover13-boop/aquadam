@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="30" failures="0" errors="0" time="16.647">
+  <testsuite name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:22" time="8.924" tests="6">
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real la contraseña está guardada como Argon2id, el token lleva los permisos del rol y el refresh se guarda solo como hash" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real la contraseña está guardada como Argon2id, el token lleva los permisos del rol y el refresh se guarda solo como hash" time="0.095">
+    </testcase>
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1215][RF-10] el refresh es rotativo: sirve una vez y reusar el anterior corta todas las sesiones" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1215][RF-10] el refresh es rotativo: sirve una vez y reusar el anterior corta todas las sesiones" time="0.111">
+    </testcase>
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1216][RN-11] el contador de intentos y el bloqueo viven en la base: 3 fallos bloquean aunque la contraseña luego sea la buena" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1216][RN-11] el contador de intentos y el bloqueo viven en la base: 3 fallos bloquean aunque la contraseña luego sea la buena" time="0.268">
+    </testcase>
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1217][RN-11] el bloqueo vencido se levanta solo y un inicio correcto pone el contador en cero" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1217][RN-11] el bloqueo vencido se levanta solo y un inicio correcto pone el contador en cero" time="0.067">
+    </testcase>
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1218][RNF-01] un correo inexistente responde con el mismo error que una contraseña mala y no deja datos" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1218][RNF-01] un correo inexistente responde con el mismo error que una contraseña mala y no deja datos" time="0.058">
+    </testcase>
+    <testcase classname="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1219][RF-05] una cuenta suspendida no entra aunque la contraseña sea correcta" name="[TC-1214][RF-01] Inicio de sesión con PostgreSQL real [TC-1219][RF-05] una cuenta suspendida no entra aunque la contraseña sea correcta" time="0.063">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:31" time="1.388" tests="4">
+    <testcase classname="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real declarada y guardada, es la vigente del embalse hasta 60 minutos; en el minuto 60 exacto ya venció" name="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real declarada y guardada, es la vigente del embalse hasta 60 minutos; en el minuto 60 exacto ya venció" time="0.015">
+    </testcase>
+    <testcase classname="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1202] levantarla la deja de dar como vigente y no se levanta dos veces" name="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1202] levantarla la deja de dar como vigente y no se levanta dos veces" time="0.025">
+    </testcase>
+    <testcase classname="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1203] dos levantamientos simultáneos sobre la misma versión: uno se guarda y el otro da CONFLICTO_CONCURRENCIA" name="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1203] dos levantamientos simultáneos sobre la misma versión: uno se guarda y el otro da CONFLICTO_CONCURRENCIA" time="0.029">
+    </testcase>
+    <testcase classname="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1204] una maniobra de emergencia se guarda ligada a su emergencia por clave foránea y se lee como emergencia" name="[TC-1201][REQ-C02] emergencia estructural con PostgreSQL real [TC-1204] una maniobra de emergencia se guarda ligada a su emergencia por clave foránea y se lee como emergencia" time="0.095">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:33" time="1.053" tests="4">
+    <testcase classname="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real la zona se lee con su geometría y la alerta emitida se guarda y se reconstruye igual" name="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real la zona se lee con su geometría y la alerta emitida se guarda y se reconstruye igual" time="0.017">
+    </testcase>
+    <testcase classname="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1226] el ciclo EMITIDA, CONFIRMADA y CERRADA se persiste con su versión y su justificación" name="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1226] el ciclo EMITIDA, CONFIRMADA y CERRADA se persiste con su versión y su justificación" time="0.033">
+    </testcase>
+    <testcase classname="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1227] dos escrituras sobre la misma versión: la segunda se rechaza (bloqueo optimista)" name="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1227] dos escrituras sobre la misma versión: la segunda se rechaza (bloqueo optimista)" time="0.016">
+    </testcase>
+    <testcase classname="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1228][RF-13] PostGIS elige a los suscritos por ubicación: dentro de la zona o en el radio, y no a los lejanos ni a los inactivos" name="[TC-1225][RN-10] Alertas de evacuación con PostgreSQL real [TC-1228][RF-13] PostGIS elige a los suscritos por ubicación: dentro de la zona o en el radio, y no a los lejanos ni a los inactivos" time="0.077">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:34" time="1.328" tests="5">
+    <testcase classname="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real el alta guarda el dispositivo y sus canales juntos, con los valores por defecto y los canales ordenados por código" name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real el alta guarda el dispositivo y sus canales juntos, con los valores por defecto y los canales ordenados por código" time="0.026">
+    </testcase>
+    <testcase classname="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1243] un código repetido se rechaza con DISPOSITIVO_DUPLICADO y no deja canales huérfanos (transacción)" name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1243] un código repetido se rechaza con DISPOSITIVO_DUPLICADO y no deja canales huérfanos (transacción)" time="0.077">
+    </testcase>
+    <testcase classname="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1244] se busca por id y por código; uno inexistente da null; el embalse se valida en la base" name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1244] se busca por id y por código; uno inexistente da null; el embalse se valida en la base" time="0.017">
+    </testcase>
+    <testcase classname="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1245] subir la versión de clave, guardar la configuración y registrar la última señal quedan persistidos" name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1245] subir la versión de clave, guardar la configuración y registrar la última señal quedan persistidos" time="0.018">
+    </testcase>
+    <testcase classname="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1246] revocar marca el estado y la fecha, y el listado incluye el dispositivo ordenado" name="[TC-1242][RF-15][RNF-02] Registro de dispositivos con PostgreSQL real [TC-1246] revocar marca el estado y la fecha, y el listado incluye el dispositivo ordenado" time="0.027">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1197][RFC-001] MFA con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:35" time="1.114" tests="4">
+    <testcase classname="[TC-1197][RFC-001] MFA con PostgreSQL real el secreto se guarda cifrado, el factor se activa y otra instancia del servicio lo ve activo" name="[TC-1197][RFC-001] MFA con PostgreSQL real el secreto se guarda cifrado, el factor se activa y otra instancia del servicio lo ve activo" time="0.026">
+    </testcase>
+    <testcase classname="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1198] una operación crítica exige la verificación y la ventana de 10 minutos se aplica desde la base" name="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1198] una operación crítica exige la verificación y la ventana de 10 minutos se aplica desde la base" time="0.011">
+    </testcase>
+    <testcase classname="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1199] un código ya usado no se acepta otra vez: el último paso aceptado queda en la base" name="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1199] un código ya usado no se acepta otra vez: el último paso aceptado queda en la base" time="0.013">
+    </testcase>
+    <testcase classname="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1200] 5 códigos incorrectos bloquean 15 minutos, también con el código correcto, y el bloqueo está en la base" name="[TC-1197][RFC-001] MFA con PostgreSQL real [TC-1200] 5 códigos incorrectos bloquean 15 minutos, también con el código correcto, y el bloqueo está en la base" time="0.031">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:36" time="0.904" tests="5">
+    <testcase classname="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real un lote se inserta y el mismo lote reenviado no duplica nada (restricción única sensor + instante)" name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real un lote se inserta y el mismo lote reenviado no duplica nada (restricción única sensor + instante)" time="0.017">
+    </testcase>
+    <testcase classname="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1221] la serie cruda sale ordenada, acotada por el rango pedido y con los valores guardados" name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1221] la serie cruda sale ordenada, acotada por el rango pedido y con los valores guardados" time="0.003">
+    </testcase>
+    <testcase classname="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1222] la serie de 5 minutos se agrega en la base, promedia y marca el intervalo sospechoso; las descartadas no cuentan" name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1222] la serie de 5 minutos se agrega en la base, promedia y marca el intervalo sospechoso; las descartadas no cuentan" time="0.01">
+    </testcase>
+    <testcase classname="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1223] «últimas» devuelve solo lo posterior al instante pedido y de los sensores indicados" name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1223] «últimas» devuelve solo lo posterior al instante pedido y de los sensores indicados" time="0.003">
+    </testcase>
+    <testcase classname="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1224] el heartbeat y el cambio de estado del sensor quedan en la base y los ve otra instancia" name="[TC-1220][RF-02] Lecturas hidrológicas con PostgreSQL real [TC-1224] el heartbeat y el cambio de estado del sensor quedan en la base y los ve otra instancia" time="0.011">
+    </testcase>
+  </testsuite>
+  <testsuite name="[TC-1193][RN-03][R-10] una maniobra activa por compuerta, con PostgreSQL real" errors="0" failures="0" skipped="0" timestamp="2026-12-30T06:21:37" time="0.848" tests="2">
+    <testcase classname="[TC-1193][RN-03][R-10] una maniobra activa por compuerta, con PostgreSQL real dos solicitudes simultáneas sobre la misma compuerta: una se acepta y la otra se rechaza con MANIOBRA_ACTIVA_EXISTENTE" name="[TC-1193][RN-03][R-10] una maniobra activa por compuerta, con PostgreSQL real dos solicitudes simultáneas sobre la misma compuerta: una se acepta y la otra se rechaza con MANIOBRA_ACTIVA_EXISTENTE" time="0.094">
+    </testcase>
+    <testcase classname="[TC-1193][RN-03][R-10] una maniobra activa por compuerta, con PostgreSQL real [TC-1194][RN-03] una maniobra terminada o cancelada no ocupa la compuerta" name="[TC-1193][RN-03][R-10] una maniobra activa por compuerta, con PostgreSQL real [TC-1194][RN-03] una maniobra terminada o cancelada no ocupa la compuerta" time="0.012">
+    </testcase>
+  </testsuite>
+</testsuites>
