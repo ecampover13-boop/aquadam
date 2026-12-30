@@ -25,7 +25,7 @@ Cómo reconstruir el estado exacto de cada línea base: `git checkout v1.0.0`, `
 AquaDam Control permite a dos ingenieros abrir o cerrar compuertas de una represa con simulación previa, límites de seguridad y alerta de evacuación aguas abajo. Es un sistema de misión crítica: un error de maniobra puede inundar a personas.
 
 **Qué se demuestra con evidencia**
-- De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
+- De los 10 requisitos críticos del catálogo (marcados con ★), **5 tienen la cadena completa** (riesgo, especificación, modelo, prueba y métrica): RF-06, RN-02, RN-05, RN-06 y RN-14. **RN-03 la tiene parcial**: su parte de base de datos no tenía prueba en `v2.0.0` y se agregó después (TC-1193, sección 14.2). Los otros 4 (RF-01, RF-02, RF-10 y RN-08) tienen pruebas, pero no especificación formal ni modelo. La sección 18.5 da, por cada uno de los 10, la ruta, la versión y la huella de su evidencia, y la 18.6 contrasta el informe con cada punto del documento del curso. «Cadena completa» significa que todas las columnas tienen contenido, no que todas las métricas cumplan.
 - El modelo formal (TLA+ con TLC, hasta 24 475 156 estados) verifica RN-02, RN-03, RN-05, RN-06, RN-14 y REQ-C01, que son las reglas formalizadas en la especificación. Además comprueba RN-04 y RN-13, que la especificación no formalizó. RF-06 se verifica por sus reglas hijas. El modelo no cubre la base de datos ni la concurrencia real.
 - Certificación estadística: 100 000 corridas del dominio, 0 fallos, confiabilidad por corrida de al menos 0.99997 con 95 % de confianza. **Vale para el dominio de `v1.0.0` bajo un modelo de uso supuesto, no para el sistema completo**: no incluye base de datos, red, actuador ni MFA. Una segunda campaña de igual tamaño con las emergencias de REQ-C02 también dio 0 fallos (sección 7).
 - Verificación completa del 2026-12-30 sobre `develop` (código igual al de `v2.1.2`): `pnpm verificar` con 14 de 14 comprobaciones en verde, entre ellas 189 pruebas de dominio y aplicación (cobertura 93.76 % de líneas y 91.78 % de ramas), 41 e2e web, 4 e2e móvil, arquitectura sin violaciones y matriz sin huecos sin declarar. Conteo por conjunto, ejecutado el 2026-12-27 en `develop`: 189 de dominio y aplicación, 87 de herramientas, 11 del simulador, 29 de web y 15 de móvil, es decir 331 unitarias aprobadas y 0 fallidas, más 30 de integración con PostgreSQL real (repetidas el 2026-12-30 con el código de `v2.1.2`: 7 suites, 30 de 30, `docs/evidencias/integracion/`). El 2026-12-27 pasaron además 41 pruebas e2e web (6 de accesibilidad), 5 e2e web contra la API real y, en la verificación completa de RFC-001, 4 e2e móvil. Los ejecutores solo informan «pasan» y «fallan»; no informan omitidas. Los «361 identificadores TC» del repositorio son nombres de casos y no equivalen a 321 pruebas aprobadas (sección 14.3).
@@ -232,6 +232,8 @@ Catálogo de 15 métricas con fórmula, unidad, fuente, umbral, naturaleza del d
 
 ### 14.1 Los 10 críticos y qué tiene cada uno
 
+La evidencia concreta de cada fila (archivos, huellas SHA-256, comandos para repetirla) está en la sección 18.5.
+
 Pruebas = identificadores TC distintos asignados a la fila en la matriz. M = métrica asociada del catálogo. «Completa» quiere decir que todas las columnas tienen contenido.
 
 | Requisito crítico | Riesgo | Especificación | Modelo | Pruebas (ejemplos) | Métricas | Estado |
@@ -424,3 +426,128 @@ Los cambios SC-022 a SC-037 forman parte de la línea base `v2.1.0` (commit `3b0
 ### 18.4 Documentos de apoyo
 
 `docs/GUIA-ENTREGA.md` (qué se entrega y cómo se verifica), `docs/00-arquitectura/modelo-datos.md` (diagrama entidad-relación), `docs/12-usabilidad/` (protocolo, respuestas y resultados del SUS), `docs/evidencias/` (integración, disponibilidad, APK, accesibilidad, e2e), `docs/auditoria-cumplimiento-proyecto-final.md` (contraste inicial con el curso; su veredicto es de antes de LB-1 y está superado por este informe), `docs/evaluacion-iso25010.md`, `docs/GUIA-INSTALACION.md`, `docs/CONTEXTO.md`.
+
+### 18.5 Evidencia crítica y trazabilidad
+
+Esta sección reúne la evidencia mínima que sostiene el dictamen, con la ruta, la versión y la huella SHA-256 de cada archivo, para que cada afirmación se pueda comprobar sin creer en el informe. Las tablas 18.5.2 y 18.5.3 se generaron del repositorio (matriz maestra y huellas calculadas con `sha256sum`), no se escribieron a mano.
+
+#### 18.5.1 Versión entregada y cómo reconstruirla
+
+| Dato | Valor | Cómo comprobarlo |
+|---|---|---|
+| Tag | `v2.1.2` | `git tag -l v2.1.2` |
+| Commit | `babcf0ba3244cb8c1f2df64910ed8a40519a38b7` | `git rev-list -n1 v2.1.2` |
+| Fecha | 2026-12-28T15:34:07-05:00 | `git log -1 --format=%ci v2.1.2` |
+| Huella global del manifiesto | `6ca8e6b2bdfc8fc9b8154dc166b058c796379190a27e640ef75f0cd8a79778be` | `pnpm scm:manifiesto v2.1.2` (huella de 43 elementos de configuración; archivo `docs/07-scm/lineas-base/v2.1.2.manifiesto.json`) |
+| Cambios respecto de `v2.0.0` | 33 de 43 elementos modificados, 10 sin cambios, 0 nuevos, 0 eliminados | `pnpm scm:comparar v2.0.0 v2.1.2` |
+| Código posterior al tag | Ninguno | `git diff v2.1.2 HEAD -- apps packages tests scripts` sin salida |
+| Verificación completa | 14 de 14 en verde, 2026-12-30 | `pnpm verificar` |
+
+#### 18.5.2 Los 10 requisitos críticos, uno por uno
+
+Leer así: dada una fila, el riesgo, la especificación, el modelo, las pruebas y la métrica se encuentran con los comandos de la última columna. «Evidencia principal» omite capturas y archivos genéricos; la lista completa está en `docs/10-matriz/matriz-maestra.md`.
+
+| Requisito | Riesgos | Especificación | Modelo | Pruebas (n y ejemplos) | Configuración | Primer tag | Evidencia principal | Comprobar |
+|---|---|---|---|---|---|---|---|---|
+| **RF-01** Autenticación | R-04 R-05 R-18 | No formalizado (declarado) | No formalizado (declarado) | 21 (TC-310, TC-311, TC-313, TC-305) | CI-COD-02, CI-COD-06, CI-COD-07, CI-REQ-01… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `08-cambio-emergencia/rfc-001-mfa.md` | `git grep -n "TC-310" -- apps packages tests` |
+| **RF-02** Autorización | R-06 R-18 | No formalizado (declarado) | No formalizado (declarado) | 12 (TC-1013, TC-1023, TC-1155, TC-116) | CI-COD-07, CI-REQ-01, CI-TST-02, CI-TST-03… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `08-cambio-emergencia/rfc-001-mfa.md` | `git grep -n "TC-1013" -- apps packages tests` |
+| **RF-06** Maniobra de compuertas | R-01 R-02 R-03 R-19(vía hijos) R-10(vía hijos) | por sus reglas hijas | P-04, P-05, P-09 | 145 (TC-100, TC-115, TC-1256, TC-122) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `06-cleanroom/expediente-cleanroom.md`, `08-cambio-emergencia/rfc-001-mfa.md` | `git grep -n "TC-100" -- apps packages tests` |
+| **RF-10** Auditoría | R-07 | No formalizado (declarado) | No formalizado (declarado) | 12 (TC-200, TC-201, TC-202, TC-203) | CI-COD-02, CI-COD-07, CI-REQ-01, CI-TST-02… | `v0.1.0` | `00-arquitectura/modelo-datos.md`, `02-seguridad/matriz-riesgos.md` | `git grep -n "TC-200" -- apps packages tests` |
+| **RN-02** Límite de 40 % sin evacuación | R-01 R-19 | OP-1, OP-3, OP-4, INV-01, INV-02, INV-03, INV-05, INV-06 | P-01, mutante | 32 (TC-1158, TC-1159, TC-1162, TC-1163) | CI-COD-01, CI-COD-03, CI-COD-07, CI-ESP-01… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `05-modelo-formal/incidente-req-c02.md`, `05-modelo-formal/resultados/resumen.json` | `git grep -n "TC-1158" -- apps packages tests` |
+| **RN-03** Una maniobra activa por compuerta | R-10 | OP-1, INV-02 | P-03 | 4 (TC-114, TC-054, TC-1193, TC-1194) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02… | `v0.1.0` | `00-arquitectura/modelo-datos.md`, `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `05-modelo-formal/incidente-req-c02.md` | `git grep -n "TC-114" -- apps packages tests` |
+| **RN-05** Simulación vigente | R-02 | OP-3, INV-05 | mutante | 8 (TC-1161, TC-1151, TC-021, TC-022) | CI-COD-01, CI-COD-03, CI-ESP-01, CI-MOD-01… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `05-modelo-formal/incidente-req-c02.md`, `05-modelo-formal/resultados/resumen.json` | `git grep -n "TC-1161" -- apps packages tests` |
+| **RN-06** Segregación de funciones | R-02 | OP-3, OP-8, INV-04 | P-02, mutante | 10 (TC-1160, TC-113, TC-117, TC-1188) | CI-COD-01, CI-COD-07, CI-ESP-01, CI-MOD-01… | `v0.1.0` | `00-arquitectura/modelo-datos.md`, `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `05-modelo-formal/incidente-req-c02.md` | `git grep -n "TC-1160" -- apps packages tests` |
+| **RN-08** Cada transición se audita | R-07 | No formalizado (declarado) | No formalizado (declarado) | 5 (TC-1154, TC-1158, TC-100, TC-1209) | CI-COD-01, CI-COD-02, CI-REQ-01, CI-TST-05… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `04-especificacion/especificacion-formal.md` | `git grep -n "TC-1154" -- apps packages tests` |
+| **RN-14** Recuperación ante fallo del actuador | R-03 | OP-5, OP-6, OP-7, INV-03, INV-06, INV-07 | P-06, P-08 | 5 (TC-120, TC-121, TC-032, TC-033) | CI-COD-01, CI-ESP-01, CI-MOD-01, CI-MOD-02… | `v0.1.0` | `02-seguridad/matriz-riesgos.md`, `03-confiabilidad/informe-confiabilidad.md`, `04-especificacion/especificacion-formal.md`, `05-modelo-formal/expediente-verificacion.md`, `05-modelo-formal/incidente-req-c02.md` | `git grep -n "TC-120" -- apps packages tests` |
+
+Los 12 huecos declarados de la matriz son las columnas de especificación, modelo y métrica de RF-01, RF-02, RF-10 y RN-08, que no se formalizaron; `pnpm matriz:maestra:verificar` confirma 0 huecos sin declarar y 0 contradicciones.
+
+#### 18.5.3 Evidencia de las afirmaciones críticas, con huella
+
+| Afirmación | Versión o fecha | Archivo | SHA-256 | Repetir |
+|---|---|---|---|---|
+| 189 pruebas de dominio y aplicación, 0 fallos | `v2.1.2` | `evidencias/v2.1.2/junit-dominio.xml` | `950f23a0eed5da8bb5a24381e2f5b51da75d5c91bc400592acb161b4472956c4` | `pnpm test:domain:breve` |
+| 41 e2e web (Chromium, Firefox, móvil) y 6 de accesibilidad, 0 fallos | `v2.1.2` | `evidencias/v2.1.2/junit-e2e-web.xml` | `7f3baf0ade5cc6e369e0d33fdd51fdf1a79e2754e991c5dafd4bea2a45f3a5da` | `E2E_VERSION=v2.1.2 pnpm test:e2e` |
+| 4 e2e de la app móvil (Pixel 7), 0 fallos | `v2.1.2` | `evidencias/v2.1.2/junit-e2e-movil.xml` | `ffe5734e03af1b821df4bd60770a4a9fddbaf75816755f6f67e839c8628b3f2a` | `E2E_VERSION=v2.1.2 pnpm test:e2e:movil` |
+| 30 pruebas de integración con PostgreSQL real, 0 fallos | código de `v2.1.2`, 2026-12-30 | `evidencias/integracion/junit-integracion-v2.1.2-2026-12-30.xml` | `ca4021d1e68aae17a35311cb7403fd9e9a26293bdcf4d474c1e722cf10aba572` | `infra/compose.test.yml` y la guía de `docs/evidencias/integracion/README.md` |
+| Arquitectura hexagonal: 4 de 4 árboles sin violaciones (M-08) | `v2.1.2` | `evidencias/v2.1.2/arch-check.txt` | `b1b700d00684de25b2f87059132da834fe2f502c6b6079fad272298b67863a2a` | `pnpm arch:check` |
+| Modelo formal: invariantes de seguridad, vivacidad y mutantes con TLC (M-13) | `v1.0.0` | `05-modelo-formal/resultados/resumen.json` | `204f26d893010fae34c4dcec82f828eeab7dec8e54ec96a862a75bef97645118` | `pnpm modelo:verificar` |
+| Modelo formal con emergencias de REQ-C02 (contradicción y regla revisada) | `develop` posterior a `v2.0.0` | `05-modelo-formal/resultados/resumen-c02.json` | `8ba97b2a23c785abf6f7679e40b489607ae130154abc165e05b9696c1c252e7e` | `pnpm modelo:verificar` con `--c02` |
+| Cleanroom: 100 000 corridas, 0 fallos (M-12) | `v1.0.0` | `06-cleanroom/datos/certificacion.json` | `79a83514ec725a02c8656e7f189a974d19fd304f69a194e8027591775103c9d0` | `pnpm cleanroom:certificar` |
+| Cleanroom con emergencias: 0 fallos en 1 287 803 operaciones | `develop` posterior a `v2.0.0` | `06-cleanroom/datos/certificacion-c02.json` | `2149c85bde92389b83365583dd4c26abea6e93105b246056d2147050d841549c` | `pnpm cleanroom:certificar` |
+| Confiabilidad simulada de 720 h (M-02 a M-05) | semilla 20261206 | `03-confiabilidad/datos/resultados-720h-semilla20261206.json` | `c56ade99c3b533d9020a8ce81e922398302f6ad6a0a5b215a4d10d42df72c706` | `pnpm confiabilidad:campana` |
+| 30 réplicas de M-02 a M-04 (M-02 inconcluso, M-03 y M-04 no cumplen) | semillas distintas, 2026-12-29 | `03-confiabilidad/datos/replicas-30-m02-m03-m04.json` | `6fd9c2d932b7673d890ffa0503af49b4e8113992d8ffa5885acd3e929e5a04a4` | `node docs/03-confiabilidad/datos/replicas-30-m02-m03-m04.mjs` |
+| Piloto SUS: 6 respuestas, media 72.9, IC 95 % 59.8 a 86.0 | 2026-12-29 | `12-usabilidad/respuestas-sus.csv` | `1fe3f30e961672bc9a6daef1a552bd13af86ca97a5185f0357fabfcb3a94a19d` | `node scripts/sus.mjs docs/12-usabilidad/respuestas-sus.csv` |
+| Simulacro de M-06, ronda 2: P95 de 0.176 min (no concluyente) | 2026-12-29 | `09-metricas/resultados/m06-simulacro-ronda2-2026-12-29.json` | `278050cc1ab7949e4cc755b0a469793e49b75e662da77086ef1a1a228667b1be` | `node docs/09-metricas/datos/m06-simulacro.mjs` |
+| Disponibilidad local parcial: 100.000 % en 22.5 h, 2 697 muestras | 2026-12-29 y 2026-12-30 | `evidencias/disponibilidad/disponibilidad-local-2026-12-29-a-30.jsonl` | `b6883a094e21e4db983bb6fe22b8c6d39feb67eee645103effc2642c143e28cc` | `node infra/monitor/disponibilidad.mjs --resumen --archivo <archivo>` |
+| Matriz maestra de 10 columnas (45 requisitos) | generada de `develop` | `10-matriz/matriz-maestra.csv` | `5146a95e8fa540a70427ce93206818760926b38f13298d2b7da1c4c071cd66e3` | `pnpm matriz:maestra:verificar` |
+| Manifiesto de la línea base entregada | `v2.1.2` | `07-scm/lineas-base/v2.1.2.manifiesto.json` | `67f8a168b74e001da2938e155c81cab840a19f17282644b3c0d93853062628f4` | `pnpm scm:manifiesto v2.1.2` |
+| APK de liberación 2.1.0 firmado (`ec.aquadam.control`, versionCode 3, minSdk 29) | `v2.1.0` | `evidencias/apk/v2.1.0/app-release.apk.sha256` | `d19ac54f82e80a889e21c2ad4017086a7d3097bb7d280ceb49ce08447278c916` (huella del APK, no del archivo de texto) | `sha256sum app-release.apk` en la carpeta de la liberación |
+
+El APK no está en el repositorio; se registra su huella para que quien lo reciba pueda comprobar que es el mismo. Los archivos de esta tabla no se editan: si se regeneran, cambia su huella y esta tabla debe volver a calcularse.
+
+#### 18.5.4 Inconsistencias conocidas entre artefactos
+
+La regla del curso pide declararlas. Ninguna cambia un dictamen:
+
+| N.º | Inconsistencia | Por qué existe | Qué vale |
+|---|---|---|---|
+| 1 | La matriz maestra muestra «M-14 = No cumple» en RF-06 y RN-05 | Lee los resultados de `metricas-pre-lb1.json` (medición de LB-1), anteriores a la corrección de H-05 | Vale `metricas-post-h05.json`: M-14 = 0, cumple (SC-045) |
+| 2 | El paquete de `v2.1.2` cuenta 44 requisitos en su matriz de trazabilidad por pruebas, y la matriz maestra cuenta 45 | El catálogo tiene 42 requisitos más REQ-C01 y REQ-C02, que suman 44; la matriz maestra agrega RFC-001 como fila 45 | 45 filas en la matriz maestra |
+| 3 | Los commits de la matriz del paquete de `v2.1.2` dicen `3cfe08b` (`develop`) | La herramienta lee el `HEAD` de la carpeta de trabajo; el código es el mismo del tag | El tag `babcf0b` |
+| 4 | En GitHub, la ejecución del PR 15 falló en 2 pruebas e2e (TC-912, TC-910) por tiempo de espera y pasó en `main` y en el tag | Prueba inestable en el servidor de integración, sin causa confirmada | Pasan 41 de 41 en la verificación local del 2026-12-30 |
+| 5 | El tag `v2.0.0` se movió una vez (SC-020) | Se corrigió la integración continua después de crearlo | Está registrado; `v2.1.2` no se movió |
+| 6 | La guía de defensa (`guia-defensa.md`) quedó escrita para `v2.0.0` | Se congeló antes de las actualizaciones de este informe | Vale este informe; la guía debe leerse con esa reserva |
+
+### 18.6 Cumplimiento del documento «Proyecto Final», punto por punto
+
+Contraste con el documento del curso. Escala: **Cumple**, **Cumple con límites** (hay evidencia y una limitación declarada), **Parcial** (falta una parte exigida) y **No cumple**. «Dónde» indica el artefacto o la sección de este informe que lo sostiene.
+
+| Punto del curso | Exigencia | Estado | Dónde y límite |
+|---|---|---|---|
+| Fase 1 | Matrices Activo-Amenaza-Riesgo-Control y Etapa-Riesgo-Práctica | **Cumple** | Sección 5; `docs/02-seguridad/matriz-riesgos.md` (11 activos, 20 riesgos, 3 con control parcial) |
+| Fase 2 | MTTF, MTTR, MTBF, disponibilidad y diagnóstico | **Cumple con límites** | Sección 6; datos simulados; M-02 inconcluso, M-03 y M-04 no cumplen |
+| Fase 3 | Cleanroom del módulo crítico y comparación | **Cumple con límites** | Sección 7; certifica el dominio con un modelo de uso supuesto, sin la MFA |
+| Fase 4 | Al menos tres requisitos críticos formalizados | **Cumple** | Sección 8; 6 críticos y REQ-C01 (7 requisitos); RF-01, RF-02, RF-10 y RN-08 sin formalizar, declarado |
+| Fase 5 | Modelo formal, verificación y contraejemplos | **Cumple con límites** | Sección 9; verificación acotada; contraejemplos L-1, H-04 y sin vigilante documentados |
+| Fase 6 | Plan de GC, inventario de CI y líneas base | **Cumple** | Sección 10; 43 elementos, manifiestos de 5 líneas base (18.5.1) |
+| Fase 7 | Repositorio, ramas, tags, conflicto controlado, historial | **Cumple con límites** | Sección 11; el conflicto es un escenario ilustrativo reproducible, no historia real |
+| Fase 8 | Cambio de emergencia con nueva línea base | **Cumple con límites** | Sección 15; RFC-001 (MFA), `v2.0.0`; no se demostró que la MFA no degrade la disponibilidad porque M-01 no tiene 30 días |
+| Fase 9 | Catálogo de métricas con fórmula, unidad, fuente, umbral e interpretación | **Cumple** | Sección 13; 15 métricas, 10 cumplen, 3 no cumplen y 2 sin dato real |
+| Fase 10 | Matriz de 10 columnas y dictamen | **Cumple** | Sección 14 y 16; 45 filas, 12 huecos declarados, 0 contradicciones |
+| Sección 6 | Incidente de requisito contradictorio | **Cumple** | Sección 15; `docs/05-modelo-formal/incidente-req-c02.md`, sustentado con el modelo |
+| Sección 7 | Cambio de emergencia (cadena completa) | **Cumple con límites** | Sección 15; `docs/08-cambio-emergencia/rfc-001-mfa.md` |
+| Sección 8 | Matriz obligatoria | **Cumple** | `docs/10-matriz/matriz-maestra.md` y `.csv`; 18.5.2 |
+| Sección 9 | 16 entregables | **Cumple con límites** | 18.1; la defensa es oral y su guía (`guia-defensa.md`) está desactualizada respecto de este informe (18.5.4, punto 6) |
+| Sección 10 | Estructura del informe de 18 puntos | **Cumple** | Este documento |
+| Sección 12 | Reglas de validez (métricas con fuente, capturas contextualizadas, reconstruir líneas base) | **Cumple con límites** | Capturas con índice por versión en `docs/evidencias/e2e*/<versión>/indice.jsonl`; versión de cada evidencia en 16.6; las pruebas con base real son posteriores a `v2.0.0` |
+| 14.1 | Web funcional | **Cumple** | `apps/web`; 41 e2e en Chromium, Firefox y móvil emulado |
+| 14.1 | Móvil funcional y datos compartidos con la web | **Cumple con límites** | APK 2.1.0 firmado; maniobra pedida en el teléfono y ejecutada desde la web (2026-12-26); un teléfono físico y tres emuladores |
+| 14.1 | Arquitectura documentada, base de datos, repositorio | **Cumple** | `docs/00-arquitectura/arquitectura.md`, `modelo-datos.md`, repositorio Git |
+| 14.2 | RF-01 a RF-12 | **Cumple** | `docs/01-requisitos/catalogo-requisitos.md`; pruebas por requisito en la matriz maestra |
+| 14.2 | RF-13 Notificaciones | **Parcial** | Las alertas se publican y se ven en la consola; el push a ciudadanos (FCM) y el aviso fuera del tablero no existen (16.5) |
+| 14.2 | RF-14 Integración | **Cumple** | Pronóstico Open-Meteo con tiempo límite, circuito abierto y caché; TC-1030 a TC-1033 y otras (riesgo R-17) |
+| 14.3 | RNF-01, RNF-02, RNF-03, RNF-10, RNF-11, RNF-12 | **Cumple** | Secciones 5, 6 y 14; recuperación M-09 de 2.795 s y vigilante RN-14 |
+| 14.3 | RNF-04 Disponibilidad | **No cumple** (medición parcial) | Objetivo de 99.5 % definido; medición de 22.5 h al 100 %, sin los 30 días (`docs/evidencias/disponibilidad/`) |
+| 14.3 | RNF-05 Confiabilidad | **Cumple con límites** | Datos simulados (sección 6) |
+| 14.3 | RNF-06 Rendimiento | **Cumple con límites** | Semáforo público p95 de 66.8 ms con caché; la API sola de 363 a 543 ms a 200 usuarios; ingesta firmada solo hasta 5 remitentes (16.3) |
+| 14.3 | RNF-07 Usabilidad | **Parcial** | Piloto SUS de 6 personas con media 72.9, no concluyente; no se cronometró la maniobra de 4 pasos |
+| 14.3 | RNF-08 Compatibilidad web | **Cumple** | Chromium y Firefox, de 360 a 1920 px; accesibilidad axe sin violaciones |
+| 14.3 | RNF-09 Compatibilidad móvil | **Cumple con límites** | Android 16 físico y emuladores Android 14, Android 10 (con WebView 113) y API 37; sin más marcas físicas |
+| 14.3 | RNF-13 Evidencia vinculada a la versión | **Cumple con límites** | 16.6 y 18.5; parte de la evidencia formal es de `v1.0.0` y `v2.0.0` y se declara |
+| 14.4 | Arquitectura, capas, API, modelo de datos con restricciones | **Cumple** | `arquitectura.md`, `modelo-datos.md`, `pnpm arch:check` |
+| 14.4 | Secretos fuera del repositorio, logging, ambientes, instalación reproducible, versión identificable | **Cumple con límites** | `.env` fuera del repositorio con revisión de secretos (SC-032); clave de demostración pública a propósito (R-14); `docs/GUIA-INSTALACION.md`; tag `v2.1.2` |
+| 14.5 | Autenticación, autorización y servicios documentados en el móvil | **Cumple** | Misma API y mismos permisos que la web; `docs/10-movil/` |
+| 14.5 | Dos procesos funcionales relevantes | **Cumple con límites** | La app monta la consola completa (maniobra, alertas, semáforo); 4 e2e móvil y la prueba en teléfono real |
+| 14.5 | Errores de conectividad y respuestas inválidas | **Cumple con límites** | Cola sin conexión y manejo de falta de red con pruebas unitarias (TC-960 a TC-967); sin prueba en teléfono con la red cortada |
+| 14.5 | Capacidades móviles justificadas | **Parcial** | Justificadas en `docs/10-movil/plan-app-movil.md`; GPS, cámara y push existen como puertos con adaptadores simulados, sin adaptador nativo |
+| 14.5 | Pruebas en dispositivos declarados | **Cumple con límites** | `docs/evidencias/apk/v2.1.0/` y `docs/10-movil/prueba-telefono-real.md` |
+| 14.6 | Seguridad exigible | **Cumple con límites** | Argon2id, autorización en el servidor, validación con Zod, JWT de 15 min, auditoría; ZAP pasivo y activo; sin prueba de penetración manual; riesgos residuales en 16.4 |
+| 15.7 | Pruebas unitarias, de integración, de sistema, de aceptación, de seguridad, de carga, de recuperación, de regresión, web y móvil | **Cumple con límites** | 14.3 y 16.3; integración sin reportes ni la API HTTP completa; carga con generador y servidor en el mismo equipo |
+| 14.8 | Git, ramas, commits, tags, CI, línea base antes y después del cambio, solicitudes de cambio | **Cumple** | Secciones 10 a 12; `v1.0.0` antes y `v2.0.0` después del cambio; 61 solicitudes |
+| 14.9 | Catálogo, criterios de aceptación, arquitectura, riesgos, especificación, modelo, métricas, pruebas, matriz | **Cumple** | 18.1 |
+| 14.9 | Manual técnico de instalación y ejecución | **Cumple** | `docs/GUIA-INSTALACION.md` y `docs/GUIA-ENTREGA.md` |
+| 14.9 | **Guía breve de uso** | **No cumple todavía** | No está escrita: el responsable pidió esperar su orden; es el único documento exigido que falta |
+| 14.9 | Limitaciones, incumplimientos y riesgos residuales | **Cumple** | Secciones 2, 16.2, 16.3 y 16.4 |
+
+**Lectura:** no hay un entregable de fondo sin producir salvo la guía breve de uso. Los incumplimientos de la tabla (RNF-04, RF-13 y RNF-07 en parte, capacidades móviles nativas) dependen de la operación real (nube, personas, equipos) y se declaran con su evidencia parcial; el curso exige declararlos, no ocultarlos. Los puntos «con límites» tienen su límite en la sección indicada.
