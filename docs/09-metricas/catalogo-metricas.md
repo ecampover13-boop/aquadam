@@ -94,16 +94,16 @@ Se hizo en el servidor local, con una sola persona en los dos papeles (emitía, 
 **Lectura (honesta):** el número queda muy por debajo de la meta, pero **no es concluyente**. Las confirmaciones tardaron segundos porque una sola persona hizo los dos papeles y confirmó sin una pausa de verificación; el simulacro mide la rapidez del sistema y de los clics, no el tiempo que tardaría una autoridad local en confirmar una evacuación, que es lo que la métrica quiere responder. No se descartó ni se repitió ningún intento. Por eso la tabla de resultados sigue en «Sin datos» para M-06: no hay alertas reales, y este simulacro no permite decir que el protocolo cumple 45 minutos. Para un dato útil haría falta otra persona como autoridad y pausas reales de verificación.
 
 
-**Ronda 2 (2026-12-29, SC-055).** Se repitió el simulacro siguiendo el protocolo (2 alertas por zona, todas las zonas, todas cerradas). Cuenta lo emitido después de las 23:50 UTC; datos en `docs/09-metricas/resultados/m06-simulacro-ronda2-2026-12-29.json`, generados con `m06-simulacro.mjs --desde 2026-12-29T23:50:00`. La ronda 1 no se modificó.
+**Ronda 2 (2026-12-29, SC-055).** Se repitió el simulacro siguiendo el protocolo (2 alertas por zona en las 5 zonas, con unos 7 minutos entre una alerta y la siguiente). Cuenta lo emitido después de las 23:50 UTC; datos en `docs/09-metricas/resultados/m06-simulacro-ronda2-2026-12-29.json`, generados con `m06-simulacro.mjs --desde 2026-12-29T23:50:00`. La ronda 1 no se modificó.
 
 | Dato | Ronda 2 |
 |---|---|
-| Alertas emitidas / confirmadas / sin confirmar | 10 / 10 / 0 |
+| Alertas emitidas / confirmadas / sin confirmar | 10 / 10 / 0 (3 quedaron en «Evacuación confirmada» sin cerrar: Barrio El Vado 19:50, La Esperanza 20:07 y San Gabriel 20:17, hora local) |
 | Zonas distintas | 5 de 5 |
 | Tiempo emisión → confirmación | mínimo 4.7 s, mediana 6.2 s, **percentil 95 = 10.5 s (0.18 min)**, máximo 12.9 s |
 | Meta | ≤ 45 min |
 
-**Lectura de la ronda 2:** cubre las 5 zonas y no deja alertas abiertas, pero los tiempos siguen siendo de segundos y la misma persona sigue en los dos papeles. Sigue sin ser concluyente para la meta de 45 minutos: demuestra que el flujo emitir, confirmar y cerrar funciona en todas las zonas y que el sistema no añade demora apreciable, no cuánto tardaría una autoridad real. M-06 se mantiene en «Sin datos» como dato real. Defecto observado durante la ronda: en el servidor real el mapa de zonas se dibujaba con tamaño cero y había que forzar un cambio de tamaño de la ventana para elegir zona (se reproduce en `v2.1.2`; no se corrigió el código).
+**Lectura de la ronda 2:** cubre las 5 zonas, pero los 7 minutos de pausa fueron entre alertas, no entre emitir y confirmar, y los tiempos siguen siendo de segundos y la misma persona sigue en los dos papeles. Sigue sin ser concluyente para la meta de 45 minutos: demuestra que el flujo emitir, confirmar y cerrar funciona en todas las zonas y que el sistema no añade demora apreciable, no cuánto tardaría una autoridad real. M-06 se mantiene en «Sin datos» como dato real. Observación: en una prueba aparte contra el servidor real, el mapa de zonas se dibujó con tamaño cero hasta forzar un cambio de tamaño de la ventana; en la ronda las zonas cargaron. Es intermitente y no se corrigió el código.
 ## 4. Decisiones que salen de las métricas
 
 | Métrica | Decisión que habilita | Quién decide | Estado |
