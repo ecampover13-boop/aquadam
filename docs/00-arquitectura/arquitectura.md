@@ -1,6 +1,6 @@
 # Arquitectura — AquaDam Control
 
-Elemento de configuración: **CI-ARQ-01**
+Elemento de configuración: **CI-ARQ-01** · Modelo de datos (diagrama entidad-relación y restricciones de integridad): [`modelo-datos.md`](modelo-datos.md)
 
 ## 1. Vista de contenedores
 
