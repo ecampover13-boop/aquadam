@@ -406,6 +406,7 @@ Los de la sección 5 de este informe y la sección 6 de `docs/02-seguridad/matri
 | 14 | Matriz maestra de trazabilidad y evidencias | `docs/10-matriz/matriz-maestra.md` y `.csv` |
 | 15 | Informe técnico final de certificación | este archivo |
 | 16 | Defensa | `docs/11-informe-final/guia-defensa.md` |
+| 17 | Guía breve de uso (14.9) | `docs/GUIA-USO.md` |
 
 ### 18.2 Cómo repetir las verificaciones
 
@@ -425,7 +426,7 @@ Los cambios SC-022 a SC-037 forman parte de la línea base `v2.1.0` (commit `3b0
 
 ### 18.4 Documentos de apoyo
 
-`docs/GUIA-ENTREGA.md` (qué se entrega y cómo se verifica), `docs/00-arquitectura/modelo-datos.md` (diagrama entidad-relación), `docs/12-usabilidad/` (protocolo, respuestas y resultados del SUS), `docs/evidencias/` (integración, disponibilidad, APK, accesibilidad, e2e), `docs/auditoria-cumplimiento-proyecto-final.md` (contraste inicial con el curso; su veredicto es de antes de LB-1 y está superado por este informe), `docs/evaluacion-iso25010.md`, `docs/GUIA-INSTALACION.md`, `docs/CONTEXTO.md`.
+`docs/GUIA-USO.md` (guía breve de uso), `docs/GUIA-ENTREGA.md` (qué se entrega y cómo se verifica), `docs/00-arquitectura/modelo-datos.md` (diagrama entidad-relación), `docs/12-usabilidad/` (protocolo, respuestas y resultados del SUS), `docs/evidencias/` (integración, disponibilidad, APK, accesibilidad, e2e), `docs/auditoria-cumplimiento-proyecto-final.md` (contraste inicial con el curso; su veredicto es de antes de LB-1 y está superado por este informe), `docs/evaluacion-iso25010.md`, `docs/GUIA-INSTALACION.md`, `docs/CONTEXTO.md`.
 
 ### 18.5 Evidencia crítica y trazabilidad
 
@@ -547,7 +548,7 @@ Contraste con el documento del curso. Escala: **Cumple**, **Cumple con límites*
 | 14.8 | Git, ramas, commits, tags, CI, línea base antes y después del cambio, solicitudes de cambio | **Cumple** | Secciones 10 a 12; `v1.0.0` antes y `v2.0.0` después del cambio; 61 solicitudes |
 | 14.9 | Catálogo, criterios de aceptación, arquitectura, riesgos, especificación, modelo, métricas, pruebas, matriz | **Cumple** | 18.1 |
 | 14.9 | Manual técnico de instalación y ejecución | **Cumple** | `docs/GUIA-INSTALACION.md` y `docs/GUIA-ENTREGA.md` |
-| 14.9 | **Guía breve de uso** | **No cumple todavía** | No está escrita: el responsable pidió esperar su orden; es el único documento exigido que falta |
+| 14.9 | **Guía breve de uso** | **Cumple** | `docs/GUIA-USO.md` (SC-063): ingreso, roles, pantallas, MFA, maniobra, alertas, emergencia, teléfono y problemas frecuentes |
 | 14.9 | Limitaciones, incumplimientos y riesgos residuales | **Cumple** | Secciones 2, 16.2, 16.3 y 16.4 |
 
-**Lectura:** no hay un entregable de fondo sin producir salvo la guía breve de uso. Los incumplimientos de la tabla (RNF-04, RF-13 y RNF-07 en parte, capacidades móviles nativas) dependen de la operación real (nube, personas, equipos) y se declaran con su evidencia parcial; el curso exige declararlos, no ocultarlos. Los puntos «con límites» tienen su límite en la sección indicada.
+**Lectura:** los 16 entregables de la sección 9 y los documentos de 14.9 existen. Los incumplimientos de la tabla (RNF-04, RF-13 y RNF-07 en parte, capacidades móviles nativas) dependen de la operación real (nube, personas, equipos) y se declaran con su evidencia parcial; el curso exige declararlos, no ocultarlos. Los puntos «con límites» tienen su límite en la sección indicada.
