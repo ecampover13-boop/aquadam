@@ -46,7 +46,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 
 | ID | Valor | Umbral | Estado | Naturaleza | Lectura |
 |---|---|---|---|---|---|
-| M-01 | Sin datos | ≥ 99.5 % | Sin datos | real | No hay 30 días de operación: el sistema no se subió a la nube y sin servidor no se pudo mantenerlo encendido; el monitor existe |
+| M-01 | Parcial: 100.000 % en 22.5 h (2 697 muestras, 0 caídas) | ≥ 99.5 % mensual | **No demostrado** | real | Medición local del 2026-12-29 al 2026-12-30 (`docs/evidencias/disponibilidad/`). No cubre los 30 días ni un servidor en la nube; no se presenta como cumplimiento de la meta mensual |
 | M-02 | 38.7 h (RC-QIN-01) | ≥ 48 h | **No cumple** | simulada | Con 18 fallos el error de un MTTF ronda 24 %: está dentro del ruido de una ventana. RC-NIV-02 observó 46.5 h |
 | M-03 | 10.8 % (IC 95 %: 9.0 a 12.9) | ≤ 10 % | **No cumple** | simulada | El valor esperado de los parámetros es 11.68 %: el escenario no puede cumplir la meta (SC-012) |
 | M-04 | 114.6 min (RC-PZM-01) | ≤ 60 min | **No cumple** | simulada | 3 de 8 sensores sobre 60 min: RC-NIV-02 (90.4), RC-QIN-01 (75.8), RC-PZM-01 (114.6) |
@@ -62,7 +62,7 @@ Calculados sobre el commit del archivo `metricas-pre-lb1.json`, antes de la lín
 | M-14 | 1 (H-05) | 0 | **No cumple** | derivada | H-05: la idempotencia no compara parámetros; aplazada. **Corregida el 2026-12-28 (SC-045): hoy 0, cumple** |
 | M-15 | 481 ms | ≤ 300 ms | **No cumple** | real | Con 50 usuarios fue 131 ms; generador y servidor en el mismo equipo. Tras SC-027 (2026-12-26): 66.8 ms, cumple |
 
-**Balance: 7 cumplen, 6 no cumplen, 2 sin datos.** (Medición publicada de `v2.0.0`. Hoy en `develop`: M-05, M-14 y M-15 cumplen; no cumplen M-02, M-03 y M-04; sin datos M-01 y M-06.)
+**Balance: 7 cumplen, 6 no cumplen, 2 sin datos.** (Medición publicada de `v2.0.0`. Hoy en `develop`: M-05, M-14 y M-15 cumplen; no cumplen M-02, M-03 y M-04; M-01 con medición parcial de 22.5 h al 100 % (no demostrado el mes) y M-06 sin datos como dato real.)
 
 **Actualización 2026-12-26 (SC-029):** con el segundo sensor de nivel de EMB-LJ, M-05 pasa de 99.291 % a 99.953 % (el peor embalse pasa a ser EMB-RC) y **cumple**; con M-15 de SC-027, son 9 cumplen, 4 no cumplen y 2 sin datos (`resultados/metricas-post-rnf-05.json`). Todo es simulado.
 
